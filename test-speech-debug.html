@@ -233,6 +233,12 @@
                 return;
             }
 
+            // Vérifier si déjà en cours
+            if (isRecording) {
+                addLog('⚠️ Déjà en cours d\'enregistrement', 'warning');
+                return;
+            }
+
             const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
             const selectedLanguage = document.getElementById('languageSelect').value;
 
@@ -331,7 +337,19 @@
                     try {
                         setTimeout(() => {
                             if (recognition && isRecording) {
-                                recognition.start();
+                                try {
+                                    recognition.start();
+                                } catch (error) {
+                                    if (error instanceof Error && error.message.includes("already started")) {
+                                        addLog('ℹ️ Déjà en cours, ignoré', 'info');
+                                    } else {
+                                        addLog(`❌ Erreur de redémarrage: ${error}`, 'error');
+                                        isRecording = false;
+                                        document.getElementById('startBtn').disabled = false;
+                                        document.getElementById('stopBtn').disabled = true;
+                                        updateStatus('⏹️ Arrêté', 'idle');
+                                    }
+                                }
                             }
                         }, 100);
                     } catch (error) {

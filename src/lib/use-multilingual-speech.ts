@@ -175,12 +175,22 @@ export function useMultilingualSpeechRecognition({
           console.log("[Speech Recognition] Restarting recognition (continuous mode)");
           try {
             setTimeout(() => {
-              if (recognitionRef.current) {
-                recognitionRef.current.start();
+              if (recognitionRef.current && isRecordingRef.current) {
+                try {
+                  recognitionRef.current.start();
+                } catch (error) {
+                  if (error instanceof Error && error.message.includes("already started")) {
+                    console.log("[Speech Recognition] Already recording, skipping restart");
+                  } else {
+                    console.error("[Speech Recognition] Error restarting:", error);
+                    setIsRecording(false);
+                    isRecordingRef.current = false;
+                  }
+                }
               }
             }, 100);
           } catch (error) {
-            console.error("[Speech Recognition] Error restarting:", error);
+            console.error("[Speech Recognition] Error in restart logic:", error);
             setIsRecording(false);
             isRecordingRef.current = false;
           }
@@ -215,6 +225,12 @@ export function useMultilingualSpeechRecognition({
       return;
     }
 
+    // Vérifier si déjà en cours d'enregistrement
+    if (isRecordingRef.current) {
+      console.log("[Speech Recognition] Already recording, skipping start");
+      return;
+    }
+
     try {
       console.log("[Speech Recognition] Starting recording...");
       // Réinitialiser le transcript buffer
@@ -222,13 +238,17 @@ export function useMultilingualSpeechRecognition({
       // Démarrer avec un petit délai pour éviter les erreurs immédiates
       setTimeout(() => {
         try {
-          recognitionRef.current?.start();
-          setIsRecording(true);
-          isRecordingRef.current = true;
+          if (recognitionRef.current && !isRecordingRef.current) {
+            recognitionRef.current.start();
+            setIsRecording(true);
+            isRecordingRef.current = true;
+          }
         } catch (error) {
           console.error("[Speech Recognition] Error starting (delayed):", error);
           if (error instanceof Error && error.message.includes("already started")) {
-            console.log("[Speech Recognition] Already recording");
+            console.log("[Speech Recognition] Already recording, setting state");
+            setIsRecording(true);
+            isRecordingRef.current = true;
           } else {
             setIsRecording(false);
             isRecordingRef.current = false;
