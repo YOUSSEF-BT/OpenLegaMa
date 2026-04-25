@@ -18,7 +18,7 @@ import {
 } from "@/lib/conversation-storage";
 import type { SupportedLanguage } from "@/lib/chat-config";
 import { AuthService } from "@/lib/auth-service";
-import { useMultilingualSpeechRecognition } from "@/lib/use-multilingual-speech";
+import { useMultilingualSpeechRecognition } from "@/lib/use-multilingual-speech-v2";
 import type { DetectedLanguage } from "@/lib/language-detection";
 
 const WELCOME_MESSAGES: Record<string, string> = {
@@ -182,7 +182,15 @@ export default function ChatPage() {
       alert("La reconnaissance vocale n'est pas supportée par votre navigateur.");
       return;
     }
-    toggleRecording();
+
+    // Protection contre les clics multiples
+    if (isVoiceRecording) {
+      console.log("[Voice] Stopping recording...");
+      stopRecording();
+    } else {
+      console.log("[Voice] Starting recording...");
+      startRecording();
+    }
   };
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
