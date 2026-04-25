@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnostic Reconnaissance Vocale</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .status {
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .status.recording {
+            background-color: #ffebee;
+            color: #c62828;
+            border: 2px solid #ef5350;
+        }
+        .status.idle {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: 2px solid #66bb6a;
+        }
+        .status.error {
+            background-color: #fff3e0;
+            color: #e65100;
+            border: 2px solid #ff9800;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        button.stop {
+            background-color: #f44336;
+        }
+        button.stop:hover {
+            background-color: #da190b;
+        }
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        .transcript {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            min-height: 100px;
+            border: 1px solid #ddd;
+        }
+        .logs {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .log-entry {
+            margin: 5px 0;
+            padding: 5px;
+            border-left: 3px solid #4CAF50;
+        }
+        .log-entry.error {
+            border-left-color: #f44336;
+        }
+        .log-entry.warning {
+            border-left-color: #ff9800;
+        }
+        .log-entry.success {
+            border-left-color: #2196F3;
+        }
+        .debug-info {
+            background-color: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border: 1px solid #2196F3;
+        }
+        .test-results {
+            background-color: #f3e5f5;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border: 1px solid #9c27b0;
+        }
+        .test-item {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .test-item.pass {
+            background-color: #c8e6c9;
+            border: 1px solid #4caf50;
+        }
+        .test-item.fail {
+            background-color: #ffcdd2;
+            border: 1px solid #f44336;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Diagnostic Reconnaissance Vocale</h1>
+
+        <div class="debug-info">
+            <h3>🔍 Informations Système</h3>
+            <div id="systemInfo"></div>
+        </div>
+
+        <div class="test-results">
+            <h3>🧪 Tests de Compatibilité</h3>
+            <div id="testResults"></div>
+        </div>
+
+        <div id="status" class="status idle">
+            🎤 Prêt à tester
+        </div>
+
+        <div style="text-align: center;">
+            <button id="startBtn" onclick="startTest()">🎙️ Démarrer le Test</button>
+            <button id="stopBtn" class="stop" onclick="stopTest()" disabled>⏹️ Arrêter</button>
+            <button onclick="runAllTests()">🧪 Exécuter Tous les Tests</button>
+        </div>
+
+        <div class="transcript">
+            <h3>📝 Résultat:</h3>
+            <div id="transcriptText">En attente du test...</div>
+        </div>
+
+        <div class="logs">
+            <h3>📋 Logs Détaillés:</h3>
+            <div id="logs"></div>
+        </div>
+    </div>
+
+    <script>
+        let recognition = null;
+        let isRecording = false;
+        let logs = [];
+
+        function addLog(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = { timestamp, message, type };
+            logs.push(logEntry);
+
+            const logsDiv = document.getElementById('logs');
+            const logElement = document.createElement('div');
+            logElement.className = `log-entry ${type}`;
+            logElement.textContent = `[${timestamp}] ${message}`;
+            logsDiv.appendChild(logElement);
+            logsDiv.scrollTop = logsDiv.scrollHeight;
+        }
+
+        function updateStatus(message, type) {
+            const statusDiv = document.getElementById('status');
+            statusDiv.textContent = message;
+            statusDiv.className = `status ${type}`;
+        }
+
+        function showSystemInfo() {
+            const systemInfo = document.getElementById('systemInfo');
+            const ua = navigator.userAgent;
+
+            let browser = 'Unknown';
+            let browserVersion = 'Unknown';
+
+            if (ua.includes('Chrome')) {
+                browser = 'Chrome';
+                const match = ua.match(/Chrome\/(\d+\.\d+\.\d+\.\d+)/);
+                if (match) browserVersion = match[1];
+            } else if (ua.includes('Firefox')) {
+                browser = 'Firefox';
+                const match = ua.match(/Firefox\/(\d+\.\d+)/);
+                if (match) browserVersion = match[1];
+            } else if (ua.includes('Safari')) {
+                browser = 'Safari';
+                const match = ua.match(/Version\/(\d+\.\d+)/);
+                if (match) browserVersion = match[1];
+            } else if (ua.includes('Edge')) {
+                browser = 'Edge';
+                const match = ua.match(/Edge\/(\d+\.\d+\.\d+\.\d+)/);
+                if (match) browserVersion = match[1];
+            }
+
+            systemInfo.innerHTML = `
+                <p><strong>Navigateur:</strong> ${browser} ${browserVersion}</p>
+                <p><strong>Plateforme:</strong> ${navigator.platform}</p>
+                <p><strong>Langue:</strong> ${navigator.language}</p>
+                <p><strong>User Agent:</strong> ${ua.substring(0, 100)}...</p>
+                <p><strong>HTTPS:</strong> ${window.location.protocol === 'https:' ? '✅ Oui' : '❌ Non'}</p>
+            `;
+        }
+
+        function runAllTests() {
+            const testResults = document.getElementById('testResults');
+            testResults.innerHTML = '';
+
+            const tests = [
+                {
+                    name: 'Support WebkitSpeechRecognition',
+                    test: () => 'webkitSpeechRecognition' in window
+                },
+                {
+                    name: 'Support SpeechRecognition',
+                    test: () => 'SpeechRecognition' in window
+                },
+                {
+                    name: 'Support Total',
+                    test: () => ('webkitSpeechRecognition' in window) || ('SpeechRecognition' in window)
+                },
+                {
+                    name: 'Support MediaDevices',
+                    test: () => 'mediaDevices' in navigator && 'getUserMedia' in navigator.mediaDevices
+                },
+                {
+                    name: 'Support AudioContext',
+                    test: () => 'AudioContext' in window || 'webkitAudioContext' in window
+                }
+            ];
+
+            tests.forEach(test => {
+                const result = test.test();
+                const testItem = document.createElement('div');
+                testItem.className = `test-item ${result ? 'pass' : 'fail'}`;
+                testItem.innerHTML = `
+                    <strong>${test.name}:</strong> ${result ? '✅ Supporté' : '❌ Non supporté'}
+                `;
+                testResults.appendChild(testItem);
+
+                addLog(`Test "${test.name}": ${result ? 'PASS' : 'FAIL'}`, result ? 'success' : 'error');
+            });
+        }
+
+        function startTest() {
+            addLog('🚀 Démarrage du test de reconnaissance vocale', 'info');
+
+            // Vérifier le support
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+            if (!SpeechRecognition) {
+                addLog('❌ Reconnaissance vocale non supportée', 'error');
+                updateStatus('❌ Non supporté', 'error');
+                alert('❌ La reconnaissance vocale n\'est pas supportée par ce navigateur.\n\nEssayez avec Chrome ou Safari.');
+                return;
+            }
+
+            addLog('✅ Reconnaissance vocale supportée', 'success');
+
+            // Créer une nouvelle instance
+            try {
+                recognition = new SpeechRecognition();
+                addLog('✅ Instance créée avec succès', 'success');
+            } catch (error) {
+                addLog(`❌ Erreur de création: ${error}`, 'error');
+                updateStatus('❌ Erreur de création', 'error');
+                return;
+            }
+
+            // Configurer la reconnaissance
+            recognition.lang = 'fr-FR';
+            recognition.continuous = false;
+            recognition.interimResults = true;
+
+            addLog(`📋 Configuration: lang=${recognition.lang}, continuous=${recognition.continuous}, interimResults=${recognition.interimResults}`, 'info');
+
+            // Gestionnaires d'événements
+            recognition.onstart = () => {
+                isRecording = true;
+                document.getElementById('startBtn').disabled = true;
+                document.getElementById('stopBtn').disabled = false;
+                updateStatus('🔴 Enregistrement en cours - Parlez maintenant !', 'recording');
+                addLog('✅ Reconnaissance démarrée - Parlez maintenant !', 'success');
+            };
+
+            recognition.onresult = (event) => {
+                addLog(`📝 Résultat reçu: ${event.results.length} résultats`, 'info');
+
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    const result = event.results[i];
+                    const transcript = result[0].transcript;
+                    const isFinal = result.isFinal;
+                    const confidence = result[0].confidence;
+
+                    addLog(`📊 Résultat ${i}: "${transcript}" (final: ${isFinal}, confiance: ${confidence?.toFixed(2) || 'N/A'})`, 'info');
+
+                    if (isFinal) {
+                        document.getElementById('transcriptText').textContent = transcript;
+                        addLog(`✅ Résultat final: "${transcript}"`, 'success');
+
+                        // Détecter la langue
+                        const arabicPattern = /[؀-ۿ]/;
+                        if (arabicPattern.test(transcript)) {
+                            addLog('🌍 Langue détectée: Arabe/Darija', 'info');
+                        } else {
+                            addLog('🌍 Langue détectée: Français/Anglais', 'info');
+                        }
+                    } else {
+                        document.getElementById('transcriptText').textContent = transcript + '...';
+                    }
+                }
+            };
+
+            recognition.onerror = (event) => {
+                addLog(`❌ Erreur: ${event.error}`, 'error');
+
+                switch (event.error) {
+                    case 'no-speech':
+                        addLog('ℹ️ Aucune parole détectée - Essayez de parler plus fort ou plus clairement', 'warning');
+                        break;
+                    case 'aborted':
+                        addLog('ℹ️ Reconnaissance interrompue', 'info');
+                        break;
+                    case 'not-allowed':
+                        addLog('❌ Permission microphone refusée', 'error');
+                        alert('❌ Permission du microphone refusée.\n\nVeuillez autoriser l\'accès au microphone dans les paramètres de votre navigateur.');
+                        break;
+                    case 'audio-capture':
+                        addLog('❌ Microphone non disponible', 'error');
+                        alert('❌ Microphone non disponible.\n\nVérifiez que votre microphone est connecté et fonctionne.');
+                        break;
+                    case 'network':
+                        addLog('❌ Erreur réseau', 'error');
+                        alert('❌ Erreur réseau.\n\nVérifiez votre connexion internet.');
+                        break;
+                    default:
+                        addLog(`❌ Erreur inconnue: ${event.error}`, 'error');
+                }
+            };
+
+            recognition.onend = () => {
+                addLog('🏁 Reconnaissance terminée', 'info');
+                isRecording = false;
+                document.getElementById('startBtn').disabled = false;
+                document.getElementById('stopBtn').disabled = true;
+                updateStatus('⏹️ Terminé', 'idle');
+            };
+
+            // Démarrer
+            try {
+                recognition.start();
+                addLog('🎤 Commande start() exécutée', 'info');
+            } catch (error) {
+                addLog(`❌ Erreur de démarrage: ${error}`, 'error');
+                updateStatus('❌ Erreur de démarrage', 'error');
+            }
+        }
+
+        function stopTest() {
+            addLog('🛑 Arrêt manuel demandé', 'info');
+
+            if (recognition) {
+                try {
+                    recognition.stop();
+                    addLog('✅ Commande stop() exécutée', 'success');
+                } catch (error) {
+                    addLog(`❌ Erreur d'arrêt: ${error}`, 'error');
+                }
+            }
+
+            isRecording = false;
+            document.getElementById('startBtn').disabled = false;
+            document.getElementById('stopBtn').disabled = true;
+            updateStatus('⏹️ Arrêté', 'idle');
+        }
+
+        // Initialisation
+        window.onload = () => {
+            showSystemInfo();
+            runAllTests();
+            addLog('🚀 Page de diagnostic chargée', 'info');
+        };
+    </script>
+</body>
+</html>
