@@ -97,7 +97,7 @@ export function useMultilingualSpeechRecognition({
     }
 
     const recognitionInstance = new SpeechRecognitionClass();
-    recognitionInstance.lang = "fr-FR";
+    recognitionInstance.lang = "ar-MA"; // Démarrer en darija par défaut pour le Maroc
     recognitionInstance.continuous = false; // Mode simple pour éviter les erreurs
     recognitionInstance.interimResults = true;
 
@@ -228,6 +228,18 @@ export function useMultilingualSpeechRecognition({
     }
   }, [startRecording, stopRecording]);
 
+  /**
+   * Change manuellement la langue de reconnaissance
+   */
+  const setLanguage = useCallback((language: DetectedLanguage) => {
+    if (recognitionRef.current) {
+      const speechLang = LANGUAGE_TO_SPEECH_CODE[language];
+      recognitionRef.current.lang = speechLang;
+      setCurrentLanguage(language);
+      console.log(`[Speech Recognition] Language changed to: ${speechLang} (${language})`);
+    }
+  }, []);
+
   return {
     isRecording,
     currentLanguage,
@@ -235,6 +247,7 @@ export function useMultilingualSpeechRecognition({
     startRecording,
     stopRecording,
     toggleRecording,
+    setLanguage,
     isSupported: recognitionRef.current !== null,
   };
 }

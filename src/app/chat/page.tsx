@@ -47,6 +47,7 @@ export default function ChatPage() {
     startRecording,
     stopRecording,
     toggleRecording,
+    setLanguage: setSpeechLanguage,
     isSupported: isSpeechSupported,
   } = useMultilingualSpeechRecognition({
     onTranscript: (transcript, detectedLanguage) => {
@@ -190,6 +191,22 @@ export default function ChatPage() {
     } else {
       console.log("[Voice] Starting recording...");
       startRecording();
+    }
+  };
+
+  const handleLanguageChange = (newLanguage: SupportedLanguage) => {
+    console.log(`[Language] Changing to: ${newLanguage}`);
+    setLanguage(newLanguage);
+
+    // Mettre à jour la langue de reconnaissance vocale
+    if (newLanguage === 'darija') {
+      setSpeechLanguage('darija');
+    } else if (newLanguage === 'ar') {
+      setSpeechLanguage('ar');
+    } else if (newLanguage === 'fr') {
+      setSpeechLanguage('fr');
+    } else if (newLanguage === 'en') {
+      setSpeechLanguage('en');
     }
   };
 
@@ -362,7 +379,7 @@ export default function ChatPage() {
             </div>
             <LanguageSelector
               currentLanguage={language}
-              onLanguageChange={setLanguage}
+              onLanguageChange={handleLanguageChange}
             />
             <ThemeToggle />
             <Button
