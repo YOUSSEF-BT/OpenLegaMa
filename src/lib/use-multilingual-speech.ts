@@ -30,8 +30,8 @@ interface UseMultilingualSpeechRecognitionOptions {
  * Map des langues vers les codes de reconnaissance vocale
  */
 const LANGUAGE_TO_SPEECH_CODE: Record<DetectedLanguage, string> = {
-  fr: "fr-MA",
-  ar: "ar-MA",
+  fr: "fr-FR",
+  ar: "ar-SA",
   darija: "ar-MA",
   en: "en-US",
 };
@@ -128,8 +128,6 @@ export function useMultilingualSpeechRecognition({
       };
 
       recognitionInstance.onerror = (event: SpeechRecognitionEvent) => {
-        console.error("Speech recognition error:", event.error);
-
         // Gérer les erreurs spécifiques
         switch (event.error) {
           case "no-speech":
@@ -157,7 +155,7 @@ export function useMultilingualSpeechRecognition({
             onError?.("Network error");
             break;
           default:
-            console.error(`[Speech Recognition] Unknown error: ${event.error}`);
+            console.error(`[Speech Recognition] Error: ${event.error}`);
             setIsRecording(false);
             isRecordingRef.current = false;
             onError?.(event.error);
@@ -214,20 +212,30 @@ export function useMultilingualSpeechRecognition({
 
     try {
       console.log("[Speech Recognition] Starting recording...");
-      recognitionRef.current.start();
-      setIsRecording(true);
-      isRecordingRef.current = true;
+      // Réinitialiser le transcript buffer
       transcriptBufferRef.current = "";
+      // Démarrer avec un petit délai pour éviter les erreurs immédiates
+      setTimeout(() => {
+        try {
+          recognitionRef.current?.start();
+          setIsRecording(true);
+          isRecordingRef.current = true;
+        } catch (error) {
+          console.error("[Speech Recognition] Error starting (delayed):", error);
+          if (error instanceof Error && error.message.includes("already started")) {
+            console.log("[Speech Recognition] Already recording");
+          } else {
+            setIsRecording(false);
+            isRecordingRef.current = false;
+            onError?.("Failed to start speech recognition");
+          }
+        }
+      }, 100);
     } catch (error) {
       console.error("[Speech Recognition] Error starting:", error);
-      // Si l'erreur est "already started", ignorer
-      if (error instanceof Error && error.message.includes("already started")) {
-        console.log("[Speech Recognition] Already recording");
-      } else {
-        setIsRecording(false);
-        isRecordingRef.current = false;
-        onError?.("Failed to start speech recognition");
-      }
+      setIsRecording(false);
+      isRecordingRef.current = false;
+      onError?.("Failed to start speech recognition");
     }
   }, [onError]);
 
