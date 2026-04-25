@@ -47,6 +47,7 @@ export function useMultilingualSpeechRecognition({
   const [currentLanguage, setCurrentLanguage] = useState<DetectedLanguage>("fr");
   const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
   const transcriptBufferRef = useRef<string>("");
+  const isRecordingRef = useRef(false);
 
   /**
    * Détermine la langue de reconnaissance vocale appropriée
@@ -92,42 +93,99 @@ export function useMultilingualSpeechRecognition({
     if (SpeechRecognitionClass) {
       const recognitionInstance = new SpeechRecognitionClass();
       recognitionInstance.lang = "fr-MA";
-      recognitionInstance.continuous = false;
+      recognitionInstance.continuous = true; // Permettre une reconnaissance continue
       recognitionInstance.interimResults = true; // Activer les résultats intermédiaires
 
       recognitionInstance.onresult = (event: SpeechRecognitionEvent) => {
-        const result = event.results[0];
-        const transcript = result[0].transcript;
-        const isFinal = result.isFinal;
+        console.log("[Speech Recognition] Result received:", event.results.length);
 
-        if (isFinal) {
-          // Détecter la langue du texte final
-          const detectedLanguage = getLanguageCode(transcript);
+        // Parcourir tous les résultats (pour le mode continu)
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const result = event.results[i];
+          const transcript = result[0].transcript;
+          const isFinal = result.isFinal;
 
-          // Mettre à jour la langue pour la prochaine reconnaissance
-          updateRecognitionLanguage(detectedLanguage);
+          console.log(`[Speech Recognition] Result ${i}: "${transcript}" (final: ${isFinal})`);
 
-          // Envoyer le transcript avec la langue détectée
-          onTranscript(transcript, detectedLanguage);
+          if (isFinal) {
+            // Détecter la langue du texte final
+            const detectedLanguage = getLanguageCode(transcript);
+            console.log(`[Speech Recognition] Detected language: ${detectedLanguage}`);
 
-          setIsRecording(false);
-          transcriptBufferRef.current = "";
-        } else {
-          // Résultat intermédiaire (pendant que l'utilisateur parle)
-          transcriptBufferRef.current = transcript;
+            // Mettre à jour la langue pour la prochaine reconnaissance
+            updateRecognitionLanguage(detectedLanguage);
+
+            // Envoyer le transcript avec la langue détectée
+            onTranscript(transcript, detectedLanguage);
+
+            // Ne pas arrêter l'enregistrement en mode continu
+            transcriptBufferRef.current = "";
+          } else {
+            // Résultat intermédiaire (pendant que l'utilisateur parle)
+            transcriptBufferRef.current = transcript;
+          }
         }
       };
 
       recognitionInstance.onerror = (event: SpeechRecognitionEvent) => {
         console.error("Speech recognition error:", event.error);
-        setIsRecording(false);
-        transcriptBufferRef.current = "";
-        onError?.(event.error);
+
+        // Gérer les erreurs spécifiques
+        switch (event.error) {
+          case "no-speech":
+            // Ne pas traiter "no-speech" comme une erreur fatale
+            console.log("[Speech Recognition] No speech detected, waiting for input...");
+            // Ne pas arrêter l'enregistrement, juste réinitialiser
+            transcriptBufferRef.current = "";
+            break;
+          case "audio-capture":
+            console.error("[Speech Recognition] Microphone not available");
+            setIsRecording(false);
+            isRecordingRef.current = false;
+            onError?.("Microphone not available");
+            break;
+          case "not-allowed":
+            console.error("[Speech Recognition] Microphone permission denied");
+            setIsRecording(false);
+            isRecordingRef.current = false;
+            onError?.("Microphone permission denied");
+            break;
+          case "network":
+            console.error("[Speech Recognition] Network error");
+            setIsRecording(false);
+            isRecordingRef.current = false;
+            onError?.("Network error");
+            break;
+          default:
+            console.error(`[Speech Recognition] Unknown error: ${event.error}`);
+            setIsRecording(false);
+            isRecordingRef.current = false;
+            onError?.(event.error);
+        }
       };
 
       recognitionInstance.onend = () => {
-        setIsRecording(false);
-        transcriptBufferRef.current = "";
+        console.log("[Speech Recognition] Recognition ended");
+        // Ne pas arrêter l'enregistrement automatiquement si l'utilisateur veut continuer
+        // L'utilisateur doit arrêter manuellement avec stopRecording()
+        if (isRecordingRef.current) {
+          console.log("[Speech Recognition] Restarting recognition (continuous mode)");
+          try {
+            setTimeout(() => {
+              if (recognitionRef.current) {
+                recognitionRef.current.start();
+              }
+            }, 100);
+          } catch (error) {
+            console.error("[Speech Recognition] Error restarting:", error);
+            setIsRecording(false);
+            isRecordingRef.current = false;
+          }
+        } else {
+          setIsRecording(false);
+          isRecordingRef.current = false;
+          transcriptBufferRef.current = "";
+        }
       };
 
       recognitionRef.current = recognitionInstance;
@@ -149,17 +207,27 @@ export function useMultilingualSpeechRecognition({
    */
   const startRecording = useCallback(() => {
     if (!recognitionRef.current) {
+      console.error("[Speech Recognition] Not supported");
       onError?.("Speech recognition not supported");
       return;
     }
 
     try {
+      console.log("[Speech Recognition] Starting recording...");
       recognitionRef.current.start();
       setIsRecording(true);
+      isRecordingRef.current = true;
       transcriptBufferRef.current = "";
     } catch (error) {
-      console.error("Error starting speech recognition:", error);
-      onError?.("Failed to start speech recognition");
+      console.error("[Speech Recognition] Error starting:", error);
+      // Si l'erreur est "already started", ignorer
+      if (error instanceof Error && error.message.includes("already started")) {
+        console.log("[Speech Recognition] Already recording");
+      } else {
+        setIsRecording(false);
+        isRecordingRef.current = false;
+        onError?.("Failed to start speech recognition");
+      }
     }
   }, [onError]);
 
@@ -169,24 +237,28 @@ export function useMultilingualSpeechRecognition({
   const stopRecording = useCallback(() => {
     if (recognitionRef.current) {
       try {
+        console.log("[Speech Recognition] Stopping recording...");
         recognitionRef.current.stop();
       } catch (error) {
-        // Ignore les erreurs lors de l'arrêt
+        console.error("[Speech Recognition] Error stopping:", error);
+        // Ignorer les erreurs lors de l'arrêt
       }
     }
     setIsRecording(false);
+    isRecordingRef.current = false;
+    transcriptBufferRef.current = "";
   }, []);
 
   /**
    * Bascule l'état d'enregistrement
    */
   const toggleRecording = useCallback(() => {
-    if (isRecording) {
+    if (isRecordingRef.current) {
       stopRecording();
     } else {
       startRecording();
     }
-  }, [isRecording, startRecording, stopRecording]);
+  }, [startRecording, stopRecording]);
 
   /**
    * Change manuellement la langue de reconnaissance
