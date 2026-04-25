@@ -1,0 +1,11 @@
+module.exports = {
+  extends: ["next/core-web-vitals", "next/typescript"],
+  ignorePatterns: ["*.md", "*.mdx"],
+  rules: {
+    "@next/next/no-html-link-for-pages": "off",
+    "@typescript-eslint/no-unused-vars": "warn",
+    "@typescript-eslint/no-explicit-any": "warn",
+    "react/no-unescaped-entities": "off",
+    "react-hooks/exhaustive-deps": "warn",
+  },
+};

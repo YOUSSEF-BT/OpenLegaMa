@@ -1,0 +1,24 @@
+{
+  "tests": [
+    {
+      "domain": "Code de la famille",
+      "question": "Quels sont les droits de garde des enfants en cas de divorce au Maroc ?"
+    },
+    {
+      "domain": "Code pénal",
+      "question": "Quelle est la peine pour le vol au Maroc ?"
+    },
+    {
+      "domain": "Code de commerce",
+      "question": "Comment créer une société anonyme (SA) au Maroc ?"
+    },
+    {
+      "domain": "Code du travail",
+      "question": "Quels sont les congés payés au Maroc ?"
+    },
+    {
+      "domain": "Droit administratif",
+      "question": "Comment contester une décision administrative au Maroc ?"
+    }
+  ]
+}
