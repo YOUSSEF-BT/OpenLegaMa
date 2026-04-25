@@ -136,6 +136,11 @@ export function useMultilingualSpeechRecognition({
             // Ne pas arrêter l'enregistrement, juste réinitialiser
             transcriptBufferRef.current = "";
             break;
+          case "aborted":
+            // Ne pas traiter "aborted" comme une erreur fatale
+            console.log("[Speech Recognition] Recognition aborted (normal when stopping)");
+            // Ne pas arrêter l'enregistrement, c'est normal
+            break;
           case "audio-capture":
             console.error("[Speech Recognition] Microphone not available");
             setIsRecording(false);

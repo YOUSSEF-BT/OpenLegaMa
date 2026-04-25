@@ -140,6 +140,12 @@ recognitionInstance.onerror = (event: SpeechRecognitionEvent) => {
 📊 Résultat 0: "مرحبا" (final: true, confiance: 0.87)
 ```
 
+### Logs avec "aborted" (Normal)
+```
+ℹ️ Reconnaissance interrompue (normal lors de l'arrêt)
+🏁 Reconnaissance terminée
+```
+
 ### Logs d'Erreur (Anormal)
 ```
 ❌ Erreur: not-allowed

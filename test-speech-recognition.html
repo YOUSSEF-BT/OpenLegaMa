@@ -218,6 +218,9 @@
                     case 'no-speech':
                         addLog('ℹ️ Aucune parole détectée, en attente...', 'warning');
                         break;
+                    case 'aborted':
+                        addLog('ℹ️ Reconnaissance interrompue (normal)', 'info');
+                        break;
                     case 'audio-capture':
                         addLog('❌ Microphone non disponible', 'error');
                         updateStatus('❌ Microphone non disponible', 'error');

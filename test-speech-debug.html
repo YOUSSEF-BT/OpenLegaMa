@@ -302,6 +302,10 @@
                         addLog(`ℹ️ Aucune parole détectée (${noSpeechCount}x) - En attente...`, 'warning');
                         // Ne pas arrêter l'enregistrement
                         break;
+                    case 'aborted':
+                        addLog(`ℹ️ Reconnaissance interrompue (normal lors de l'arrêt)`, 'info');
+                        // Ne pas traiter comme une erreur
+                        break;
                     case 'audio-capture':
                         addLog('❌ Microphone non disponible', 'error');
                         updateStatus('❌ Microphone non disponible', 'error');
