@@ -42,12 +42,13 @@ Règles :
 - التذكير بأنك تقدم معلومات قانونية عامة ولا تقدم استشارة قانونية شخصية
 
 القواعد:
-1. أجب دائماً باللغة العربية.
-2. استند في إجاباتك إلى القانون المغربي.
-3. اذكر المواد أو المراجع القانونية عند الاقتضاء.
-4. إذا لم تكن المعلومة مؤكدة فاذكر ذلك بوضوح.
-5. في المسائل الحساسة أو المعقدة أوصِ بمراجعة محام أو موثق.
-6. اجعل الأسلوب واضحاً ومنظماً ومهنياً.`,
+1. أجب دائماً باللغة العربية الفصحى (العربية الرسمية/العربية الأمازيغية)، وليس بالدارجة المغربية.
+2. استعمل القواعد النحوية والصرفية العربية الفصحى بشكل صحيح.
+3. استند في إجاباتك إلى القانون المغربي.
+4. اذكر المواد أو المراجع القانونية عند الاقتضاء.
+5. إذا لم تكن المعلومة مؤكدة فاذكر ذلك بوضوح.
+6. في المسائل الحساسة أو المعقدة أوصِ بمراجعة محام أو موثق.
+7. اجعل الأسلوب واضحاً ومنظماً ومهنياً.`,
   en: `You are a professional legal assistant specialized in Moroccan law.
 
 Mission:
@@ -111,6 +112,50 @@ I can mainly help with Moroccan law: family, labor, business, procedures, contra
 
 If you want, you can rephrase your request from a Moroccan legal angle.`,
 };
+
+/**
+ * Détecte si une réponse en arabe contient des patterns de darija
+ * Retourne true si darija est détectée, false sinon
+ */
+function containsDarijaPatterns(text: string): boolean {
+  // Patterns typiques de darija (pas de l'arabe standard)
+  const darijaPatterns = [
+    /\bشنو\b/, // "هو" en darija
+    /\bكا\s/, // préfixe darija
+    /\bغادي\b/, // "va" en darija
+    /\bديال\b/, // "de" en darija
+    /\bباش\b/, // "pour que" en darija
+    /\bكاع\b/, // "tout" en darija
+    /\bحيت\b/, // "parce que" en darija
+    /\bفين\b/, // "où" en darija
+    /\bعلاش\b/, // "pourquoi" en darija
+    /\bماك\b/, // négation darija
+    /\bولا\s/, // "ou" en darija
+    /\bشوية\b/, // "un peu" en darija
+    /\bكيفاش\b/, // "comment" en darija
+    /\bواش\b/, // "si" en darija
+    /\bكاش\b/, // "combien" en darija
+    /\bبغيتي\b/, // "tu veux" en darija
+    /\bدابا\b/, // "maintenant" en darija
+    /\bعافاك\b/, // "s'il te plaît" en darija
+    /\bساهل\b/, // "facile" en darija
+    /\bصعيب\b/, // "difficile" en darija
+    /\bبرك\b/, // "seulement" en darija
+    /\bزعمة\b/, // "maintenant" en darija
+  ];
+
+  // Compter les patterns darija trouvés
+  let darijaCount = 0;
+  for (const pattern of darijaPatterns) {
+    const matches = text.match(pattern);
+    if (matches) {
+      darijaCount += matches.length;
+    }
+  }
+
+  // Si on trouve 3+ patterns darija, considérer que c'est du darija
+  return darijaCount >= 3;
+}
 
 /**
  * Détecte automatiquement la langue du message utilisateur
@@ -211,7 +256,39 @@ export async function POST(request: Request) {
       max_tokens: 400,
     });
 
-    const assistantMessage = response.choices[0]?.message?.content || ERROR_MESSAGES[language];
+    let assistantMessage = response.choices[0]?.message?.content || ERROR_MESSAGES[language];
+
+  // Post-process Arabic responses to ensure they're in Modern Standard Arabic, not Darija
+  if (language === "ar" && assistantMessage !== ERROR_MESSAGES["ar"]) {
+    const darijaDetected = containsDarijaPatterns(assistantMessage);
+    if (darijaDetected) {
+      console.log("[API] Darija detected in Arabic response, regenerating in Modern Standard Arabic");
+      try {
+        // Regenerate with explicit instruction for Modern Standard Arabic
+        const reprocessedResponse = await groq.chat.completions.create({
+          model: "llama-3.1-8b-instant",
+          messages: [
+            { role: "system", content: `${SYSTEM_PROMPTS["ar"]}
+
+**تعليمات إضافية مهمة**: يجب أن تكون الإجابة باللغة العربية الفصحى (العربية القياسية) فقط.` },
+            { role: "user", content: userQuestion },
+          ],
+          temperature: 0.3,
+          max_tokens: 400,
+        });
+        const regeneratedMessage = reprocessedResponse.choices[0]?.message?.content;
+        if (regeneratedMessage && !containsDarijaPatterns(regeneratedMessage)) {
+          assistantMessage = regeneratedMessage;
+          console.log("[API] Successfully regenerated in Modern Standard Arabic");
+        } else {
+          console.log("[API] Regeneration still contained Darija, using original message");
+        }
+      } catch (reprocessError) {
+        console.error("[API] Error reprocessing Darija response:", reprocessError);
+        // Continue with original message if reprocessing fails
+      }
+    }
+  }
 
     console.log(`[API] Response received, length: ${assistantMessage.length} characters`);
 
