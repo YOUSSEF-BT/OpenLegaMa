@@ -1,14 +1,9 @@
-import Anthropic from "@anthropic-ai/sdk";
+import Groq from "groq-sdk";
 
 type SupportedLanguage = "fr" | "ar" | "en";
 
-interface ContentBlock {
-  type: string;
-  text?: string;
-}
-
-const anthropic = new Anthropic({
-  apiKey: process.env.ANTHROPIC_API_KEY,
+const groq = new Groq({
+  apiKey: process.env.GROQ_API_KEY,
 });
 
 const DOCUMENT_SYSTEM_PROMPTS: Record<SupportedLanguage, string> = {
@@ -50,46 +45,36 @@ export async function POST(request: Request) {
       return Response.json({ error: "No file provided" }, { status: 400 });
     }
 
+    // Read file content
     const bytes = await file.arrayBuffer();
-    const base64 = Buffer.from(bytes).toString("base64");
-    const mediaType = file.type || "application/octet-stream";
+    const text = Buffer.from(bytes).toString("utf-8");
 
-    const response = await anthropic.messages.create({
-      model: "claude-3-5-sonnet-20241022",
-      max_tokens: 4096,
-      system: DOCUMENT_SYSTEM_PROMPTS[language],
+    console.log(`[Document API] Processing file: ${file.name}, size: ${bytes.byteLength} bytes`);
+    console.log(`[Document API] Language: ${language}, Query: "${query.substring(0, 50)}..."`);
+
+    const response = await groq.chat.completions.create({
+      model: "llama-3.1-8b-instant",
       messages: [
         {
+          role: "system",
+          content: DOCUMENT_SYSTEM_PROMPTS[language],
+        },
+        {
           role: "user",
-          content: [
-            {
-              type: "document",
-              source: {
-                type: "base64" as const,
-                media_type: mediaType as any,
-                data: base64,
-              },
-            },
-            {
-              type: "text",
-              text:
-                query ||
-                "Analyze this legal document and summarize the most important points.",
-            },
-          ],
+          content: `Document:\n\n${text}\n\nQuestion: ${query}`,
         },
       ],
+      temperature: 0.4,
+      max_tokens: 2000,
     });
 
-    const assistantMessage = response.content
-      .filter((block: ContentBlock) => block.type === "text")
-      .map((block: ContentBlock) => block.text || "")
-      .join("\n\n")
-      .trim();
+    const assistantMessage = response.choices[0]?.message?.content || "Unable to process document";
+
+    console.log(`[Document API] Response received, length: ${assistantMessage.length} characters`);
 
     return Response.json({ message: assistantMessage });
   } catch (error) {
-    console.error("Error processing document:", error);
+    console.error("[Document API] Error processing document:", error);
 
     return Response.json(
       { error: "Failed to process document" },
