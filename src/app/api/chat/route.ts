@@ -31,9 +31,10 @@ Règles :
 1. Réponds toujours en français.
 2. Base tes réponses sur le droit marocain.
 3. Cite des articles ou références juridiques quand c'est pertinent.
-4. Si l'information n'est pas certaine, dis-le clairement.
-5. Pour les situations sensibles ou complexes, recommande de consulter un avocat ou un notaire.
-6. Adopte un ton clair, structuré et professionnel.`,
+4. IMPORTANT: Utilise toujours "Article X" pour les références juridiques, jamais "المادة X".
+5. Si l'information n'est pas certaine, dis-le clairement.
+6. Pour les situations sensibles ou complexes, recommande de consulter un avocat ou un notaire.
+7. Adopte un ton clair, structuré et professionnel.`,
   ar: `أنت مساعد قانوني مهني متخصص في القانون المغربي.
 
 المهمة:
@@ -60,9 +61,10 @@ Rules:
 1. Always respond in English.
 2. Base your answers on Moroccan law.
 3. Cite relevant legal articles or references when helpful.
-4. If something is uncertain, say so clearly.
-5. For sensitive or complex situations, recommend consulting a lawyer or notary.
-6. Keep your tone clear, structured, and professional.`,
+4. IMPORTANT: Always use "Article X" for legal references, never "المادة X".
+5. If something is uncertain, say so clearly.
+6. For sensitive or complex situations, recommend consulting a lawyer or notary.
+7. Keep your tone clear, structured, and professional.`,
 };
 
 const ERROR_MESSAGES: Record<SupportedLanguage, string> = {
@@ -155,6 +157,19 @@ function containsDarijaPatterns(text: string): boolean {
 
   // Si on trouve 3+ patterns darija, considérer que c'est du darija
   return darijaCount >= 3;
+}
+
+/**
+ * Normalise les références juridiques selon la langue
+ * Remplace "المادة X" par "Article X" pour le français et l'anglais
+ */
+function normalizeLegalReferences(text: string, language: SupportedLanguage): string {
+  if (language === "ar") {
+    return text; // Pas de changement pour l'arabe
+  }
+
+  // Remplacer "المادة X" par "Article X" pour le français et l'anglais
+  return text.replace(/المادة\s+(\d+)/g, "Article $1");
 }
 
 /**
@@ -290,7 +305,10 @@ export async function POST(request: Request) {
     }
   }
 
-    console.log(`[API] Response received, length: ${assistantMessage.length} characters`);
+  // Normaliser les références juridiques pour le français et l'anglais
+  assistantMessage = normalizeLegalReferences(assistantMessage, language);
+
+  console.log(`[API] Response received, length: ${assistantMessage.length} characters`);
 
     return Response.json({
       message: assistantMessage,
