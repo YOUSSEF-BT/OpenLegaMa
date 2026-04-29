@@ -6,7 +6,7 @@ import {
 } from "@/lib/domain-detection";
 import { getLanguageCode, type DetectedLanguage } from "@/lib/language-detection";
 
-type SupportedLanguage = "fr" | "ar" | "en" | "darija";
+type SupportedLanguage = "fr" | "ar" | "en";
 
 interface ChatMessage {
   role: "user" | "assistant";
@@ -62,37 +62,12 @@ Rules:
 4. If something is uncertain, say so clearly.
 5. For sensitive or complex situations, recommend consulting a lawyer or notary.
 6. Keep your tone clear, structured, and professional.`,
-  darija: `أنت مساعد قانوني محترف يجاوب بالدارجة المغربية الصافية.
-
-مهم جداً: جاوب دائماً بالدارجة المغربية الصافية، ماشي بالعربية الفصحى.
-
-أمثلة على كيفية الجواب:
-
-سؤال: "ضربني واحد الراجل شنو ندير ياش ناخد حقي بالقانون"
-جواب: "أول حاجة، لازم تمشي للشرطة وتقدم شكاية ضد الراجل اللي ضربك. هادشي كاين فالمادة 399 من القانون الجنائي المغربي اللي كاتعاقب اللي كيدبس الناس. بعد ما تقدم الشكاية، الشرطة غادي يديروا تحقيق وغادي يطلعو ليك شهادة طبية باش تثبت الضرر. من بعد، غادي تمشي للمحكمة باش تطلب حقك فالتعويض. نصيحتي: خلي معاك كل الدلائل (صور، شهادات طبية، شهادات الناس اللي شافو) باش تزيد قوي فالملف."
-
-سؤال: "كيفاش نقدر ندير طلاق بالتراضي فالمغرب"
-جواب: "باش تدير طلاق بالتراضي، لازم الزوجين يكونوا متفقين على كلشي. أول خطوة، لازم تمشيوا للمحامي باش يدير لكم عقد الطلاق بالتراضي. من بعد، غادي تمشيوا للمحكمة باش يصادقو على العقد. فالمحكمة، غادي يديروا جلسة باش يتأكدو أن الزوجين راضيين بالطلاق. بعد ما يصادقو، الطلاق غادي يكون رسمي. نصيحتي: قبل ما تديروا الطلاق، اتفقو على كلشي (الحضانة، النفقة، تقسيم الممتلكات) باش ما يكونش مشاكل من بعد."
-
-سؤال: "شنو حقوقي فاش كيتفصلني من الشغل"
-جواب: "حقتك فاش كيتفصل من الشغل كاين فقانون الشغل المغربي. أول حاجة، لازم يديرو ليك إشعار قبل الفصل بـ 30 يوم على الأقل. كاين حقك فالتعويض اللي كيتحسب على أساس عدد السنوات اللي خدمتي. كاين حقك فالراتب اللي باقي ليك والاجازات اللي ما أخدتيش. إلا كان الفصل تعسفي، تقدر تمشي للمحكمة باش تطالب بحقك. نصيحتي: خلي معاك كل الوثائق اللي تثبت خدمتك والراتب ديالك."
-
-القواعد:
-1. استعمل دائماً الدارجة المغربية الصافية
-2. استعمل الكلمات: شنو، كيفاش، واش، كاش، بغيتي، كاين، ماكينش، دابا، غادي، باش، ديال، كاع، حيت، فين، علاش
-3. استعمل "كا" قبل الفعل: كندري، كعرف، كقول
-4. استعمل "ما" + "ش" للنفي: ماكيدايرش، ماكيعرفش
-5. قسم الجواب على نقاط واضحة
-6. ختم بنصيحة عملية
-
-كون واضح، منظم، ومهني فالجواب.`,
 };
 
 const ERROR_MESSAGES: Record<SupportedLanguage, string> = {
   fr: "Désolé, une erreur s'est produite. Veuillez réessayer.",
   ar: "عذراً، حدث خطأ. يرجى إعادة المحاولة.",
   en: "Sorry, an error occurred. Please try again.",
-  darija: "عذراً، حصل خطأ. جرب تاني.",
 };
 
 const AMBIGUOUS_RESPONSES: Record<SupportedLanguage, string> = {
@@ -105,9 +80,6 @@ Pour vous aider utilement, précisez si vous parlez par exemple de droit de la f
   en: `Your question still seems broad or ambiguous.
 
 To help you properly, please clarify whether it relates to family law, labor law, business law, or a court procedure, and briefly describe your situation.`,
-  darija: `سؤالك ماشي واضح بزاف.
-
-باش نعاونك، قولي واش كتدري فالأسرة ولا الشغل ولا التجارة، واش كاين فالموضوع، واش بغيتي تعرف.`,
 };
 
 const OUT_OF_SCOPE_RESPONSES: Record<
@@ -138,14 +110,6 @@ Si vous le souhaitez, reformulez votre demande sous un angle juridique marocain.
 I can mainly help with Moroccan law: family, labor, business, procedures, contracts, and legal documents.
 
 If you want, you can rephrase your request from a Moroccan legal angle.`,
-  darija: (domain) =>
-    `هاد السؤال ماشي فمجالي.${
-      domain ? ` الموضوع اللي بان هو: ${domain}.` : ""
-    }
-
- أنا نقدر نعاونك فالقانون المغربي: الأسرة، الشغل، التجارة، المساطر، العقود، والوثائق.
-
- إلا بغيتي، قولي السؤال من ناحية قانونية.`,
 };
 
 /**
@@ -170,7 +134,10 @@ export async function POST(request: Request) {
   let language: SupportedLanguage = "fr";
 
   try {
+    console.log("[API] Chat request received");
+
     if (!process.env.GROQ_API_KEY) {
+      console.error("[API] GROQ_API_KEY not configured");
       return Response.json(
         { error: "API key not configured" },
         { status: 500 }
@@ -179,6 +146,8 @@ export async function POST(request: Request) {
 
     const body = await request.json();
     const messages = Array.isArray(body.messages) ? body.messages : [];
+
+    console.log(`[API] Processing ${messages.length} messages`);
 
     if (!Array.isArray(messages)) {
       return Response.json(
@@ -189,15 +158,19 @@ export async function POST(request: Request) {
 
     // DÉTECTION AUTOMATIQUE DE LA LANGUE
     language = detectUserLanguage(messages) as SupportedLanguage;
+    console.log(`[API] Detected language: ${language}`);
 
     const lastMessage = messages[messages.length - 1];
     const userQuestion =
       typeof lastMessage?.content === "string" ? lastMessage.content : "";
 
+    console.log(`[API] User question: "${userQuestion.substring(0, 50)}..."`);
+
     // Check for out-of-scope first (priority over ambiguous)
     const outOfScopeDomain = detectOutOfScopeDomain(userQuestion);
 
     if (outOfScopeDomain && !isJuridicalQuestion(userQuestion)) {
+      console.log(`[API] Out of scope domain detected: ${outOfScopeDomain}`);
       return Response.json({
         message: OUT_OF_SCOPE_RESPONSES[language](outOfScopeDomain),
         isOutOfScope: true,
@@ -207,6 +180,7 @@ export async function POST(request: Request) {
 
     // Then check for ambiguous questions
     if (isAmbiguousQuestion(userQuestion)) {
+      console.log("[API] Ambiguous question detected");
       return Response.json({
         message: AMBIGUOUS_RESPONSES[language],
         isAmbiguous: true,
@@ -215,8 +189,10 @@ export async function POST(request: Request) {
     }
 
     // Limit message history to avoid token limits
-    const maxHistoryLength = 10;
+    const maxHistoryLength = 5;
     const recentMessages = messages.slice(-maxHistoryLength);
+
+    console.log(`[API] Calling Groq API with model: llama-3.1-8b-instant`);
 
     const response = await groq.chat.completions.create({
       model: "llama-3.1-8b-instant",
@@ -231,11 +207,13 @@ export async function POST(request: Request) {
             typeof message.content === "string" ? message.content : String(message.content ?? ""),
         })),
       ],
-      temperature: 0.7,
-      max_tokens: 4096,
+      temperature: 0.4,
+      max_tokens: 400,
     });
 
     const assistantMessage = response.choices[0]?.message?.content || ERROR_MESSAGES[language];
+
+    console.log(`[API] Response received, length: ${assistantMessage.length} characters`);
 
     return Response.json({
       message: assistantMessage,
@@ -243,7 +221,7 @@ export async function POST(request: Request) {
       detectedLanguage: language,
     });
   } catch (error) {
-    console.error("Error calling Groq API:", error);
+    console.error("[API] Error calling Groq API:", error);
 
     // Always return 200 OK with a user-friendly error message
     // This prevents the UI from showing generic network errors

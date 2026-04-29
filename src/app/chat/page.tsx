@@ -21,11 +21,10 @@ import { AuthService } from "@/lib/auth-service";
 import { useMultilingualSpeechRecognition } from "@/lib/use-multilingual-speech-v2";
 import type { DetectedLanguage } from "@/lib/language-detection";
 
-const WELCOME_MESSAGES: Record<string, string> = {
-  fr: "🌟 Bienvenue ! Je suis votre assistant juridique marocain propulsé par l'IA. Écrivez dans votre langue (français, arabe, darija, anglais) - je comprendrai automatiquement !",
-  ar: "🌟 مرحباً ! أنا مساعدك القانوني المغربي المدع بالذكاء. اكتب بلغتك (العربية، الدارجة، الفرنسية، الإنجليزية) - سأفهم تلقائياً !",
-  en: "🌟 Welcome! I am your Moroccan legal assistant powered by AI. Write in your language (French, Arabic, Darija, English) - I'll understand automatically!",
-  darija: "🌟 مرحباً! أنا مساعدك القانوني بالدارجة. كتب بلغتك (العربية، الدارجة، الفرنسية، الإنجليزية) - غادي نفهم تلقائياً !",
+const WELCOME_MESSAGES: Record<SupportedLanguage, string> = {
+  fr: "🌟 Bienvenue ! Je suis votre assistant juridique marocain propulsé par l'IA. Écrivez dans votre langue (français, arabe, anglais) - je comprendrai automatiquement !",
+  ar: "🌟 مرحباً ! أنا مساعدك القانوني المغربي المدع بالذكاء. اكتب بلغتك (العربية، الفرنسية، الإنجليزية) - سأفهم تلقائياً !",
+  en: "🌟 Welcome! I am your Moroccan legal assistant powered by AI. Write in your language (French, Arabic, English) - I'll understand automatically!",
 };
 
 export default function ChatPage() {
@@ -199,9 +198,7 @@ export default function ChatPage() {
     setLanguage(newLanguage);
 
     // Mettre à jour la langue de reconnaissance vocale
-    if (newLanguage === 'darija') {
-      setSpeechLanguage('darija');
-    } else if (newLanguage === 'ar') {
+    if (newLanguage === 'ar') {
       setSpeechLanguage('ar');
     } else if (newLanguage === 'fr') {
       setSpeechLanguage('fr');

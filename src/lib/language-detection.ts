@@ -1,9 +1,9 @@
 /**
  * Service professionnel de détection de langue
- * Détecte automatiquement la langue du texte (français, arabe, darija, anglais)
+ * Détecte automatiquement la langue du texte (français, arabe, anglais)
  */
 
-export type DetectedLanguage = "fr" | "ar" | "darija" | "en";
+export type DetectedLanguage = "fr" | "ar" | "en";
 
 interface LanguageDetectionResult {
   language: DetectedLanguage;
@@ -156,38 +156,10 @@ export function detectLanguage(text: string): LanguageDetectionResult {
 
   // Si le texte a des caractères arabes
   if (hasArabic) {
-    // Comparer les scores pondérés
-    if (darijaScore > arabicScore) {
-      // Si le score darija est plus élevé, c'est du darija
-      return {
-        language: "darija",
-        confidence: Math.min(0.95, 0.5 + darijaRatio * 3),
-        isDarija: true,
-      };
-    }
-
-    // Si le score arabe est plus élevé, c'est de l'arabe standard
-    if (arabicScore > darijaScore) {
-      return {
-        language: "ar",
-        confidence: Math.min(0.9, 0.6 + arabicRatio * 2),
-        isDarija: false,
-      };
-    }
-
-    // Si les scores sont égaux ou proches, vérifier les patterns darija
-    if (darijaPatternCount > 0) {
-      return {
-        language: "darija",
-        confidence: Math.min(0.85, 0.5 + darijaRatio * 2),
-        isDarija: true,
-      };
-    }
-
-    // Par défaut pour l'arabe sans mots caractéristiques
+    // Si le texte a des caractères arabes, c'est de l'arabe standard
     return {
       language: "ar",
-      confidence: 0.7,
+      confidence: 0.8,
       isDarija: false,
     };
   }
@@ -224,16 +196,6 @@ export function detectLanguage(text: string): LanguageDetectionResult {
  * Détecte la langue pour les textes courts
  */
 function detectShortText(text: string): LanguageDetectionResult {
-  // Vérifier d'abord si c'est du darija
-  const darijaKeywordCount = countDarijaKeywords(text);
-  if (darijaKeywordCount > 0) {
-    return {
-      language: "darija",
-      confidence: 0.7,
-      isDarija: true,
-    };
-  }
-
   // Vérifier les caractères arabes
   if (hasArabicCharacters(text)) {
     return {

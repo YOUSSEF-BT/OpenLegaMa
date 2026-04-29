@@ -33,7 +33,6 @@ interface UseMultilingualSpeechRecognitionOptions {
 const LANGUAGE_TO_SPEECH_CODE: Record<DetectedLanguage, string> = {
   fr: "fr-FR",
   ar: "ar-SA",
-  darija: "ar-MA",
   en: "en-US",
 };
 
