@@ -40,7 +40,7 @@ export default function RegisterPage() {
     setIsLoading(true);
 
     try {
-      const result = AuthService.register(email, trimmedPassword, name);
+      const result = await AuthService.register(email, trimmedPassword, name);
 
       if (result.success) {
         setSuccess(true);
@@ -80,7 +80,7 @@ export default function RegisterPage() {
       login: "Se connecter",
       passwordMismatch: "Les mots de passe ne correspondent pas",
       registrationSuccess: "Compte créé avec succès ! Redirection...",
-      weakPassword: "Le mot de passe doit contenir au moins 6 caractères",
+      weakPassword: "Password must be at least 8 characters with uppercase, lowercase, numbers, and special characters",
       invalidEmail: "Format d'email invalide",
     },
     ar: {
@@ -102,7 +102,7 @@ export default function RegisterPage() {
       login: "تسجيل الدخول",
       passwordMismatch: "كلمات المرور غير متطابقة",
       registrationSuccess: "تم إنشاء الحساب بنجاح! جاري التوجيه...",
-      weakPassword: "يجب أن تحتوي كلمة المرور على 6 أحرف على الأقل",
+      weakPassword: "يجب أن تحتوي كلمة المرور على 8 أحرف على الأقل مع أحرف كبيرة وصغيرة وأرقام ورموز خاصة",
       invalidEmail: "تنسيق البريد الإلكتروني غير صالح",
     },
     en: {
@@ -124,7 +124,7 @@ export default function RegisterPage() {
       login: "Sign in",
       passwordMismatch: "Passwords do not match",
       registrationSuccess: "Account created successfully! Redirecting...",
-      weakPassword: "Password must be at least 6 characters",
+      weakPassword: "Password must be at least 8 characters with uppercase, lowercase, numbers, and special characters",
       invalidEmail: "Invalid email format",
     },
   };

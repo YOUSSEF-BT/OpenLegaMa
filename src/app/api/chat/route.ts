@@ -5,6 +5,7 @@ import {
   isJuridicalQuestion,
 } from "@/lib/domain-detection";
 import { getLanguageCode, type DetectedLanguage } from "@/lib/language-detection";
+import { apiRateLimiter, sanitizeForLogging } from "@/lib/security";
 
 type SupportedLanguage = "fr" | "ar" | "en";
 
@@ -195,6 +196,19 @@ export async function POST(request: Request) {
 
   try {
     console.log("[API] Chat request received");
+
+    // Rate limiting
+    const clientIp = request.headers.get('x-forwarded-for') || 'unknown';
+    if (!apiRateLimiter.isAllowed(clientIp)) {
+      const resetTime = apiRateLimiter.getResetTime(clientIp);
+      const waitTime = Math.ceil((resetTime - Date.now()) / 1000);
+      console.warn(`[API] Rate limit exceeded for ${clientIp}`);
+      return Response.json({
+        error: "Too many requests",
+        message: `Please wait ${waitTime} seconds before trying again`,
+        retryAfter: waitTime,
+      }, { status: 429 });
+    }
 
     if (!process.env.GROQ_API_KEY) {
       console.error("[API] GROQ_API_KEY not configured");

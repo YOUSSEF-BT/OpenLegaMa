@@ -1,4 +1,5 @@
 import type { SupportedLanguage } from "./chat-config";
+import { encryptData, decryptData } from './encryption';
 
 export interface Message {
   id: string;
@@ -28,31 +29,31 @@ export interface ConversationStorage {
 const STORAGE_KEY = "legal-bot-conversations";
 
 /**
- * Sauvegarde les conversations dans localStorage
+ * Sauvegarde les conversations dans localStorage (chiffré)
  */
 export function saveConversations(storage: ConversationStorage): void {
   try {
-    const data = JSON.stringify(storage);
-    localStorage.setItem(STORAGE_KEY, data);
+    const encryptedData = encryptData(storage);
+    localStorage.setItem(STORAGE_KEY, encryptedData);
   } catch (error) {
     console.error("Error saving conversations:", error);
   }
 }
 
 /**
- * Charge les conversations depuis localStorage
+ * Charge les conversations depuis localStorage (déchiffré)
  */
 export function loadConversations(): ConversationStorage {
   try {
-    const data = localStorage.getItem(STORAGE_KEY);
-    if (!data) {
+    const encryptedData = localStorage.getItem(STORAGE_KEY);
+    if (!encryptedData) {
       return {
         conversations: [],
         currentId: null,
       };
     }
 
-    const storage = JSON.parse(data) as ConversationStorage;
+    const storage = decryptData<ConversationStorage>(encryptedData);
 
     // Convertir les dates de string en Date
     storage.conversations = storage.conversations.map((conv) => ({

@@ -1,4 +1,5 @@
 import Groq from "groq-sdk";
+import { apiRateLimiter } from "@/lib/security";
 
 type SupportedLanguage = "fr" | "ar" | "en";
 
@@ -32,6 +33,19 @@ Analyze the attached document and answer the user's question in English.
 
 export async function POST(request: Request) {
   try {
+    // Rate limiting
+    const clientIp = request.headers.get('x-forwarded-for') || 'unknown';
+    if (!apiRateLimiter.isAllowed(clientIp)) {
+      const resetTime = apiRateLimiter.getResetTime(clientIp);
+      const waitTime = Math.ceil((resetTime - Date.now()) / 1000);
+      console.warn(`[Document API] Rate limit exceeded for ${clientIp}`);
+      return Response.json({
+        error: "Too many requests",
+        message: `Please wait ${waitTime} seconds before trying again`,
+        retryAfter: waitTime,
+      }, { status: 429 });
+    }
+
     const formData = await request.formData();
     const file = formData.get("file") as File | null;
     const query = String(formData.get("query") ?? "");

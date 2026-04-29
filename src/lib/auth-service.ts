@@ -1,3 +1,7 @@
+import bcrypt from 'bcryptjs';
+import { encryptData, decryptData } from './encryption';
+import { authRateLimiter } from './security';
+
 export interface User {
   id: string;
   email: string;
@@ -14,24 +18,45 @@ export interface AuthSession {
 
 const USERS_KEY = 'legal_bot_users';
 const SESSION_KEY = 'legal_bot_session';
+const SALT_ROUNDS = 10;
 
 export class AuthService {
-  // Get all users from localStorage
+  // Get all users from localStorage (encrypted)
   private static getUsers(): User[] {
     if (typeof window === 'undefined') return [];
-    const users = localStorage.getItem(USERS_KEY);
-    return users ? JSON.parse(users) : [];
+    try {
+      const encryptedUsers = localStorage.getItem(USERS_KEY);
+      if (!encryptedUsers) return [];
+      return decryptData<User[]>(encryptedUsers);
+    } catch (error) {
+      console.error('Error loading users:', error);
+      return [];
+    }
   }
 
-  // Save users to localStorage
+  // Save users to localStorage (encrypted)
   private static saveUsers(users: User[]): void {
     if (typeof window === 'undefined') return;
-    localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    try {
+      const encryptedUsers = encryptData(users);
+      localStorage.setItem(USERS_KEY, encryptedUsers);
+    } catch (error) {
+      console.error('Error saving users:', error);
+      throw new Error('Failed to save users');
+    }
   }
 
   // Register a new user
-  static register(email: string, password: string, name: string): { success: boolean; error?: string } {
+  static async register(email: string, password: string, name: string): Promise<{ success: boolean; error?: string }> {
     try {
+      // Rate limiting
+      const clientIp = typeof window !== 'undefined' ? 'client-' + email : 'server';
+      if (!authRateLimiter.isAllowed(clientIp)) {
+        const resetTime = authRateLimiter.getResetTime(clientIp);
+        const waitTime = Math.ceil((resetTime - Date.now()) / 1000);
+        return { success: false, error: `Too many registration attempts. Please wait ${waitTime} seconds.` };
+      }
+
       const users = this.getUsers();
 
       // Check if user already exists
@@ -47,15 +72,25 @@ export class AuthService {
       }
 
       // Validate password strength
-      if (password.length < 6) {
-        return { success: false, error: 'Password must be at least 6 characters' };
+      if (password.length < 8) {
+        return { success: false, error: 'Password must be at least 8 characters' };
+      }
+
+      // Validate password complexity
+      const hasUpperCase = /[A-Z]/.test(password);
+      const hasLowerCase = /[a-z]/.test(password);
+      const hasNumbers = /\d/.test(password);
+      const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+
+      if (!hasUpperCase || !hasLowerCase || !hasNumbers || !hasSpecialChar) {
+        return { success: false, error: 'Password must contain uppercase, lowercase, numbers, and special characters' };
       }
 
       // Create new user
       const newUser: User = {
         id: crypto.randomUUID(),
         email: email.toLowerCase(),
-        password: this.hashPassword(password),
+        password: await this.hashPassword(password),
         name: name || email.split('@')[0],
         createdAt: new Date().toISOString(),
       };
@@ -65,13 +100,22 @@ export class AuthService {
 
       return { success: true };
     } catch (error) {
+      console.error('Registration error:', error);
       return { success: false, error: 'Registration failed' };
     }
   }
 
   // Login user
-  static login(email: string, password: string): { success: boolean; error?: string; user?: Omit<User, 'password'> } {
+  static async login(email: string, password: string): Promise<{ success: boolean; error?: string; user?: Omit<User, 'password'> }> {
     try {
+      // Rate limiting
+      const clientIp = typeof window !== 'undefined' ? 'client-' + email : 'server';
+      if (!authRateLimiter.isAllowed(clientIp)) {
+        const resetTime = authRateLimiter.getResetTime(clientIp);
+        const waitTime = Math.ceil((resetTime - Date.now()) / 1000);
+        return { success: false, error: `Too many login attempts. Please wait ${waitTime} seconds.` };
+      }
+
       const users = this.getUsers();
       const user = users.find(u => u.email.toLowerCase() === email.toLowerCase());
 
@@ -80,7 +124,7 @@ export class AuthService {
       }
 
       // Verify password
-      if (!this.verifyPassword(password, user.password)) {
+      if (!(await this.verifyPassword(password, user.password))) {
         return { success: false, error: 'Invalid email or password' };
       }
 
@@ -96,10 +140,11 @@ export class AuthService {
         expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(), // 24 hours
       };
 
-      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      localStorage.setItem(SESSION_KEY, encryptData(session));
 
       return { success: true, user: session.user };
     } catch (error) {
+      console.error('Login error:', error);
       return { success: false, error: 'Login failed' };
     }
   }
@@ -110,21 +155,26 @@ export class AuthService {
     localStorage.removeItem(SESSION_KEY);
   }
 
-  // Get current session
+  // Get current session (encrypted)
   static getSession(): AuthSession | null {
     if (typeof window === 'undefined') return null;
-    const session = localStorage.getItem(SESSION_KEY);
-    if (!session) return null;
+    try {
+      const encryptedSession = localStorage.getItem(SESSION_KEY);
+      if (!encryptedSession) return null;
 
-    const sessionData: AuthSession = JSON.parse(session);
+      const sessionData: AuthSession = decryptData<AuthSession>(encryptedSession);
 
-    // Check if session is expired
-    if (new Date(sessionData.expiresAt) < new Date()) {
-      this.logout();
+      // Check if session is expired
+      if (new Date(sessionData.expiresAt) < new Date()) {
+        this.logout();
+        return null;
+      }
+
+      return sessionData;
+    } catch (error) {
+      console.error('Error loading session:', error);
       return null;
     }
-
-    return sessionData;
   }
 
   // Check if user is authenticated
@@ -138,21 +188,24 @@ export class AuthService {
     return session ? session.user : null;
   }
 
-  // Simple password hashing (for demo - use bcrypt in production)
-  private static hashPassword(password: string): string {
-    // Simple hash for demo purposes
-    let hash = 0;
-    for (let i = 0; i < password.length; i++) {
-      const char = password.charCodeAt(i);
-      hash = ((hash << 5) - hash) + char;
-      hash = hash & hash; // Convert to 32bit integer
+  // Secure password hashing using bcrypt
+  private static async hashPassword(password: string): Promise<string> {
+    try {
+      return await bcrypt.hash(password, SALT_ROUNDS);
+    } catch (error) {
+      console.error('Error hashing password:', error);
+      throw new Error('Failed to hash password');
     }
-    return hash.toString(16);
   }
 
-  // Verify password
-  private static verifyPassword(password: string, hash: string): boolean {
-    return this.hashPassword(password) === hash;
+  // Verify password using bcrypt
+  private static async verifyPassword(password: string, hash: string): Promise<boolean> {
+    try {
+      return await bcrypt.compare(password, hash);
+    } catch (error) {
+      console.error('Error verifying password:', error);
+      return false;
+    }
   }
 
   // Generate simple token

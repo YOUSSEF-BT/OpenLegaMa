@@ -24,7 +24,7 @@ export default function LoginPage() {
     setIsLoading(true);
 
     try {
-      const result = AuthService.login(email, password);
+      const result = await AuthService.login(email, password);
 
       if (result.success) {
         // Redirect to chat page after successful login
