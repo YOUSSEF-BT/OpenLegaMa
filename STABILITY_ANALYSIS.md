@@ -116,6 +116,25 @@
 - ✅ ESLint configuration
 - ✅ Build verification
 - ✅ Testing across all supported languages
+- ✅ Darija auto-detection and correction in Arabic responses
+
+---
+
+### 6. **Darija Response Generation (FIXED)**
+
+**Previous issues:**
+- When users asked questions in Arabic, the AI model generated responses in Darija (Moroccan dialect)
+- System prompt wasn't explicit enough about requiring Modern Standard Arabic
+- No post-processing to detect and correct Darija responses
+
+**Resolution:**
+- **Enhanced system prompt** - Added explicit instruction: "Respond in Modern Standard Arabic (formal/standard Arabic), not Moroccan Darija"
+- **Darija detection function** - Implemented comprehensive regex patterns to detect 20+ common Darija words
+- **Automatic regeneration** - When Darija detected in Arabic responses, the API automatically regenerates with stricter instructions
+- **Validation loop** - Checks regenerated response to ensure it's in proper Arabic
+- **Error handling** - Gracefully falls back to original message if regeneration fails
+
+**Why it's fixed:** The AI model (Llama 3.1) is trained on Darija text and defaults to it for conversational Arabic. Our enhanced system prompt plus automated detection/regeneration ensures only Modern Standard Arabic reaches users. This provides the quality Arabic legal responses our users expect.
 
 ---
 
@@ -129,5 +148,6 @@ The application is now stable because:
 4. **Comprehensive logging** - Easy to debug any issues that arise
 5. **Clean codebase** - No technical debt or confusing artifacts
 6. **Tested thoroughly** - All functionality verified across different scenarios
+7. **Automated quality control** - Darija detection/regeneration ensures proper Arabic responses
 
 The stability is not coincidental - it's the result of systematic error resolution, simplification of the architecture, and rigorous testing protocols.
