@@ -20,7 +20,7 @@ The goal is to help users ask legal questions and analyze legal documents in a s
 - Tailwind CSS
 - Groq API
 
-## Status
+## Status ⏳
 
 This project is still under development.  
 I will update the README with more details, screenshots, and demo when the first version is finished.
