@@ -1,16 +1,42 @@
 {
-  "name": "legal-bot",
+  "name": "openlegama",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "test:legal": "node --import tsx --test tests/legal-*.test.ts",
+    "benchmark:generate": "node --import tsx scripts/generate-legal-benchmark.ts",
+    "benchmark:evaluate": "node --import tsx scripts/evaluate-legal-benchmark.ts",
+    "benchmark:check": "node --import tsx scripts/evaluate-legal-benchmark.ts --check",
+    "benchmark:holdout:generate": "python3 scripts/generate_legal_holdout.py",
+    "benchmark:holdout:source:check": "python3 scripts/generate_legal_holdout.py --check",
+    "benchmark:holdout": "node --import tsx scripts/evaluate-legal-holdout.ts",
+    "benchmark:holdout:check": "node --import tsx scripts/evaluate-legal-holdout.ts --check",
+    "benchmark:manual-regressions": "node --import tsx scripts/evaluate-manual-regressions.ts",
+    "benchmark:quality-regressions": "node --import tsx scripts/evaluate-quality-regressions.ts",
+    "registry:sync": "python3 scripts/sync_legal_registry.py",
+    "registry:check": "python3 scripts/sync_legal_registry.py --check",
+    "registry:update": "npm run registry:sync && npm run corpus:queue",
+    "corpus:queue": "python3 scripts/prepare_legal_ingestion_queue.py",
+    "corpus:queue:check": "python3 scripts/prepare_legal_ingestion_queue.py --check",
+    "corpus:stage": ".venv-corpus/bin/python scripts/stage_legal_ingestion_batch.py",
+    "corpus:stage:check": "python3 scripts/stage_legal_ingestion_batch.py --check",
+    "corpus:temporal:check": "python3 scripts/validate_legal_temporal_reviews.py",
+    "check": "npm run typecheck && npm run lint && npm run test && npm run corpus:check && npm run registry:check && npm run corpus:queue:check && npm run corpus:stage:check && npm run corpus:temporal:check && npm run benchmark:check && npm run benchmark:holdout:source:check && npm run benchmark:holdout:check && npm run build",
+    "audit:prod": "npm audit --omit=dev --audit-level=high",
+    "corpus:setup": "python3 -m venv .venv-corpus && .venv-corpus/bin/python -m pip install -r requirements-corpus.txt",
+    "corpus:ingest": ".venv-corpus/bin/python scripts/ingest_legal_corpus.py",
+    "corpus:refresh": ".venv-corpus/bin/python scripts/ingest_legal_corpus.py --refresh",
+    "corpus:check": "python3 scripts/ingest_legal_corpus.py --check"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.90.0",
     "@base-ui/react": "^1.4.1",
+    "@sendgrid/mail": "^8.1.6",
     "@tsparticles/engine": "^3.9.1",
     "@tsparticles/react": "^3.0.0",
     "@tsparticles/slim": "^3.9.1",
@@ -37,9 +63,13 @@
     "@types/node": "^20",
     "@types/react": "^18.3.1",
     "@types/react-dom": "^18.3.1",
-    "eslint": "^8",
+    "eslint": "^9.39.5",
     "eslint-config-next": "^16.2.4",
     "tailwindcss": "^4",
+    "tsx": "^4.23.0",
     "typescript": "^5"
+  },
+  "overrides": {
+    "postcss": "8.5.10"
   }
 }

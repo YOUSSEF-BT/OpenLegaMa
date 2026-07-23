@@ -1,3 +1,5 @@
+"use client";
+
 export function BalanceLogo({ className = "" }: { className?: string }) {
   return (
     <svg

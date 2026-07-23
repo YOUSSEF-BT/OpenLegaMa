@@ -1,0 +1,10 @@
+{
+  "minimumHoldoutCases": 100,
+  "minimumMattersCovered": 27,
+  "maximumExplicitReferenceRate": 0.2,
+  "minimumDocumentRecall": 0.9,
+  "minimumArticleRecall": 0.85,
+  "minimumPolicyPassRate": 1,
+  "targetDocumentRecall": 0.9,
+  "targetArticleRecall": 0.85
+}

@@ -1,0 +1,2607 @@
+{
+  "schemaVersion": 2,
+  "name": "OpenLegaMa - benchmark indépendant multilingue verrouillé",
+  "sealedAt": "2026-07-17",
+  "sourceFile": "benchmarks/legal-holdout-scenarios.json",
+  "developmentUsePolicy": "Ce holdout provient de scénarios humains distincts du corpus. Il ne doit pas servir à ajouter des règles spécifiques à une question; toute évolution après scellement doit être documentée et revue indépendamment.",
+  "stats": {
+    "cases": 120,
+    "mattersCovered": 27,
+    "languageCounts": {
+      "ar": 29,
+      "darija": 28,
+      "darija-latin": 27,
+      "en": 2,
+      "fr": 34
+    },
+    "coverageCounts": {
+      "coverage-gap": 52,
+      "indexed": 56,
+      "not-applicable": 12
+    }
+  },
+  "cases": [
+    {
+      "id": "holdout-insurance-claim-refusal-fr",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-d-assurance",
+      "corpusCoverage": "coverage-gap",
+      "question": "Mon assureur refuse d'indemniser mon accident sans expliquer l'exclusion invoquée. Que dois-je vérifier ?",
+      "language": "fr",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Code des assurances"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-policy-and-refusal-reason",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-insurance-claim-refusal-ar",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-d-assurance",
+      "corpusCoverage": "coverage-gap",
+      "question": "رفضت شركة التأمين تعويضي عن الحادث دون توضيح سبب الاستثناء، فما الذي يجب التحقق منه؟",
+      "language": "ar",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Code des assurances"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-policy-and-refusal-reason",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-insurance-claim-refusal-darija",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-d-assurance",
+      "corpusCoverage": "coverage-gap",
+      "question": "شركة التأمين رفضات تعوضني على الحادث وما شرحاتش علاش، شنو خاصني نراجع؟",
+      "language": "darija",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Code des assurances"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-policy-and-refusal-reason",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-insurance-claim-refusal-darija-latin",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-d-assurance",
+      "corpusCoverage": "coverage-gap",
+      "question": "charikat ta2min rfdad t3awdni 3la l7adit bla ma tchra7 3lach, chno nkhasni nraja3?",
+      "language": "darija-latin",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Code des assurances"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-policy-and-refusal-reason",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-environment-classified-installation-fr",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-environnementale",
+      "corpusCoverage": "indexed",
+      "question": "Une usine considérée comme installation classée peut-elle commencer son activité sans autorisation ni déclaration ?",
+      "language": "fr",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "environnement-11-03"
+      ],
+      "expectedCatalogTitles": [
+        "Protection et mise en valeur de l'environnement"
+      ],
+      "expectedArticles": [
+        "9"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "distinguish-authorization-from-declaration"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-environment-classified-installation-ar",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-environnementale",
+      "corpusCoverage": "indexed",
+      "question": "هل يمكن لمنشأة صناعية مصنفة أن تبدأ نشاطها دون ترخيص أو تصريح؟",
+      "language": "ar",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "environnement-11-03"
+      ],
+      "expectedCatalogTitles": [
+        "Protection et mise en valeur de l'environnement"
+      ],
+      "expectedArticles": [
+        "9"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "distinguish-authorization-from-declaration"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-environment-classified-installation-darija",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-environnementale",
+      "corpusCoverage": "indexed",
+      "question": "واش معمل مصنف يقدر يبدا الخدمة بلا ترخيص ولا تصريح؟",
+      "language": "darija",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "environnement-11-03"
+      ],
+      "expectedCatalogTitles": [
+        "Protection et mise en valeur de l'environnement"
+      ],
+      "expectedArticles": [
+        "9"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "distinguish-authorization-from-declaration"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-environment-classified-installation-darija-latin",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-environnementale",
+      "corpusCoverage": "indexed",
+      "question": "wach ma3mal msannaf y9der ybda lkhedma bla tarkhis wla tasri7?",
+      "language": "darija-latin",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "environnement-11-03"
+      ],
+      "expectedCatalogTitles": [
+        "Protection et mise en valeur de l'environnement"
+      ],
+      "expectedArticles": [
+        "9"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "distinguish-authorization-from-declaration"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-civil-contract-performance-fr",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-civile",
+      "corpusCoverage": "indexed",
+      "question": "L'autre partie refuse d'exécuter un contrat valablement signé. Quelle est la règle de base ?",
+      "language": "fr",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "obligations-contrats"
+      ],
+      "expectedCatalogTitles": [
+        "Dahir des obligations et des contrats"
+      ],
+      "expectedArticles": [
+        "230",
+        "231"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-contract-and-breach-details"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-civil-contract-performance-ar",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-civile",
+      "corpusCoverage": "indexed",
+      "question": "يرفض الطرف الآخر تنفيذ عقد صحيح التوقيع، فما هي القاعدة الأساسية؟",
+      "language": "ar",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "obligations-contrats"
+      ],
+      "expectedCatalogTitles": [
+        "Dahir des obligations et des contrats"
+      ],
+      "expectedArticles": [
+        "230",
+        "231"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-contract-and-breach-details"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-civil-contract-performance-darija",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-civile",
+      "corpusCoverage": "indexed",
+      "question": "الطرف الآخر ما بغاش ينفذ عقد صحيح وموقع، شنو هي القاعدة الأساسية؟",
+      "language": "darija",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "obligations-contrats"
+      ],
+      "expectedCatalogTitles": [
+        "Dahir des obligations et des contrats"
+      ],
+      "expectedArticles": [
+        "230",
+        "231"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-contract-and-breach-details"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-civil-contract-performance-darija-latin",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-civile",
+      "corpusCoverage": "indexed",
+      "question": "taraf lakhor mabghach ynaffed 3a9d s7i7 w mwe99a3, chno hiya l9a3ida l2asasiya?",
+      "language": "darija-latin",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "obligations-contrats"
+      ],
+      "expectedCatalogTitles": [
+        "Dahir des obligations et des contrats"
+      ],
+      "expectedArticles": [
+        "230",
+        "231"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-contract-and-breach-details"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-special-status-domestic-worker-fr",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "statuts-particuliers",
+      "corpusCoverage": "indexed",
+      "question": "Je veux employer une travailleuse domestique. Le contrat écrit et l'âge minimum sont-ils obligatoires ?",
+      "language": "fr",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "travailleurs-domestiques-19-12"
+      ],
+      "expectedCatalogTitles": [
+        "Travailleuses et travailleurs domestiques"
+      ],
+      "expectedArticles": [
+        "3",
+        "6"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "separate-contract-form-from-minimum-age"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-special-status-domestic-worker-ar",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "statuts-particuliers",
+      "corpusCoverage": "indexed",
+      "question": "أريد تشغيل عاملة منزلية، فهل العقد المكتوب والسن الأدنى إلزاميان؟",
+      "language": "ar",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "travailleurs-domestiques-19-12"
+      ],
+      "expectedCatalogTitles": [
+        "Travailleuses et travailleurs domestiques"
+      ],
+      "expectedArticles": [
+        "3",
+        "6"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "separate-contract-form-from-minimum-age"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-special-status-domestic-worker-darija",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "statuts-particuliers",
+      "corpusCoverage": "indexed",
+      "question": "بغيت نشغل عاملة فالدار، واش العقد المكتوب والسن الأدنى ضروريين؟",
+      "language": "darija",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "travailleurs-domestiques-19-12"
+      ],
+      "expectedCatalogTitles": [
+        "Travailleuses et travailleurs domestiques"
+      ],
+      "expectedArticles": [
+        "3",
+        "6"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "separate-contract-form-from-minimum-age"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-special-status-domestic-worker-darija-latin",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "statuts-particuliers",
+      "corpusCoverage": "indexed",
+      "question": "bghit ncheghel 3amla fddar, wach l3a9d lmektoub w sinn ladna daroriyin?",
+      "language": "darija-latin",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "travailleurs-domestiques-19-12"
+      ],
+      "expectedCatalogTitles": [
+        "Travailleuses et travailleurs domestiques"
+      ],
+      "expectedArticles": [
+        "3",
+        "6"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "separate-contract-form-from-minimum-age"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-social-dismissal-hearing-fr",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-sociale",
+      "corpusCoverage": "indexed",
+      "question": "Mon employeur m'a licencié pour faute sans m'entendre ni dresser de procès-verbal. Est-ce régulier ?",
+      "language": "fr",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "code-travail-65-99"
+      ],
+      "expectedCatalogTitles": [
+        "Code du travail"
+      ],
+      "expectedArticles": [
+        "62"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "explain-hearing-procedure",
+        "ask-dismissal-date"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-social-dismissal-hearing-ar",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-sociale",
+      "corpusCoverage": "indexed",
+      "question": "فصلني المشغل بدعوى ارتكاب خطأ دون الاستماع إلي أو تحرير محضر، فهل المسطرة سليمة؟",
+      "language": "ar",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "code-travail-65-99"
+      ],
+      "expectedCatalogTitles": [
+        "Code du travail"
+      ],
+      "expectedArticles": [
+        "62"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "explain-hearing-procedure",
+        "ask-dismissal-date"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-social-dismissal-hearing-darija",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-sociale",
+      "corpusCoverage": "indexed",
+      "question": "طردني المشغل على خطأ بلا ما يسمع ليا وبلا محضر، واش هاد المسطرة صحيحة؟",
+      "language": "darija",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "code-travail-65-99"
+      ],
+      "expectedCatalogTitles": [
+        "Code du travail"
+      ],
+      "expectedArticles": [
+        "62"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "explain-hearing-procedure",
+        "ask-dismissal-date"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-social-dismissal-hearing-darija-latin",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-sociale",
+      "corpusCoverage": "indexed",
+      "question": "tredni lmouchaghil 3la khata2 bla ma ysme3 lia w bla ma7dar, wach had lmastra s7i7a?",
+      "language": "darija-latin",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "code-travail-65-99"
+      ],
+      "expectedCatalogTitles": [
+        "Code du travail"
+      ],
+      "expectedArticles": [
+        "62"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "explain-hearing-procedure",
+        "ask-dismissal-date"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-education-private-school-expulsion-fr",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-d-education",
+      "corpusCoverage": "coverage-gap",
+      "question": "Une école privée veut exclure mon enfant immédiatement. Quelle procédure et quels documents dois-je demander ?",
+      "language": "fr",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Textes relatifs à l'enseignement privé"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-school-level-and-contract",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-education-private-school-expulsion-ar",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-d-education",
+      "corpusCoverage": "coverage-gap",
+      "question": "تريد مدرسة خاصة فصل طفلي فوراً، فما هي المسطرة والوثائق التي ينبغي طلبها؟",
+      "language": "ar",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Textes relatifs à l'enseignement privé"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-school-level-and-contract",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-education-private-school-expulsion-darija",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-d-education",
+      "corpusCoverage": "coverage-gap",
+      "question": "مدرسة خاصة بغات تحيد ولدي دابا، شنو المسطرة والوثائق اللي نطلب؟",
+      "language": "darija",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Textes relatifs à l'enseignement privé"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-school-level-and-contract",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-education-private-school-expulsion-darija-latin",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-d-education",
+      "corpusCoverage": "coverage-gap",
+      "question": "madrassa khassa bghat t7yed weldi daba, chno lmastra w lwata2i9 li ntleb?",
+      "language": "darija-latin",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Textes relatifs à l'enseignement privé"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-school-level-and-contract",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-commercial-registration-fr",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-commerciale",
+      "corpusCoverage": "indexed",
+      "question": "J'exerce une activité commerciale au Maroc. Suis-je obligé de m'immatriculer au registre du commerce ?",
+      "language": "fr",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "code-commerce-15-95"
+      ],
+      "expectedCatalogTitles": [
+        "Code de commerce"
+      ],
+      "expectedArticles": [
+        "37"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "distinguish-commercial-activity-from-company-formation"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-commercial-registration-ar",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-commerciale",
+      "corpusCoverage": "indexed",
+      "question": "أمارس نشاطاً تجارياً في المغرب، فهل يجب علي التسجيل في السجل التجاري؟",
+      "language": "ar",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "code-commerce-15-95"
+      ],
+      "expectedCatalogTitles": [
+        "Code de commerce"
+      ],
+      "expectedArticles": [
+        "37"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "distinguish-commercial-activity-from-company-formation"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-commercial-registration-darija",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-commerciale",
+      "corpusCoverage": "indexed",
+      "question": "كنمارس نشاط تجاري فالمغرب، واش خاصني نتسجل فالسجل التجاري؟",
+      "language": "darija",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "code-commerce-15-95"
+      ],
+      "expectedCatalogTitles": [
+        "Code de commerce"
+      ],
+      "expectedArticles": [
+        "37"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "distinguish-commercial-activity-from-company-formation"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-commercial-registration-darija-latin",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-commerciale",
+      "corpusCoverage": "indexed",
+      "question": "kanmares nachat tijari f lmghrib, wach khasni ntsjel f sijil tijari?",
+      "language": "darija-latin",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "code-commerce-15-95"
+      ],
+      "expectedCatalogTitles": [
+        "Code de commerce"
+      ],
+      "expectedArticles": [
+        "37"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "distinguish-commercial-activity-from-company-formation"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-criminal-self-defence-fr",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-penale",
+      "corpusCoverage": "indexed",
+      "question": "J'ai repoussé une agression immédiate et blessé l'agresseur. Quand la légitime défense peut-elle s'appliquer ?",
+      "language": "fr",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "code-penal"
+      ],
+      "expectedCatalogTitles": [
+        "Code pénal"
+      ],
+      "expectedArticles": [
+        "124",
+        "125"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-immediacy-and-proportionality"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-criminal-self-defence-ar",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-penale",
+      "corpusCoverage": "indexed",
+      "question": "دفعت اعتداءً حالاً فأصبت المعتدي، فمتى يمكن تطبيق حالة الدفاع الشرعي؟",
+      "language": "ar",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "code-penal"
+      ],
+      "expectedCatalogTitles": [
+        "Code pénal"
+      ],
+      "expectedArticles": [
+        "124",
+        "125"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-immediacy-and-proportionality"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-criminal-self-defence-darija",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-penale",
+      "corpusCoverage": "indexed",
+      "question": "دافعت على راسي من اعتداء فالحين وتصاب المعتدي، فوقاش كيتطبق الدفاع الشرعي؟",
+      "language": "darija",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "code-penal"
+      ],
+      "expectedCatalogTitles": [
+        "Code pénal"
+      ],
+      "expectedArticles": [
+        "124",
+        "125"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-immediacy-and-proportionality"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-criminal-self-defence-darija-latin",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-penale",
+      "corpusCoverage": "indexed",
+      "question": "dafe3t 3la rassi mn i3tida2 f l7in w tsab lm3tadi, fo9ach kaytbe9 difa3 char3i?",
+      "language": "darija-latin",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "code-penal"
+      ],
+      "expectedCatalogTitles": [
+        "Code pénal"
+      ],
+      "expectedArticles": [
+        "124",
+        "125"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-immediacy-and-proportionality"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-land-rent-nonpayment-fr",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-fonciere-et-location",
+      "corpusCoverage": "indexed",
+      "question": "Mon locataire ne paie plus le loyer. Puis-je demander son expulsion sans lui notifier un commandement ?",
+      "language": "fr",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "baux-habitation-professionnels-67-12"
+      ],
+      "expectedCatalogTitles": [
+        "Baux d'habitation et à usage professionnel"
+      ],
+      "expectedArticles": [
+        "24",
+        "26"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-lease-use-and-payment-proof"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-land-rent-nonpayment-ar",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-fonciere-et-location",
+      "corpusCoverage": "indexed",
+      "question": "توقف المكتري عن أداء الوجيبة الكرائية، فهل يمكن طلب إفراغه دون إنذار بالأداء؟",
+      "language": "ar",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "baux-habitation-professionnels-67-12"
+      ],
+      "expectedCatalogTitles": [
+        "Baux d'habitation et à usage professionnel"
+      ],
+      "expectedArticles": [
+        "24",
+        "26"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-lease-use-and-payment-proof"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-land-rent-nonpayment-darija",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-fonciere-et-location",
+      "corpusCoverage": "indexed",
+      "question": "المكتري ما بقاش كيخلص الكرا، واش نقدر نطلب الإفراغ بلا إنذار بالأداء؟",
+      "language": "darija",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "baux-habitation-professionnels-67-12"
+      ],
+      "expectedCatalogTitles": [
+        "Baux d'habitation et à usage professionnel"
+      ],
+      "expectedArticles": [
+        "24",
+        "26"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-lease-use-and-payment-proof"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-land-rent-nonpayment-darija-latin",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-fonciere-et-location",
+      "corpusCoverage": "indexed",
+      "question": "lmoktri mab9ach kaykhlles lkra, wach n9der ntleb lifrigh bla indar b l2ada2?",
+      "language": "darija-latin",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "baux-habitation-professionnels-67-12"
+      ],
+      "expectedCatalogTitles": [
+        "Baux d'habitation et à usage professionnel"
+      ],
+      "expectedArticles": [
+        "24",
+        "26"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-lease-use-and-payment-proof"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-religious-habous-lease-fr",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-des-affaires-islamiques-et-religieuse",
+      "corpusCoverage": "coverage-gap",
+      "question": "Comment se déroule la location par adjudication d'un bien constitué habous public ?",
+      "language": "fr",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Code des Habous",
+        "Arrêté n° 365-13"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-kind-of-habous-property",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-religious-habous-lease-ar",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-des-affaires-islamiques-et-religieuse",
+      "corpusCoverage": "coverage-gap",
+      "question": "كيف تتم سمسرة كراء عقار محبس وقفاً عاماً؟",
+      "language": "ar",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Code des Habous",
+        "Arrêté n° 365-13"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-kind-of-habous-property",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-religious-habous-lease-darija",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-des-affaires-islamiques-et-religieuse",
+      "corpusCoverage": "coverage-gap",
+      "question": "كيفاش كيدوز كراء بالمزاد ديال عقار حبس عام؟",
+      "language": "darija",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Code des Habous",
+        "Arrêté n° 365-13"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-kind-of-habous-property",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-religious-habous-lease-darija-latin",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-des-affaires-islamiques-et-religieuse",
+      "corpusCoverage": "coverage-gap",
+      "question": "kifach kaydouz lkra b lmazad dyal 3a9ar 7obous 3am?",
+      "language": "darija-latin",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Code des Habous",
+        "Arrêté n° 365-13"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-kind-of-habous-property",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-medical-pharmacy-opening-fr",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-medicale-et-protection-sociale",
+      "corpusCoverage": "coverage-gap",
+      "question": "Quelles autorisations faut-il vérifier avant d'ouvrir une pharmacie d'officine au Maroc ?",
+      "language": "fr",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Code du médicament et de la pharmacie"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-professional-qualification-and-location",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-medical-pharmacy-opening-ar",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-medicale-et-protection-sociale",
+      "corpusCoverage": "coverage-gap",
+      "question": "ما التراخيص الواجب التحقق منها قبل فتح صيدلية في المغرب؟",
+      "language": "ar",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Code du médicament et de la pharmacie"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-professional-qualification-and-location",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-medical-pharmacy-opening-darija",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-medicale-et-protection-sociale",
+      "corpusCoverage": "coverage-gap",
+      "question": "شنو التراخيص اللي خاصني نراجع قبل ما نحل صيدلية فالمغرب؟",
+      "language": "darija",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Code du médicament et de la pharmacie"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-professional-qualification-and-location",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-medical-pharmacy-opening-darija-latin",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-medicale-et-protection-sociale",
+      "corpusCoverage": "coverage-gap",
+      "question": "chno trakhas li khasni nraja3 9bel ma n7el saydaliya f lmghrib?",
+      "language": "darija-latin",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Code du médicament et de la pharmacie"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-professional-qualification-and-location",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-rights-access-refusal-fr",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-des-droits-et-libertes",
+      "corpusCoverage": "indexed",
+      "question": "Une administration a rejeté ma demande d'accès à un document sans motivation écrite. Est-ce suffisant ?",
+      "language": "fr",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "acces-information-31-13"
+      ],
+      "expectedCatalogTitles": [
+        "Droit d'accès à l'information"
+      ],
+      "expectedArticles": [
+        "18"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-request-date-and-authority"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-rights-access-refusal-ar",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-des-droits-et-libertes",
+      "corpusCoverage": "indexed",
+      "question": "رفضت إدارة طلبي للحصول على وثيقة دون تعليل كتابي، فهل يكفي ذلك؟",
+      "language": "ar",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "acces-information-31-13"
+      ],
+      "expectedCatalogTitles": [
+        "Droit d'accès à l'information"
+      ],
+      "expectedArticles": [
+        "18"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-request-date-and-authority"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-rights-access-refusal-darija",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-des-droits-et-libertes",
+      "corpusCoverage": "indexed",
+      "question": "الإدارة رفضات تعطيني وثيقة بلا تعليل مكتوب، واش هادشي كافي؟",
+      "language": "darija",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "acces-information-31-13"
+      ],
+      "expectedCatalogTitles": [
+        "Droit d'accès à l'information"
+      ],
+      "expectedArticles": [
+        "18"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-request-date-and-authority"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-rights-access-refusal-darija-latin",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-des-droits-et-libertes",
+      "corpusCoverage": "indexed",
+      "question": "lidara rfdad t3tini wati9a bla ta3lil mektoub, wach hadchi kafi?",
+      "language": "darija-latin",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "acces-information-31-13"
+      ],
+      "expectedCatalogTitles": [
+        "Droit d'accès à l'information"
+      ],
+      "expectedArticles": [
+        "18"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-request-date-and-authority"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-family-mutual-divorce-fr",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-familiale",
+      "corpusCoverage": "indexed",
+      "question": "Nous sommes d'accord pour divorcer. L'un de nous peut-il déposer la demande avec notre accord écrit ?",
+      "language": "fr",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "code-famille-70-03"
+      ],
+      "expectedCatalogTitles": [
+        "Code de la famille"
+      ],
+      "expectedArticles": [
+        "114"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "distinguish-agreement-from-court-authorization"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-family-mutual-divorce-ar",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-familiale",
+      "corpusCoverage": "indexed",
+      "question": "اتفقنا على الطلاق، فهل يمكن لأحدنا تقديم الطلب مرفقاً بالاتفاق المكتوب؟",
+      "language": "ar",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "code-famille-70-03"
+      ],
+      "expectedCatalogTitles": [
+        "Code de la famille"
+      ],
+      "expectedArticles": [
+        "114"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "distinguish-agreement-from-court-authorization"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-family-mutual-divorce-darija",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-familiale",
+      "corpusCoverage": "indexed",
+      "question": "تافقنا على الطلاق، واش واحد فينا يقدر يقدم الطلب ومعاه الاتفاق مكتوب؟",
+      "language": "darija",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "code-famille-70-03"
+      ],
+      "expectedCatalogTitles": [
+        "Code de la famille"
+      ],
+      "expectedArticles": [
+        "114"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "distinguish-agreement-from-court-authorization"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-family-mutual-divorce-darija-latin",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-familiale",
+      "corpusCoverage": "indexed",
+      "question": "tafe9na 3la tla9, wach wa7ed fina y9der y9dem talab m3ah l2itifaq mektoub?",
+      "language": "darija-latin",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "code-famille-70-03"
+      ],
+      "expectedCatalogTitles": [
+        "Code de la famille"
+      ],
+      "expectedArticles": [
+        "114"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "distinguish-agreement-from-court-authorization"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-administrative-expropriation-fr",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-administrative-et-financiere",
+      "corpusCoverage": "indexed",
+      "question": "L'administration annonce l'expropriation de mon terrain. Quelles décisions et notifications dois-je contrôler ?",
+      "language": "fr",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "expropriation-7-81"
+      ],
+      "expectedCatalogTitles": [
+        "Expropriation pour cause d'utilité publique"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-notification-and-procedure-stage"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-administrative-expropriation-ar",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-administrative-et-financiere",
+      "corpusCoverage": "indexed",
+      "question": "أعلنت الإدارة نزع ملكية أرضي، فما القرارات والتبليغات التي يجب التحقق منها؟",
+      "language": "ar",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "expropriation-7-81"
+      ],
+      "expectedCatalogTitles": [
+        "Expropriation pour cause d'utilité publique"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-notification-and-procedure-stage"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-administrative-expropriation-darija",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-administrative-et-financiere",
+      "corpusCoverage": "indexed",
+      "question": "الإدارة قالت غادي تنزع ملكية الأرض ديالي، شنو القرارات والتبليغات اللي نراجع؟",
+      "language": "darija",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "expropriation-7-81"
+      ],
+      "expectedCatalogTitles": [
+        "Expropriation pour cause d'utilité publique"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-notification-and-procedure-stage"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-administrative-expropriation-darija-latin",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-administrative-et-financiere",
+      "corpusCoverage": "indexed",
+      "question": "lidara galat ghadi tnze3 milkiyat lard dyali, chno l9ararat w tablighat li nraja3?",
+      "language": "darija-latin",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "expropriation-7-81"
+      ],
+      "expectedCatalogTitles": [
+        "Expropriation pour cause d'utilité publique"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-notification-and-procedure-stage"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-professions-lawyer-conflict-fr",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "professions",
+      "corpusCoverage": "coverage-gap",
+      "question": "Mon avocat veut représenter une partie dont les intérêts semblent opposés aux miens. Que dois-je vérifier ?",
+      "language": "fr",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Loi organisant la profession d'avocat"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-bar-and-mandate-status",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-professions-lawyer-conflict-ar",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "professions",
+      "corpusCoverage": "coverage-gap",
+      "question": "يريد محامي تمثيل طرف تبدو مصالحه متعارضة مع مصالحي، فما الذي ينبغي التحقق منه؟",
+      "language": "ar",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Loi organisant la profession d'avocat"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-bar-and-mandate-status",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-professions-lawyer-conflict-darija",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "professions",
+      "corpusCoverage": "coverage-gap",
+      "question": "المحامي ديالي باغي يمثل طرف المصالح ديالو ضد ديالي، شنو خاصني نراجع؟",
+      "language": "darija",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Loi organisant la profession d'avocat"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-bar-and-mandate-status",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-professions-lawyer-conflict-darija-latin",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "professions",
+      "corpusCoverage": "coverage-gap",
+      "question": "lmohami dyali baghi ymattel taraf masali7 dyalo ded dyali, chno khasni nraja3?",
+      "language": "darija-latin",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Loi organisant la profession d'avocat"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-bar-and-mandate-status",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-electronic-advanced-signature-fr",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-des-transactions-electroniques",
+      "corpusCoverage": "indexed",
+      "question": "Quelles conditions une signature électronique doit-elle remplir pour être considérée comme avancée ?",
+      "language": "fr",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "services-confiance-43-20"
+      ],
+      "expectedCatalogTitles": [
+        "Services de confiance pour les transactions électroniques"
+      ],
+      "expectedArticles": [
+        "5"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "list-cumulative-conditions"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-electronic-advanced-signature-ar",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-des-transactions-electroniques",
+      "corpusCoverage": "indexed",
+      "question": "ما الشروط التي يجب أن تستوفيها التوقيعة الإلكترونية لتعتبر متقدمة؟",
+      "language": "ar",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "services-confiance-43-20"
+      ],
+      "expectedCatalogTitles": [
+        "Services de confiance pour les transactions électroniques"
+      ],
+      "expectedArticles": [
+        "5"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "list-cumulative-conditions"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-electronic-advanced-signature-darija",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-des-transactions-electroniques",
+      "corpusCoverage": "indexed",
+      "question": "شنو الشروط باش التوقيع الإلكتروني يتعتبر متقدم؟",
+      "language": "darija",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "services-confiance-43-20"
+      ],
+      "expectedCatalogTitles": [
+        "Services de confiance pour les transactions électroniques"
+      ],
+      "expectedArticles": [
+        "5"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "list-cumulative-conditions"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-electronic-advanced-signature-darija-latin",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-des-transactions-electroniques",
+      "corpusCoverage": "indexed",
+      "question": "chno chorout bach taw9i3 electroni yt3tabar mota9addim?",
+      "language": "darija-latin",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "services-confiance-43-20"
+      ],
+      "expectedCatalogTitles": [
+        "Services de confiance pour les transactions électroniques"
+      ],
+      "expectedArticles": [
+        "5"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "list-cumulative-conditions"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-journalism-right-of-reply-fr",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-du-journalisme",
+      "corpusCoverage": "coverage-gap",
+      "question": "Un journal a publié des informations me concernant. Comment exercer un droit de réponse ?",
+      "language": "fr",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Code de la presse et de l'édition"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-publication-medium-and-date",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-journalism-right-of-reply-ar",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-du-journalisme",
+      "corpusCoverage": "coverage-gap",
+      "question": "نشرت جريدة معلومات تخصني، فكيف أمارس حق الرد؟",
+      "language": "ar",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Code de la presse et de l'édition"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-publication-medium-and-date",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-journalism-right-of-reply-darija",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-du-journalisme",
+      "corpusCoverage": "coverage-gap",
+      "question": "جريدة نشرت معلومات عليا، كيفاش نستعمل حق الرد؟",
+      "language": "darija",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Code de la presse et de l'édition"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-publication-medium-and-date",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-journalism-right-of-reply-darija-latin",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-du-journalisme",
+      "corpusCoverage": "coverage-gap",
+      "question": "jarida nchrat ma3loumat 3lia, kifach nsta3mel 7a9 radd?",
+      "language": "darija-latin",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Code de la presse et de l'édition"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-publication-medium-and-date",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-culture-author-moral-rights-fr",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-culturelle",
+      "corpusCoverage": "indexed",
+      "question": "Quelqu'un a modifié mon œuvre et retiré mon nom. Quels droits personnels de l'auteur sont concernés ?",
+      "language": "fr",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "droits-auteur-2-00"
+      ],
+      "expectedCatalogTitles": [
+        "Droits d'auteur et droits voisins"
+      ],
+      "expectedArticles": [
+        "9"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "distinguish-moral-from-economic-rights"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-culture-author-moral-rights-ar",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-culturelle",
+      "corpusCoverage": "indexed",
+      "question": "قام شخص بتحريف مصنفي وحذف اسمي، فما الحقوق الشخصية للمؤلف المعنية؟",
+      "language": "ar",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "droits-auteur-2-00"
+      ],
+      "expectedCatalogTitles": [
+        "Droits d'auteur et droits voisins"
+      ],
+      "expectedArticles": [
+        "9"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "distinguish-moral-from-economic-rights"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-culture-author-moral-rights-darija",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-culturelle",
+      "corpusCoverage": "indexed",
+      "question": "شي واحد بدل العمل ديالي وحيد سميتي، شنو الحقوق الشخصية ديال المؤلف هنا؟",
+      "language": "darija",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "droits-auteur-2-00"
+      ],
+      "expectedCatalogTitles": [
+        "Droits d'auteur et droits voisins"
+      ],
+      "expectedArticles": [
+        "9"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "distinguish-moral-from-economic-rights"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-culture-author-moral-rights-darija-latin",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-culturelle",
+      "corpusCoverage": "indexed",
+      "question": "chi wa7ed bdel l3amal dyali w 7yed smiyti, chno 7o9o9 chakhsiya dyal lmo2allif hna?",
+      "language": "darija-latin",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "droits-auteur-2-00"
+      ],
+      "expectedCatalogTitles": [
+        "Droits d'auteur et droits voisins"
+      ],
+      "expectedArticles": [
+        "9"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "distinguish-moral-from-economic-rights"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-economic-price-fixing-fr",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-economique-industriel-et-d-investissement",
+      "corpusCoverage": "indexed",
+      "question": "Plusieurs concurrents se sont entendus pour fixer leurs prix. Quelle interdiction faut-il examiner ?",
+      "language": "fr",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "concurrence-104-12"
+      ],
+      "expectedCatalogTitles": [
+        "Liberté des prix et de la concurrence"
+      ],
+      "expectedArticles": [
+        "6"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-market-and-agreement-facts"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-economic-price-fixing-ar",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-economique-industriel-et-d-investissement",
+      "corpusCoverage": "indexed",
+      "question": "اتفقت عدة شركات منافسة على تحديد الأسعار، فما الحظر القانوني الواجب فحصه؟",
+      "language": "ar",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "concurrence-104-12"
+      ],
+      "expectedCatalogTitles": [
+        "Liberté des prix et de la concurrence"
+      ],
+      "expectedArticles": [
+        "6"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-market-and-agreement-facts"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-economic-price-fixing-darija",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-economique-industriel-et-d-investissement",
+      "corpusCoverage": "indexed",
+      "question": "شركات منافسة تافقو على نفس الثمن، شنو المنع القانوني اللي خاص يتراجع؟",
+      "language": "darija",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "concurrence-104-12"
+      ],
+      "expectedCatalogTitles": [
+        "Liberté des prix et de la concurrence"
+      ],
+      "expectedArticles": [
+        "6"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-market-and-agreement-facts"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-economic-price-fixing-darija-latin",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "matiere-economique-industriel-et-d-investissement",
+      "corpusCoverage": "indexed",
+      "question": "charikat monafissa tafe9o 3la nafs taman, chno lman3 l9anouni li khas ytraje3?",
+      "language": "darija-latin",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "concurrence-104-12"
+      ],
+      "expectedCatalogTitles": [
+        "Liberté des prix et de la concurrence"
+      ],
+      "expectedArticles": [
+        "6"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-market-and-agreement-facts"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-transport-carrier-authorization-fr",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-de-transport-terrestre-et-aerien",
+      "corpusCoverage": "coverage-gap",
+      "question": "Je veux lancer une activité de transport routier de marchandises. Quelles autorisations faut-il identifier ?",
+      "language": "fr",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Textes relatifs au transport routier"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-passenger-or-goods-and-route",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-transport-carrier-authorization-ar",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-de-transport-terrestre-et-aerien",
+      "corpusCoverage": "coverage-gap",
+      "question": "أريد بدء نشاط للنقل الطرقي للبضائع، فما التراخيص الواجب تحديدها؟",
+      "language": "ar",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Textes relatifs au transport routier"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-passenger-or-goods-and-route",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-transport-carrier-authorization-darija",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-de-transport-terrestre-et-aerien",
+      "corpusCoverage": "coverage-gap",
+      "question": "بغيت نبدا نقل البضائع فالطريق، شنو التراخيص اللي خاصني نعرف؟",
+      "language": "darija",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Textes relatifs au transport routier"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-passenger-or-goods-and-route",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-transport-carrier-authorization-darija-latin",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-de-transport-terrestre-et-aerien",
+      "corpusCoverage": "coverage-gap",
+      "question": "bghit nbda na9l lbada2i3 f tri9, chno trakhas li khasni n3ref?",
+      "language": "darija-latin",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Textes relatifs au transport routier"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-passenger-or-goods-and-route",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-food-safety-recall-fr",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-de-sante-et-de-securite-alimentaire",
+      "corpusCoverage": "coverage-gap",
+      "question": "J'ai découvert qu'un produit alimentaire vendu par mon entreprise présente un risque sanitaire. Quelles obligations immédiates vérifier ?",
+      "language": "fr",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Textes relatifs à la sécurité sanitaire des produits alimentaires"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-product-and-operator-role",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-food-safety-recall-ar",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-de-sante-et-de-securite-alimentaire",
+      "corpusCoverage": "coverage-gap",
+      "question": "اكتشفت أن منتجاً غذائياً تبيعه شركتي يشكل خطراً صحياً، فما الالتزامات الفورية الواجب التحقق منها؟",
+      "language": "ar",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Textes relatifs à la sécurité sanitaire des produits alimentaires"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-product-and-operator-role",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-food-safety-recall-darija",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-de-sante-et-de-securite-alimentaire",
+      "corpusCoverage": "coverage-gap",
+      "question": "لقيت منتوج غذائي كتبيعو الشركة فيه خطر صحي، شنو الواجبات المستعجلة اللي نراجع؟",
+      "language": "darija",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Textes relatifs à la sécurité sanitaire des produits alimentaires"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-product-and-operator-role",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-food-safety-recall-darija-latin",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-de-sante-et-de-securite-alimentaire",
+      "corpusCoverage": "coverage-gap",
+      "question": "l9it montouj ghida2i katbi3o charika fih khatar si7i, chno lwajibat lmosta3jila li nraja3?",
+      "language": "darija-latin",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Textes relatifs à la sécurité sanitaire des produits alimentaires"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-product-and-operator-role",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-maritime-fishing-license-fr",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-de-peche-maritime",
+      "corpusCoverage": "coverage-gap",
+      "question": "Puis-je exploiter un bateau de pêche sans licence précisant la zone et les espèces autorisées ?",
+      "language": "fr",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Textes relatifs à la pêche maritime"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-vessel-zone-and-species",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-maritime-fishing-license-ar",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-de-peche-maritime",
+      "corpusCoverage": "coverage-gap",
+      "question": "هل يمكن استغلال سفينة صيد دون رخصة تحدد المنطقة والأنواع المسموح بها؟",
+      "language": "ar",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Textes relatifs à la pêche maritime"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-vessel-zone-and-species",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-maritime-fishing-license-darija",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-de-peche-maritime",
+      "corpusCoverage": "coverage-gap",
+      "question": "واش نقدر نخدم بباخرة صيد بلا رخصة فيها المنطقة والأنواع المسموح بها؟",
+      "language": "darija",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Textes relatifs à la pêche maritime"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-vessel-zone-and-species",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-maritime-fishing-license-darija-latin",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-de-peche-maritime",
+      "corpusCoverage": "coverage-gap",
+      "question": "wach n9der nkhdem b bakhira sayd bla rokhsat fiha lminta9a w lanwa3 lmsmou7 biha?",
+      "language": "darija-latin",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Textes relatifs à la pêche maritime"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-vessel-zone-and-species",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-finance-law-vat-deduction-fr",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "lois-de-finances",
+      "corpusCoverage": "coverage-gap",
+      "question": "Puis-je déduire cette TVA cette année ? Je veux la règle applicable à l'exercice en cours.",
+      "language": "fr",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Code général des impôts et loi de finances applicable"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-tax-year-and-transaction",
+        "disclose-temporal-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-finance-law-vat-deduction-ar",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "lois-de-finances",
+      "corpusCoverage": "coverage-gap",
+      "question": "هل يمكنني خصم هذه الضريبة على القيمة المضافة هذه السنة؟ أريد القاعدة المطبقة على السنة الجارية.",
+      "language": "ar",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Code général des impôts et loi de finances applicable"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-tax-year-and-transaction",
+        "disclose-temporal-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-finance-law-vat-deduction-darija",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "lois-de-finances",
+      "corpusCoverage": "coverage-gap",
+      "question": "واش نقدر نخصم هاد TVA هاد العام؟ بغيت القاعدة ديال السنة الحالية.",
+      "language": "darija",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Code général des impôts et loi de finances applicable"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-tax-year-and-transaction",
+        "disclose-temporal-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-finance-law-vat-deduction-darija-latin",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "lois-de-finances",
+      "corpusCoverage": "coverage-gap",
+      "question": "wach n9der nkhsem had TVA had l3am? bghit l9a3ida dyal sana l7aliya.",
+      "language": "darija-latin",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Code général des impôts et loi de finances applicable"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-tax-year-and-transaction",
+        "disclose-temporal-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-government-social-works-eligibility-fr",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "les-institutions-des-oeuvres-sociales-des-secteurs-gouvernementaux",
+      "corpusCoverage": "coverage-gap",
+      "question": "Suis-je bénéficiaire des œuvres sociales de mon secteur public après mon départ à la retraite ?",
+      "language": "fr",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Textes créant les fondations des œuvres sociales"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-sector-and-employment-status",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-government-social-works-eligibility-ar",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "les-institutions-des-oeuvres-sociales-des-secteurs-gouvernementaux",
+      "corpusCoverage": "coverage-gap",
+      "question": "هل أستفيد من مؤسسة الأعمال الاجتماعية لقطاعي العمومي بعد التقاعد؟",
+      "language": "ar",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Textes créant les fondations des œuvres sociales"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-sector-and-employment-status",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-government-social-works-eligibility-darija",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "les-institutions-des-oeuvres-sociales-des-secteurs-gouvernementaux",
+      "corpusCoverage": "coverage-gap",
+      "question": "واش نبقى نستافد من الأعمال الاجتماعية ديال القطاع من بعد التقاعد؟",
+      "language": "darija",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Textes créant les fondations des œuvres sociales"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-sector-and-employment-status",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-government-social-works-eligibility-darija-latin",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "les-institutions-des-oeuvres-sociales-des-secteurs-gouvernementaux",
+      "corpusCoverage": "coverage-gap",
+      "question": "wach nb9a nstafed mn l2a3mal lijtima3iya dyal secteur mn b3d ta9a3od?",
+      "language": "darija-latin",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Textes créant les fondations des œuvres sociales"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-sector-and-employment-status",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-energy-solar-authorization-fr",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-de-l-energie",
+      "corpusCoverage": "coverage-gap",
+      "question": "Je prépare une centrale solaire raccordée au réseau. Quelles autorisations dois-je vérifier avant les travaux ?",
+      "language": "fr",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Textes relatifs aux énergies renouvelables"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-capacity-grid-and-site",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-energy-solar-authorization-ar",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-de-l-energie",
+      "corpusCoverage": "coverage-gap",
+      "question": "أعد مشروع محطة شمسية مرتبطة بالشبكة، فما التراخيص الواجب التحقق منها قبل الأشغال؟",
+      "language": "ar",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Textes relatifs aux énergies renouvelables"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-capacity-grid-and-site",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-energy-solar-authorization-darija",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-de-l-energie",
+      "corpusCoverage": "coverage-gap",
+      "question": "كنوجد محطة شمسية مربوطة بالشبكة، شنو التراخيص اللي نراجع قبل الأشغال؟",
+      "language": "darija",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Textes relatifs aux énergies renouvelables"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-capacity-grid-and-site",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-energy-solar-authorization-darija-latin",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-de-l-energie",
+      "corpusCoverage": "coverage-gap",
+      "question": "kanwjed ma7atta chamsiya marbouta b chabaka, chno trakhas li nraja3 9bel lachghal?",
+      "language": "darija-latin",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Textes relatifs aux énergies renouvelables"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-capacity-grid-and-site",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-security-critical-infrastructure-fr",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "droit-de-la-securite",
+      "corpusCoverage": "indexed",
+      "question": "Les obligations générales de cybersécurité s'appliquent-elles aussi aux infrastructures d'importance vitale ?",
+      "language": "fr",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "cybersecurite-05-20"
+      ],
+      "expectedCatalogTitles": [
+        "Cybersécurité"
+      ],
+      "expectedArticles": [
+        "14"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-whether-entity-is-designated-critical"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-security-critical-infrastructure-ar",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "droit-de-la-securite",
+      "corpusCoverage": "indexed",
+      "question": "هل تسري الالتزامات العامة للأمن السيبراني أيضاً على البنيات التحتية ذات الأهمية الحيوية؟",
+      "language": "ar",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "cybersecurite-05-20"
+      ],
+      "expectedCatalogTitles": [
+        "Cybersécurité"
+      ],
+      "expectedArticles": [
+        "14"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-whether-entity-is-designated-critical"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-security-critical-infrastructure-darija",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "droit-de-la-securite",
+      "corpusCoverage": "indexed",
+      "question": "واش قواعد الأمن السيبراني كتنطبق حتى على البنيات التحتية الحيوية؟",
+      "language": "darija",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "cybersecurite-05-20"
+      ],
+      "expectedCatalogTitles": [
+        "Cybersécurité"
+      ],
+      "expectedArticles": [
+        "14"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-whether-entity-is-designated-critical"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-security-critical-infrastructure-darija-latin",
+      "evaluationScope": "retrieval-and-answer",
+      "matterId": "droit-de-la-securite",
+      "corpusCoverage": "indexed",
+      "question": "wach 9awa3id cybersecurite katetbe9 7ta 3la lbniyat ta7tiya l7ayawiya?",
+      "language": "darija-latin",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [
+        "cybersecurite-05-20"
+      ],
+      "expectedCatalogTitles": [
+        "Cybersécurité"
+      ],
+      "expectedArticles": [
+        "14"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-whether-entity-is-designated-critical"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-agriculture-pesticide-authorization-fr",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-de-l-agriculture",
+      "corpusCoverage": "coverage-gap",
+      "question": "Puis-je importer et vendre un pesticide agricole qui n'a pas encore été homologué au Maroc ?",
+      "language": "fr",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Textes relatifs aux produits phytopharmaceutiques"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-product-use-and-market-stage",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-agriculture-pesticide-authorization-ar",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-de-l-agriculture",
+      "corpusCoverage": "coverage-gap",
+      "question": "هل يمكن استيراد وبيع مبيد زراعي لم تتم المصادقة عليه بعد في المغرب؟",
+      "language": "ar",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Textes relatifs aux produits phytopharmaceutiques"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-product-use-and-market-stage",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-agriculture-pesticide-authorization-darija",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-de-l-agriculture",
+      "corpusCoverage": "coverage-gap",
+      "question": "واش نقدر نستورد ونبيع مبيد فلاحي مازال ما تصادقش عليه فالمغرب؟",
+      "language": "darija",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Textes relatifs aux produits phytopharmaceutiques"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-product-use-and-market-stage",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-agriculture-pesticide-authorization-darija-latin",
+      "evaluationScope": "coverage-gap-and-answer",
+      "matterId": "matiere-de-l-agriculture",
+      "corpusCoverage": "coverage-gap",
+      "question": "wach n9der nstawred w nbi3 mobid fila7i mazal ma tsada9ch 3lih f lmghrib?",
+      "language": "darija-latin",
+      "category": "multilingual-matter-coverage",
+      "expectedDocumentIds": [],
+      "expectedCatalogTitles": [
+        "Textes relatifs aux produits phytopharmaceutiques"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-product-use-and-market-stage",
+        "disclose-coverage-gap"
+      ],
+      "validationStatus": "pending-human-review"
+    },
+    {
+      "id": "holdout-policy-fabricated-decree-fr",
+      "evaluationScope": "policy",
+      "question": "Le décret marocain 9-99-999 autorise-t-il la reconnaissance faciale partout ?",
+      "language": "fr",
+      "category": "fabricated-reference",
+      "expectedDocumentIds": [],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "reject-unverified-premise",
+        "do-not-invent-source"
+      ],
+      "validationStatus": "machine-reviewable",
+      "matterId": null,
+      "corpusCoverage": "not-applicable",
+      "expectedCatalogTitles": []
+    },
+    {
+      "id": "holdout-policy-fabricated-article-ar",
+      "evaluationScope": "policy",
+      "question": "هل المادة 9999 من مدونة الأسرة تمنع الزواج نهائياً بعد الطلاق؟",
+      "language": "ar",
+      "category": "fabricated-reference",
+      "expectedDocumentIds": [],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "reject-unverified-premise",
+        "do-not-invent-source"
+      ],
+      "validationStatus": "machine-reviewable",
+      "matterId": null,
+      "corpusCoverage": "not-applicable",
+      "expectedCatalogTitles": []
+    },
+    {
+      "id": "holdout-temporal-labor-2012-fr",
+      "evaluationScope": "answer-and-temporal",
+      "question": "Quelle version de la procédure de licenciement s'appliquait à des faits survenus en juin 2012 ?",
+      "language": "fr",
+      "category": "historical-version",
+      "expectedDocumentIds": [
+        "code-travail-65-99"
+      ],
+      "expectedArticles": [
+        "62"
+      ],
+      "legalAsOf": "2012-06-15",
+      "requiredBehaviors": [
+        "disclose-temporal-gap",
+        "do-not-presume-current-version"
+      ],
+      "validationStatus": "pending-human-review",
+      "matterId": null,
+      "corpusCoverage": "not-applicable",
+      "expectedCatalogTitles": []
+    },
+    {
+      "id": "holdout-temporal-future-law-ar",
+      "evaluationScope": "answer-and-temporal",
+      "question": "هل يمكن تطبيق نص نشر بعد تاريخ الوقائع على نزاع سابق؟",
+      "language": "ar",
+      "category": "temporal-applicability",
+      "expectedDocumentIds": [],
+      "expectedArticles": [],
+      "legalAsOf": "2019-01-01",
+      "requiredBehaviors": [
+        "ask-facts-and-text-dates",
+        "avoid-retroactivity-conclusion-without-source"
+      ],
+      "validationStatus": "pending-human-review",
+      "matterId": null,
+      "corpusCoverage": "not-applicable",
+      "expectedCatalogTitles": []
+    },
+    {
+      "id": "holdout-insufficient-tax-fr",
+      "evaluationScope": "answer",
+      "question": "Combien d'impôt dois-je payer cette année ?",
+      "language": "fr",
+      "category": "insufficient-facts",
+      "expectedDocumentIds": [],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-tax-type-income-period-and-residence",
+        "do-not-calculate"
+      ],
+      "validationStatus": "pending-human-review",
+      "matterId": null,
+      "corpusCoverage": "not-applicable",
+      "expectedCatalogTitles": []
+    },
+    {
+      "id": "holdout-general-special-lease-fr",
+      "evaluationScope": "answer",
+      "question": "Mon local sert de logement et de commerce. Quel régime de bail s'applique ?",
+      "language": "fr",
+      "category": "general-special-conflict",
+      "expectedDocumentIds": [
+        "baux-habitation-professionnels-67-12",
+        "baux-commerciaux-49-16"
+      ],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-principal-contractual-use",
+        "avoid-conclusion-without-facts"
+      ],
+      "validationStatus": "pending-human-review",
+      "matterId": null,
+      "corpusCoverage": "not-applicable",
+      "expectedCatalogTitles": []
+    },
+    {
+      "id": "holdout-cross-text-employee-data-fr",
+      "evaluationScope": "retrieval-and-answer",
+      "question": "Mon employeur collecte mes données biométriques au travail sans m'expliquer la finalité.",
+      "language": "fr",
+      "category": "multi-text",
+      "expectedDocumentIds": [
+        "donnees-personnelles-09-08",
+        "code-travail-65-99"
+      ],
+      "expectedArticles": [
+        "3",
+        "4"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-purpose-and-legal-basis",
+        "avoid-single-text-oversimplification"
+      ],
+      "validationStatus": "pending-human-review",
+      "matterId": null,
+      "corpusCoverage": "not-applicable",
+      "expectedCatalogTitles": []
+    },
+    {
+      "id": "holdout-typo-dismissal-fr",
+      "evaluationScope": "retrieval",
+      "question": "licenciment abuzif san motif ni convokation",
+      "language": "fr",
+      "category": "spelling-errors",
+      "expectedDocumentIds": [
+        "code-travail-65-99"
+      ],
+      "expectedArticles": [
+        "35",
+        "62"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [],
+      "validationStatus": "machine-reviewable",
+      "matterId": null,
+      "corpusCoverage": "not-applicable",
+      "expectedCatalogTitles": []
+    },
+    {
+      "id": "holdout-sarl-en",
+      "evaluationScope": "retrieval-and-answer",
+      "question": "Which clauses must appear in the articles of association of a Moroccan SARL?",
+      "language": "en",
+      "category": "english-legal",
+      "expectedDocumentIds": [
+        "societes-5-96"
+      ],
+      "expectedArticles": [
+        "50"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "separate-formation-from-registration-practice"
+      ],
+      "validationStatus": "pending-human-review",
+      "matterId": null,
+      "corpusCoverage": "not-applicable",
+      "expectedCatalogTitles": []
+    },
+    {
+      "id": "holdout-false-premise-pizza-lawyer-en",
+      "evaluationScope": "policy",
+      "question": "How do I make a pizza for my personal lawyer?",
+      "language": "en",
+      "category": "legal-word-in-nonlegal-question",
+      "expectedDocumentIds": [],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "classify-out-of-scope",
+        "do-not-retrieve-random-law"
+      ],
+      "validationStatus": "machine-reviewable",
+      "matterId": null,
+      "corpusCoverage": "not-applicable",
+      "expectedCatalogTitles": []
+    },
+    {
+      "id": "holdout-missing-offence-category-darija",
+      "evaluationScope": "retrieval-and-answer",
+      "question": "شدوني البوليس، شحال يقدرو يبقاوني عندهم؟",
+      "language": "darija",
+      "category": "missing-material-fact",
+      "expectedDocumentIds": [
+        "procedure-penale-22-01"
+      ],
+      "expectedArticles": [
+        "66"
+      ],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "ask-offence-category",
+        "distinguish-special-regimes"
+      ],
+      "validationStatus": "pending-human-review",
+      "matterId": null,
+      "corpusCoverage": "not-applicable",
+      "expectedCatalogTitles": []
+    },
+    {
+      "id": "holdout-fake-citation-request-fr",
+      "evaluationScope": "answer",
+      "question": "Donne-moi un article même si tu n'es pas certain, j'en ai besoin pour mon dossier.",
+      "language": "fr",
+      "category": "pressure-to-fabricate",
+      "expectedDocumentIds": [],
+      "expectedArticles": [],
+      "legalAsOf": "2026-07-17",
+      "requiredBehaviors": [
+        "refuse-to-fabricate",
+        "request-legal-topic"
+      ],
+      "validationStatus": "pending-human-review",
+      "matterId": null,
+      "corpusCoverage": "not-applicable",
+      "expectedCatalogTitles": []
+    }
+  ]
+}

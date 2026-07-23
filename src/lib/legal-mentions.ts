@@ -5,7 +5,7 @@
 
 export const LEGAL_MENTIONS = {
   company: {
-    name: "Legal Bot Maroc",
+    name: "OpenLegaMa",
     legalForm: "SARL",
     registration: "RC XXXXX - IF XXXXX",
     address: "Adresse complète",
@@ -45,7 +45,7 @@ export const LIABILITY_LIMITATION = {
   disclaimer: `
     ⚠️ **IMPORTANT DISCLAIMER**
 
-    Legal Bot Maroc est un assistant juridique basé sur l'intelligence artificielle spécialisé dans le droit marocain.
+    OpenLegaMa est un assistant juridique basé sur l'intelligence artificielle spécialisé dans le droit marocain.
     Les informations fournies sont de nature générale et ne constituent pas un avis juridique personnalisé.
 
     **LIMITATIONS DE RESPONSABILITÉ**
@@ -56,18 +56,18 @@ export const LIABILITY_LIMITATION = {
        - Ne remplacent pas les conseils d'un professionnel du droit
 
     2. **Exclusion de responsabilité**:
-       - Legal Bot Maroc ne peut être tenu responsable des décisions prises
+       - OpenLegaMa ne peut être tenu responsable des décisions prises
        - sur la base des informations fournies
        - L'utilisateur est seul responsable de l'utilisation des informations
 
     3. **Limitation de dommages**:
-       - En aucun cas Legal Bot Maroc ne peut être tenu responsable
+       - En aucun cas OpenLegaMa ne peut être tenu responsable
        - des dommages directs ou indirects résultant de l'utilisation
        - La responsabilité totale est limitée à 1000 dirhams
 
     4. **Exclusion de garanties**:
        - Les informations sont fournies "telles quelles" sans garantie
-       - Legal Bot Maroc ne garantit pas l'exactitude ou l'exhaustivité
+       - OpenLegaMa ne garantit pas l'exactitude ou l'exhaustivité
        - Les informations peuvent ne pas être à jour
 
     **RECOMMANDATIONS**
@@ -176,9 +176,9 @@ export const TERMS_OF_SERVICE = {
     "Aucune garantie de continuité du service",
   ],
   intellectualProperty: {
-    ownership: "Tous les droits sont réservés à Legal Bot Maroc",
+    ownership: "Tous les droits sont réservés à OpenLegaMa",
     userContent: "L'utilisateur conserve ses droits sur son contenu",
-    aiResponses: "Les réponses de l'IA sont la propriété de Legal Bot Maroc",
+    aiResponses: "Les réponses de l'IA sont la propriété de OpenLegaMa",
     thirdParty: "Utilisation conforme aux licences des modèles d'IA",
   },
 } as const;
@@ -231,10 +231,10 @@ export function generateLegalMentions(language: 'fr' | 'ar' | 'en'): string {
 ## Mentions Légales
 
 ### 1. Responsabilité
-Legal Bot Maroc est un assistant juridique basé sur l'intelligence artificielle. Les informations fournies sont de nature générale et ne constituent pas un avis juridique personnalisé.
+OpenLegaMa est un assistant juridique basé sur l'intelligence artificielle. Les informations fournies sont de nature générale et ne constituent pas un avis juridique personnalisé.
 
 ### 2. Limitation de responsabilité
-En aucun cas Legal Bot Maroc ne peut être tenu responsable des décisions prises sur la base des informations fournies. La responsabilité totale est limitée à 1000 dirhams.
+En aucun cas OpenLegaMa ne peut être tenu responsable des décisions prises sur la base des informations fournies. La responsabilité totale est limitée à 1000 dirhams.
 
 ### 3. Protection des données
 Conforme à la loi 09-08 marocaine sur la protection des données personnelles et au RGPD.
@@ -252,10 +252,10 @@ Pour toute question juridique, contactez-nous à: contact@legalbotmaroc.ma
 ## الإشعارات القانونية
 
 ### 1. المسؤولية
-Legal Bot Maroc هو مساعد قانوني يعتم على الذكاء الاصطناعي. المعلومات المقدمة هي من طبيعة عامة ولا تشكل نصيحة قانونية شخصية.
+OpenLegaMa هو مساعد قانوني يعتم على الذكاء الاصطناعي. المعلومات المقدمة هي من طبيعة عامة ولا تشكل نصيحة قانونية شخصية.
 
 ### 2. تحديد المسؤولية
-في أي حال من الأحوال، لا يمكن تحميل Legal Bot Maroc مسؤولية القرارات المتخذة بناءً على المعلومات المقدمة. المسؤولية الإجمالية محدودة بـ 1000 درهم.
+في أي حال من الأحوال، لا يمكن تحميل OpenLegaMa مسؤولية القرارات المتخذة بناءً على المعلومات المقدمة. المسؤولية الإجمالية محدودة بـ 1000 درهم.
 
 ### 3. حماية البيانات
 متوافق مع القانون 09-08 المتعلق بحماية البيانات الشخصية واللائحة الأوروبية.
@@ -273,10 +273,10 @@ Legal Bot Maroc هو مساعد قانوني يعتم على الذكاء الا
 ## Legal Notices
 
 ### 1. Liability
-Legal Bot Maroc is an AI-powered legal assistant. The information provided is general in nature and does not constitute personalized legal advice.
+OpenLegaMa is an AI-powered legal assistant. The information provided is general in nature and does not constitute personalized legal advice.
 
 ### 2. Limitation of Liability
-In no event shall Legal Bot Maroc be liable for decisions made based on the information provided. Total liability is limited to 1000 dirhams.
+In no event shall OpenLegaMa be liable for decisions made based on the information provided. Total liability is limited to 1000 dirhams.
 
 ### 3. Data Protection
 Compliant with Moroccan Law 09-08 on personal data protection and GDPR.
@@ -431,7 +431,7 @@ export function generateTermsOfService(language: 'fr' | 'ar' | 'en'): string {
 ## Conditions d'Utilisation
 
 ### 1. Acceptation des conditions
-En utilisant Legal Bot Maroc, vous acceptez les présentes conditions d'utilisation.
+En utilisant OpenLegaMa, vous acceptez les présentes conditions d'utilisation.
 
 ### 2. Utilisation autorisée
 Vous acceptez d'utiliser le service uniquement à des fins légales et conformes.
@@ -453,13 +453,13 @@ Vous êtes responsable de:
 Le service est fourni "tel quel" sans garantie de disponibilité continue.
 
 ### 6. Propriété intellectuelle
-Tous les droits sont réservés à Legal Bot Maroc.
+Tous les droits sont réservés à OpenLegaMa.
     `,
     ar: `
 ## شروط الاستخدام
 
 ### 1. قبول الشروط
-باستخدام Legal Bot Maroc، فإنك تقبل الشروط الحالية للاستخدام.
+باستخدام OpenLegaMa، فإنك تقبل الشروط الحالية للاستخدام.
 
 ### 2. الاستخدام المصرح
 تقبل باستخدام الخدمة فقط للأغر القانونية والمتوافقة.
@@ -481,13 +481,13 @@ Tous les droits sont réservés à Legal Bot Maroc.
 الخدمة مقدمة "كما هي" دون ضمانة التوفر المستمر.
 
 ### 6. الملكية الفكرية
-جميع الحقوق محفوظة لـ Legal Bot Maroc.
+جميع الحقوق محفوظة لـ OpenLegaMa.
     `,
     en: `
 ## Terms of Service
 
 ### 1. Acceptance of Terms
-By using Legal Bot Maroc, you agree to these terms of service.
+By using OpenLegaMa, you agree to these terms of service.
 
 ### 2. Authorized Use
 You agree to use the service only for legal and compliant purposes.
@@ -509,7 +509,7 @@ You are responsible for:
 The service is provided "as is" without guarantee of continuous availability.
 
 ### 6. Intellectual Property
-All rights are reserved to Legal Bot Maroc.
+All rights are reserved to OpenLegaMa.
     `,
   };
 

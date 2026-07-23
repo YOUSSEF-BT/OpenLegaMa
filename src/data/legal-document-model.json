@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "canonicalIdentifiers": {
+    "instrument": "One identifier shared by every language and temporal version of the same legal instrument",
+    "languageVariant": "One identifier per official-source language variant",
+    "article": "One identifier shared by aligned language variants of the same article",
+    "articleVersion": "One identifier per language, content version, and effective period"
+  },
+  "documentTypes": {
+    "legislation": {
+      "requiredFields": [
+        "canonicalInstrumentId",
+        "title",
+        "textType",
+        "officialUrl",
+        "language",
+        "publicationDate",
+        "effectiveFrom",
+        "legalStatus",
+        "bulletinOfficial",
+        "officialGazettePage",
+        "verifiedAt"
+      ]
+    },
+    "jurisprudence": {
+      "requiredFields": [
+        "court",
+        "decisionNumber",
+        "decisionDate",
+        "chamber",
+        "domain",
+        "articlesInterpreted",
+        "legalPrinciple",
+        "officialSource",
+        "documentType"
+      ],
+      "documentType": "jurisprudence"
+    },
+    "international-law": {
+      "requiredFields": [
+        "title",
+        "officialSource",
+        "signatureDate",
+        "ratificationDate",
+        "effectiveFromForMorocco",
+        "reservations",
+        "depositary",
+        "legalStatus"
+      ]
+    },
+    "sector-regulation": {
+      "requiredFields": [
+        "authorityId",
+        "documentType",
+        "reference",
+        "officialSource",
+        "publicationDate",
+        "effectiveFrom",
+        "legalStatus"
+      ],
+      "allowedDocumentTypes": [
+        "circular",
+        "decision",
+        "instruction",
+        "regulation",
+        "official-guidance"
+      ]
+    }
+  },
+  "legalStatuses": [
+    "applicability-unverified",
+    "not-yet-effective",
+    "in-force",
+    "historical",
+    "repealed"
+  ],
+  "relationshipTypes": [
+    "amends",
+    "amendedBy",
+    "implements",
+    "implementedBy",
+    "repeals",
+    "repealedBy",
+    "relatedTexts",
+    "transitionalProvisions",
+    "interprets"
+  ],
+  "validationLevels": {
+    "discovered": "Metadata discovered in an official catalog",
+    "machine-extracted": "PDF downloaded and structurally parsed",
+    "source-verified": "Identity and official source checked",
+    "temporally-verified": "Publication, effective dates, status, BO number and page checked",
+    "legally-reviewed": "Content and relationships reviewed by a qualified Moroccan jurist"
+  },
+  "languagePolicy": {
+    "canonicalArticleSharedAcrossLanguages": true,
+    "darijaIsOfficialTextLanguage": false,
+    "darijaRole": "question-understanding-and-explanation-only",
+    "citationMustTargetOfficialSourceLanguage": true,
+    "alignmentStatusValues": [
+      "not-applicable",
+      "pending",
+      "machine-aligned",
+      "human-verified"
+    ]
+  }
+}

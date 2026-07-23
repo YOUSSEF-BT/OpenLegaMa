@@ -18,13 +18,11 @@ export interface LocaleConfig {
   conversationLabel: string;
   conversationHint: string;
   newConversationLabel: string;
-  uploadLabel: string;
   voiceLabel: string;
   stopVoiceLabel: string;
   sendLabel: string;
   darkModeLabel: string;
   lightModeLabel: string;
-  uploadPendingLabel: string;
   assistantLabel: string;
   userLabel: string;
   legalBadge: string;
@@ -35,10 +33,7 @@ export interface LocaleConfig {
   typingLabel: string;
   welcomeMessage: string;
   messageError: string;
-  documentError: string;
   voiceUnsupported: string;
-  uploadMessage: (fileName: string) => string;
-  documentAnalysisQuery: string;
   statusPill: string;
 }
 
@@ -58,7 +53,7 @@ export const LOCALE_CONFIGS: Record<SupportedLanguage, LocaleConfig> = {
     speechLocale: "fr-MA",
     headline: "Votre point d'entrée vers le droit marocain",
     subheadline:
-      "Posez une question, analysez un document et obtenez une réponse claire, structurée et orientée vers les démarches utiles.",
+      "Posez une question et obtenez une réponse claire, structurée et orientée vers les démarches utiles.",
     disclaimer:
       "Information juridique à titre indicatif. Ce service ne remplace pas un avocat, un notaire ou un conseil personnalisé.",
     starterPrompts: [
@@ -75,13 +70,11 @@ export const LOCALE_CONFIGS: Record<SupportedLanguage, LocaleConfig> = {
     conversationLabel: "Conversation",
     conversationHint: "Réponses structurées, prudentes et orientées action.",
     newConversationLabel: "Nouvelle conversation",
-    uploadLabel: "Ajouter un document",
     voiceLabel: "Dicter la question",
     stopVoiceLabel: "Arrêter la dictée",
     sendLabel: "Poser la question",
     darkModeLabel: "Mode sombre",
     lightModeLabel: "Mode clair",
-    uploadPendingLabel: "Analyse du document en cours",
     assistantLabel: "Assistant juridique",
     userLabel: "Vous",
     legalBadge: "Réponse juridique",
@@ -94,14 +87,8 @@ export const LOCALE_CONFIGS: Record<SupportedLanguage, LocaleConfig> = {
       "Bienvenue. Je suis votre assistant juridique dédié au droit marocain. Décrivez votre situation ou utilisez un exemple de question pour commencer.",
     messageError:
       "Désolé, une erreur s'est produite lors de l'envoi du message. Veuillez réessayer.",
-    documentError:
-      "Désolé, une erreur s'est produite lors du traitement du document. Veuillez réessayer.",
     voiceUnsupported:
       "La reconnaissance vocale n'est pas supportée par votre navigateur.",
-    uploadMessage: (fileName: string) =>
-      `J'ai téléchargé le document "${fileName}". Peux-tu l'analyser ?`,
-    documentAnalysisQuery:
-      "Analyse ce document juridique et résume les points importants.",
     statusPill: "Information juridique",
   },
   ar: {
@@ -112,7 +99,7 @@ export const LOCALE_CONFIGS: Record<SupportedLanguage, LocaleConfig> = {
     speechLocale: "ar-MA",
     headline: "بوابتك الواضحة إلى القانون المغربي",
     subheadline:
-      "اطرح سؤالك، حمّل مستنداً قانونياً، واحصل على جواب منظم وواضح يساعدك على فهم الخطوات التالية.",
+      "اطرح سؤالك واحصل على جواب منظم وواضح يساعدك على فهم الخطوات التالية.",
     disclaimer:
       "هذه معلومات قانونية إرشادية فقط، ولا تغني عن استشارة محام أو موثق أو مختص قانوني.",
     starterPrompts: [
@@ -129,13 +116,11 @@ export const LOCALE_CONFIGS: Record<SupportedLanguage, LocaleConfig> = {
     conversationLabel: "المحادثة",
     conversationHint: "إجابات منظمة، واضحة، وحذرة في الصياغة.",
     newConversationLabel: "محادثة جديدة",
-    uploadLabel: "إضافة مستند",
     voiceLabel: "إملاء السؤال",
     stopVoiceLabel: "إيقاف الإملاء",
     sendLabel: "إرسال السؤال",
     darkModeLabel: "الوضع الداكن",
     lightModeLabel: "الوضع الفاتح",
-    uploadPendingLabel: "جار تحليل المستند",
     assistantLabel: "المساعد القانوني",
     userLabel: "أنت",
     legalBadge: "إجابة قانونية",
@@ -149,13 +134,8 @@ export const LOCALE_CONFIGS: Record<SupportedLanguage, LocaleConfig> = {
       "مرحباً. أنا مساعدك القانوني المتخصص في القانون المغربي. صف وضعيتك أو اختر سؤالاً مقترحاً للبدء.",
     messageError:
       "عذراً، حدث خطأ أثناء إرسال الرسالة. يرجى إعادة المحاولة.",
-    documentError:
-      "عذراً، حدث خطأ أثناء معالجة المستند. يرجى إعادة المحاولة.",
     voiceUnsupported:
       "خاصية التعرف على الصوت غير مدعومة في هذا المتصفح.",
-    uploadMessage: (fileName: string) =>
-      `لقد قمت بتحميل المستند "${fileName}". هل يمكنك تحليله؟`,
-    documentAnalysisQuery: "حلل هذا المستند القانوني ولخص أهم النقاط.",
     statusPill: "معلومة قانونية",
   },
   en: {
@@ -166,7 +146,7 @@ export const LOCALE_CONFIGS: Record<SupportedLanguage, LocaleConfig> = {
     speechLocale: "en-US",
     headline: "A clear entry point into Moroccan law",
     subheadline:
-      "Ask a legal question, upload a document, and receive a structured answer that helps you understand the next practical steps.",
+      "Ask a legal question and receive a structured answer that helps you understand the next practical steps.",
     disclaimer:
       "Informational legal guidance only. This service does not replace a lawyer, notary, or tailored legal advice.",
     starterPrompts: [
@@ -183,13 +163,11 @@ export const LOCALE_CONFIGS: Record<SupportedLanguage, LocaleConfig> = {
     conversationLabel: "Conversation",
     conversationHint: "Structured, cautious, action-oriented guidance.",
     newConversationLabel: "New conversation",
-    uploadLabel: "Add a document",
     voiceLabel: "Dictate question",
     stopVoiceLabel: "Stop dictation",
     sendLabel: "Ask question",
     darkModeLabel: "Dark mode",
     lightModeLabel: "Light mode",
-    uploadPendingLabel: "Analyzing document",
     assistantLabel: "Legal assistant",
     userLabel: "You",
     legalBadge: "Legal answer",
@@ -203,14 +181,8 @@ export const LOCALE_CONFIGS: Record<SupportedLanguage, LocaleConfig> = {
       "Welcome. I am your assistant for Moroccan legal information. Describe your situation or choose a starter question to begin.",
     messageError:
       "Sorry, an error occurred while sending the message. Please try again.",
-    documentError:
-      "Sorry, an error occurred while processing the document. Please try again.",
     voiceUnsupported:
       "Speech recognition is not supported by your browser.",
-    uploadMessage: (fileName: string) =>
-      `I uploaded the document "${fileName}". Can you analyze it?`,
-    documentAnalysisQuery:
-      "Analyze this legal document and summarize the key points.",
     statusPill: "Legal information",
   },
 };

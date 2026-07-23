@@ -1,0 +1,529 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-17T03:13:24.960074+00:00",
+  "catalog": {
+    "sourceAuthorityId": "adala",
+    "legalReferencesRoot": "https://adala.justice.gov.ma/fr/resources/338",
+    "conventionsRoot": "https://adala.justice.gov.ma/fr/resources/745",
+    "measurementUnit": "official-pdf-files",
+    "measurementNotice": "The Adala denominator counts discovered PDF files, including languages and versions; it is not an exhaustive count of all Moroccan legal instruments."
+  },
+  "stats": {
+    "officialFamiliesExpected": 5,
+    "officialFamiliesDiscovered": 5,
+    "nationalMattersExpected": 27,
+    "nationalMattersDiscovered": 27,
+    "catalogFoldersScanned": 113,
+    "officialCatalogDocuments": 867,
+    "registryDocuments": 870,
+    "corpusIndexedDocuments": 30,
+    "indexedDocuments": 30,
+    "catalogExactFileMatches": 24,
+    "catalogRepresentedDocuments": 27,
+    "catalogIndexedDocuments": 27,
+    "manifestOnlyIndexedDocuments": 3,
+    "catalogFilesNotDirectlyIndexed": 843,
+    "catalogUnrepresentedDocuments": 840,
+    "unindexedDocuments": 840,
+    "reviewedDocuments": 0,
+    "temporallyVerifiedDocuments": 0,
+    "historicalVersions": 0,
+    "indexedArticles": 7839,
+    "directCatalogFileCoveragePercent": 2.77,
+    "catalogRepresentationPercent": 3.11,
+    "catalogCoveragePercent": 3.11,
+    "temporalVerificationPercent": 0.0,
+    "languages": {
+      "ar": 7,
+      "fr": 860
+    },
+    "textTypes": {
+      "agreement": 32,
+      "code": 11,
+      "constitution": 9,
+      "convention": 123,
+      "dahir": 220,
+      "decision": 2,
+      "decree": 219,
+      "decree-law": 4,
+      "law": 62,
+      "order": 63,
+      "organic-law": 9,
+      "other": 113
+    }
+  },
+  "sourceAuthorities": [
+    {
+      "id": "adala",
+      "name": "Portail juridique Adala",
+      "institution": "Ministere de la Justice",
+      "url": "https://adala.justice.gov.ma/fr",
+      "role": "catalog-and-official-texts",
+      "registryStatus": "connected"
+    },
+    {
+      "id": "sgg",
+      "name": "Bulletin Officiel et textes consolides",
+      "institution": "Secretariat General du Gouvernement",
+      "url": "https://www.sgg.gov.ma/BulletinOfficiel.aspx",
+      "role": "publication-and-temporal-verification",
+      "registryStatus": "source-in-use"
+    },
+    {
+      "id": "juriscassation",
+      "name": "Jurisprudence de la Cour de cassation",
+      "institution": "Conseil Superieur du Pouvoir Judiciaire",
+      "url": "https://juriscassation.cspj.ma",
+      "role": "case-law",
+      "registryStatus": "planned"
+    },
+    {
+      "id": "cour-constitutionnelle",
+      "name": "Cour constitutionnelle",
+      "institution": "Cour constitutionnelle",
+      "url": "https://www.cour-constitutionnelle.ma",
+      "role": "constitutional-decisions",
+      "registryStatus": "planned"
+    },
+    {
+      "id": "dgi",
+      "name": "Direction Generale des Impots",
+      "institution": "Ministere de l'Economie et des Finances",
+      "url": "https://www.tax.gov.ma",
+      "role": "tax-law-and-guidance",
+      "registryStatus": "planned"
+    },
+    {
+      "id": "douane",
+      "name": "Administration des Douanes et Impots Indirects",
+      "institution": "Ministere de l'Economie et des Finances",
+      "url": "https://www.douane.gov.ma",
+      "role": "customs-law",
+      "registryStatus": "planned"
+    },
+    {
+      "id": "office-changes",
+      "name": "Office des Changes",
+      "institution": "Office des Changes",
+      "url": "https://www.oc.gov.ma",
+      "role": "foreign-exchange-regulation",
+      "registryStatus": "planned"
+    },
+    {
+      "id": "bank-al-maghrib",
+      "name": "Bank Al-Maghrib",
+      "institution": "Bank Al-Maghrib",
+      "url": "https://www.bkam.ma",
+      "role": "banking-regulation",
+      "registryStatus": "planned"
+    },
+    {
+      "id": "ammc",
+      "name": "Autorite Marocaine du Marche des Capitaux",
+      "institution": "AMMC",
+      "url": "https://www.ammc.ma",
+      "role": "capital-markets-regulation",
+      "registryStatus": "planned"
+    },
+    {
+      "id": "acaps",
+      "name": "Autorite de Controle des Assurances et de la Prevoyance Sociale",
+      "institution": "ACAPS",
+      "url": "https://www.acaps.ma",
+      "role": "insurance-and-social-protection-regulation",
+      "registryStatus": "planned"
+    },
+    {
+      "id": "cndp",
+      "name": "Commission Nationale de controle de la protection des Donnees",
+      "institution": "CNDP",
+      "url": "https://www.cndp.ma",
+      "role": "data-protection-decisions",
+      "registryStatus": "planned"
+    },
+    {
+      "id": "anrt",
+      "name": "Agence Nationale de Reglementation des Telecommunications",
+      "institution": "ANRT",
+      "url": "https://www.anrt.ma",
+      "role": "telecommunications-regulation",
+      "registryStatus": "planned"
+    },
+    {
+      "id": "conseil-concurrence",
+      "name": "Conseil de la concurrence",
+      "institution": "Conseil de la concurrence",
+      "url": "https://conseil-concurrence.ma",
+      "role": "competition-decisions",
+      "registryStatus": "planned"
+    },
+    {
+      "id": "ompic",
+      "name": "Office Marocain de la Propriete Industrielle et Commerciale",
+      "institution": "OMPIC",
+      "url": "https://www.ompic.ma",
+      "role": "industrial-property-and-company-register",
+      "registryStatus": "planned"
+    }
+  ],
+  "officialFamilies": [
+    {
+      "id": "national-legislation",
+      "title": " Lois et Législations nationales",
+      "adalaFolderId": 411,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/411",
+      "documentsDiscovered": 519,
+      "documentsIndexed": 29,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "judicial-organization",
+      "title": "Organisation judiciaire",
+      "adalaFolderId": 422,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/422",
+      "documentsDiscovered": 5,
+      "documentsIndexed": 0,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "legal-professions",
+      "title": "Professions judiciaires et juridiques",
+      "adalaFolderId": 426,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/426",
+      "documentsDiscovered": 5,
+      "documentsIndexed": 0,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "constitutions",
+      "title": "Constitutions du Royaume",
+      "adalaFolderId": 752,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/752",
+      "documentsDiscovered": 6,
+      "documentsIndexed": 1,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "organic-laws",
+      "title": "Lois organiques des institutions et des instances constitutionnelles",
+      "adalaFolderId": 754,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/754",
+      "documentsDiscovered": 26,
+      "documentsIndexed": 0,
+      "documentsReviewed": 0
+    }
+  ],
+  "nationalMatters": [
+    {
+      "id": "matiere-d-assurance",
+      "title": "Matière d'assurance",
+      "adalaFolderId": 412,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/412",
+      "documentsDiscovered": 8,
+      "documentsIndexed": 0,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "matiere-environnementale",
+      "title": "Matière environnementale",
+      "adalaFolderId": 414,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/414",
+      "documentsDiscovered": 30,
+      "documentsIndexed": 1,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "matiere-civile",
+      "title": "Matière civile",
+      "adalaFolderId": 415,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/415",
+      "documentsDiscovered": 11,
+      "documentsIndexed": 3,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "statuts-particuliers",
+      "title": "Statuts particuliers",
+      "adalaFolderId": 419,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/419",
+      "documentsDiscovered": 4,
+      "documentsIndexed": 0,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "matiere-sociale",
+      "title": "Matière sociale",
+      "adalaFolderId": 420,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/420",
+      "documentsDiscovered": 3,
+      "documentsIndexed": 2,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "matiere-d-education",
+      "title": "Matière d'Education",
+      "adalaFolderId": 421,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/421",
+      "documentsDiscovered": 7,
+      "documentsIndexed": 0,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "matiere-commerciale",
+      "title": "Matière commerciale",
+      "adalaFolderId": 423,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/423",
+      "documentsDiscovered": 40,
+      "documentsIndexed": 7,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "matiere-penale",
+      "title": "Matière pénale",
+      "adalaFolderId": 424,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/424",
+      "documentsDiscovered": 17,
+      "documentsIndexed": 2,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "matiere-fonciere-et-location",
+      "title": "Matière foncière et location",
+      "adalaFolderId": 425,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/425",
+      "documentsDiscovered": 17,
+      "documentsIndexed": 7,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "matiere-des-affaires-islamiques-et-religieuse",
+      "title": "Matière Des Affaires Islamiques et Religieuse",
+      "adalaFolderId": 427,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/427",
+      "documentsDiscovered": 23,
+      "documentsIndexed": 0,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "matiere-medicale-et-protection-sociale",
+      "title": "Matière médicale et protection sociale",
+      "adalaFolderId": 428,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/428",
+      "documentsDiscovered": 55,
+      "documentsIndexed": 0,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "matiere-des-droits-et-libertes",
+      "title": "Matiére Des droits et libertés",
+      "adalaFolderId": 430,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/430",
+      "documentsDiscovered": 4,
+      "documentsIndexed": 1,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "matiere-familiale",
+      "title": "Matière familiale",
+      "adalaFolderId": 433,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/433",
+      "documentsDiscovered": 5,
+      "documentsIndexed": 1,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "matiere-administrative-et-financiere",
+      "title": "Matière administrative et financière",
+      "adalaFolderId": 434,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/434",
+      "documentsDiscovered": 82,
+      "documentsIndexed": 0,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "professions",
+      "title": "Professions",
+      "adalaFolderId": 436,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/436",
+      "documentsDiscovered": 12,
+      "documentsIndexed": 0,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "matiere-des-transactions-electroniques",
+      "title": "Matière des transactions électroniques",
+      "adalaFolderId": 781,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/781",
+      "documentsDiscovered": 11,
+      "documentsIndexed": 4,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "matiere-du-journalisme",
+      "title": "Matière du Journalisme",
+      "adalaFolderId": 840,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/840",
+      "documentsDiscovered": 5,
+      "documentsIndexed": 0,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "matiere-culturelle",
+      "title": "Matière Culturelle",
+      "adalaFolderId": 853,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/853",
+      "documentsDiscovered": 12,
+      "documentsIndexed": 1,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "matiere-economique-industriel-et-d-investissement",
+      "title": "Matière Economique, Industriel et d'Investissement",
+      "adalaFolderId": 901,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/901",
+      "documentsDiscovered": 68,
+      "documentsIndexed": 0,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "matiere-de-transport-terrestre-et-aerien",
+      "title": "Matiére de transport terrestre et aérien",
+      "adalaFolderId": 902,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/902",
+      "documentsDiscovered": 17,
+      "documentsIndexed": 0,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "matiere-de-sante-et-de-securite-alimentaire",
+      "title": "Matière de santé et de sécurité alimentaire",
+      "adalaFolderId": 903,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/903",
+      "documentsDiscovered": 22,
+      "documentsIndexed": 0,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "matiere-de-peche-maritime",
+      "title": "Matière de Pêche Maritime",
+      "adalaFolderId": 904,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/904",
+      "documentsDiscovered": 19,
+      "documentsIndexed": 0,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "lois-de-finances",
+      "title": "Lois de finances",
+      "adalaFolderId": 943,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/943",
+      "documentsDiscovered": 17,
+      "documentsIndexed": 0,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "les-institutions-des-oeuvres-sociales-des-secteurs-gouvernementaux",
+      "title": "Les institutions des œuvres sociales des secteurs gouvernementaux  ",
+      "adalaFolderId": 946,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/946",
+      "documentsDiscovered": 5,
+      "documentsIndexed": 0,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "matiere-de-l-energie",
+      "title": "Matière de l'énergie",
+      "adalaFolderId": 1005,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/1005",
+      "documentsDiscovered": 7,
+      "documentsIndexed": 0,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "droit-de-la-securite",
+      "title": "Droit de la sécurité",
+      "adalaFolderId": 1026,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/1026",
+      "documentsDiscovered": 3,
+      "documentsIndexed": 0,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "matiere-de-l-agriculture",
+      "title": "Matière de l'agriculture",
+      "adalaFolderId": 1029,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/1029",
+      "documentsDiscovered": 15,
+      "documentsIndexed": 0,
+      "documentsReviewed": 0
+    }
+  ],
+  "conventionCategories": [
+    {
+      "id": "conventions-conventions-internationales",
+      "title": "Conventions internationales",
+      "adalaFolderId": 386,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/386",
+      "documentsDiscovered": 98,
+      "documentsIndexed": 0,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "conventions-conventions-regionales",
+      "title": "Conventions Regionales",
+      "adalaFolderId": 388,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/388",
+      "documentsDiscovered": 20,
+      "documentsIndexed": 0,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "conventions-conventions-bilaterales",
+      "title": "Conventions Bilatérales",
+      "adalaFolderId": 389,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/389",
+      "documentsDiscovered": 175,
+      "documentsIndexed": 0,
+      "documentsReviewed": 0
+    },
+    {
+      "id": "conventions-conventions-de-l-organisation-internationale-du-travail",
+      "title": "Conventions de l'Organisation internationale du travail",
+      "adalaFolderId": 1083,
+      "catalogUrl": "https://adala.justice.gov.ma/fr/resources/1083",
+      "documentsDiscovered": 13,
+      "documentsIndexed": 0,
+      "documentsReviewed": 0
+    }
+  ],
+  "sourceCollections": [
+    {
+      "id": "adala-normative-texts",
+      "documentType": "legislation-and-regulation",
+      "status": "connected",
+      "documentsDiscovered": 561,
+      "documentsIndexed": 27
+    },
+    {
+      "id": "adala-conventions",
+      "documentType": "international-law",
+      "status": "inventoried-not-indexed",
+      "documentsDiscovered": 306,
+      "documentsIndexed": 0
+    },
+    {
+      "id": "official-case-law",
+      "documentType": "jurisprudence",
+      "status": "connector-planned",
+      "documentsDiscovered": 0,
+      "documentsIndexed": 0
+    },
+    {
+      "id": "sector-authority-materials",
+      "documentType": "sector-regulation-and-guidance",
+      "status": "connectors-planned",
+      "documentsDiscovered": 0,
+      "documentsIndexed": 0
+    }
+  ]
+}

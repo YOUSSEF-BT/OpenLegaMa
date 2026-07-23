@@ -13,6 +13,12 @@
 # testing
 /coverage
 
+# generated legal corpus download cache
+/.legal-corpus-cache/
+/.venv-corpus/
+__pycache__/
+*.py[cod]
+
 # next.js
 /.next/
 /out/
@@ -30,8 +36,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files (the documented template is safe to commit)
 .env*
+!.env.example
 
 # vercel
 .vercel

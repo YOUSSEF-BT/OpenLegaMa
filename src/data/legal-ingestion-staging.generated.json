@@ -1,0 +1,867 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-17T18:53:19.772658+00:00",
+  "queueGeneratedAt": "2026-07-17T03:13:52.365946+00:00",
+  "notice": "A passed extraction is not legal validation and does not activate a document in the RAG. Bulletin Officiel and human review remain mandatory.",
+  "stats": {
+    "selected": 10,
+    "extractionPassed": 10,
+    "extractionRejectedOrFailed": 0,
+    "activated": 0
+  },
+  "results": [
+    {
+      "registryId": "adala-8645",
+      "title": "Dahir portant promulgation de la loi organique n°30-24 modifiant et complétant la loi organique n°02-12 relative à la nomination aux fonctions supérieures en application des dispositions des articles 49 et 92 de la Constitution",
+      "officialUrl": "https://adala.justice.gov.ma/api/uploads/2025/09/26/Dahir%20n%201-24-45%20portant%20promulgation%20de%20la%20loi%20organique%20n%C2%B030-24-1758894425528.pdf",
+      "suggestedDomain": "administrative-and-public-finance",
+      "priorityScore": 78,
+      "sha256": "9c6a0b374fd3b0166864fc158dd65d0c7a32f3722b95cc11df3c18685e3c56e1",
+      "textCharacters": 4076,
+      "articleCount": 1,
+      "duplicateArticleLabels": 0,
+      "extractionDiagnostics": {
+        "primaryExtractor": "pypdf-native-page-aware",
+        "pageCount": 4,
+        "nativeTextPages": 4,
+        "emptyPages": [],
+        "lowTextPages": [],
+        "scannedPageCandidates": [],
+        "rawTextCharacters": 4153,
+        "normalizedTextCharacters": 4076,
+        "articleCount": 1,
+        "duplicateArticleLabels": 0,
+        "duplicateExamples": [],
+        "legacyComparison": {
+          "articleCount": 1,
+          "duplicateArticleLabels": 0,
+          "duplicateRate": 0.0,
+          "currentDuplicateRate": 0.0
+        },
+        "tocPagesExcluded": [],
+        "footnotePagesSeparated": [
+          2
+        ],
+        "repairedFootnoteArticleLabels": 0
+      },
+      "extractionStrategies": {
+        "applied": [
+          "native-text-page-aware"
+        ],
+        "nextIfRejected": [
+          "human-legal-and-temporal-review"
+        ],
+        "sourcePolicy": "official-sources-only",
+        "ocrPolicy": "last-resort-and-never-auto-activate"
+      },
+      "failureReasons": [],
+      "checks": {
+        "officialHttpsSource": true,
+        "pdfChecksumPresent": true,
+        "minimumTextLength": true,
+        "articleHeadingsDetected": true,
+        "duplicateArticleLabelRateAcceptable": true
+      },
+      "extractionStatus": "passed",
+      "quarantineStatus": "released-for-legal-review",
+      "activationStatus": "blocked-pending-human-legal-and-temporal-review",
+      "legalStatus": "applicability-unverified",
+      "temporallyVerified": false,
+      "stagedAt": "2026-07-17T18:53:06.199463+00:00"
+    },
+    {
+      "registryId": "adala-9511",
+      "title": "Arrêté du ministre des Habous et des affaires islamiques n° 365-13  du 27 joumada I 1434  (8 avril 2013) en application de l'article 61 du dahir n° 1-09-236 du 8 rabii I 1431 (23 février 2010) portant code des Habous",
+      "officialUrl": "https://adala.justice.gov.ma/api/uploads/2026/05/05/Arr%C3%AAt%C3%A9%20du%20ministre%20des%20Habous%20et%20des%20affaires%20islamiques%20n%C2%B0%20365-13-1777978535433.pdf",
+      "suggestedDomain": "religious-affairs",
+      "priorityScore": 78,
+      "sha256": "ab606d0e95232e741bcaa80ca4f1b6c3c2cc5779257760fb870aef9e9b910636",
+      "textCharacters": 17977,
+      "articleCount": 43,
+      "duplicateArticleLabels": 0,
+      "extractionDiagnostics": {
+        "primaryExtractor": "pypdf-native-page-aware",
+        "pageCount": 17,
+        "nativeTextPages": 17,
+        "emptyPages": [],
+        "lowTextPages": [],
+        "scannedPageCandidates": [],
+        "rawTextCharacters": 18187,
+        "normalizedTextCharacters": 17977,
+        "articleCount": 43,
+        "duplicateArticleLabels": 0,
+        "duplicateExamples": [],
+        "legacyComparison": {
+          "articleCount": 43,
+          "duplicateArticleLabels": 0,
+          "duplicateRate": 0.0,
+          "currentDuplicateRate": 0.0
+        },
+        "tocPagesExcluded": [],
+        "footnotePagesSeparated": [
+          2
+        ],
+        "repairedFootnoteArticleLabels": 0
+      },
+      "extractionStrategies": {
+        "applied": [
+          "native-text-page-aware"
+        ],
+        "nextIfRejected": [
+          "human-legal-and-temporal-review"
+        ],
+        "sourcePolicy": "official-sources-only",
+        "ocrPolicy": "last-resort-and-never-auto-activate"
+      },
+      "failureReasons": [],
+      "checks": {
+        "officialHttpsSource": true,
+        "pdfChecksumPresent": true,
+        "minimumTextLength": true,
+        "articleHeadingsDetected": true,
+        "duplicateArticleLabelRateAcceptable": true
+      },
+      "extractionStatus": "passed",
+      "quarantineStatus": "released-for-legal-review",
+      "activationStatus": "blocked-pending-human-legal-and-temporal-review",
+      "legalStatus": "applicability-unverified",
+      "temporallyVerified": false,
+      "stagedAt": "2026-07-17T18:53:07.115781+00:00"
+    },
+    {
+      "registryId": "adala-2031",
+      "title": "Code de procédure civile",
+      "officialUrl": "https://adala.justice.gov.ma/api/uploads/2024/02/28/Code%20de%20proc%C3%A9dure%20civile-1709129409071.pdf",
+      "suggestedDomain": "civil",
+      "priorityScore": 75,
+      "sha256": "5cc42699ef48aabd95411363d6805059996c70f51364c8912e8788abac33d66b",
+      "textCharacters": 309831,
+      "articleCount": 570,
+      "duplicateArticleLabels": 8,
+      "extractionDiagnostics": {
+        "primaryExtractor": "pypdf-native-page-aware",
+        "pageCount": 180,
+        "nativeTextPages": 180,
+        "emptyPages": [],
+        "lowTextPages": [
+          1
+        ],
+        "scannedPageCandidates": [],
+        "rawTextCharacters": 325294,
+        "normalizedTextCharacters": 309831,
+        "articleCount": 570,
+        "duplicateArticleLabels": 8,
+        "duplicateExamples": [
+          {
+            "articleLabel": "Article premier",
+            "occurrences": 2,
+            "titles": [
+              "Article premier - DAHIR PORTANT LOI N° 1-74-447 DU 11 RAMADAN 1394 (28 SEPTEMBRE 1974) APPROUVANT LE TEXTE DU CODE DE PROCÉDURE CIVILE",
+              "Article premier - AHMED OSMAN CODE DE PROCÉDURE CIVILE TITRE PREMIER CHAPITRE PREMIER : DISPOSITIONS PRELIMINAIRES"
+            ]
+          },
+          {
+            "articleLabel": "Article 2",
+            "occurrences": 2,
+            "titles": [
+              "Article 2 - DAHIR PORTANT LOI N° 1-74-447 DU 11 RAMADAN 1394 (28 SEPTEMBRE 1974) APPROUVANT LE TEXTE DU CODE DE PROCÉDURE CIVILE",
+              "Article 2 - AHMED OSMAN CODE DE PROCÉDURE CIVILE TITRE PREMIER CHAPITRE PREMIER : DISPOSITIONS PRELIMINAIRES"
+            ]
+          },
+          {
+            "articleLabel": "Article 3",
+            "occurrences": 2,
+            "titles": [
+              "Article 3 - DAHIR PORTANT LOI N° 1-74-447 DU 11 RAMADAN 1394 (28 SEPTEMBRE 1974) APPROUVANT LE TEXTE DU CODE DE PROCÉDURE CIVILE",
+              "Article 3 - AHMED OSMAN CODE DE PROCÉDURE CIVILE TITRE PREMIER CHAPITRE PREMIER : DISPOSITIONS PRELIMINAIRES"
+            ]
+          },
+          {
+            "articleLabel": "Article 4",
+            "occurrences": 2,
+            "titles": [
+              "Article 4 - DE DE PROCÉDURE CIVILE",
+              "Article 4"
+            ]
+          },
+          {
+            "articleLabel": "Article 5",
+            "occurrences": 3,
+            "titles": [
+              "Article 5",
+              "Article 5",
+              "Article 5"
+            ]
+          },
+          {
+            "articleLabel": "Article 6",
+            "occurrences": 2,
+            "titles": [
+              "Article 6",
+              "Article 6 - CHAPITRES II : DU ROLE DU MINISTERE PUBLIC DEVANT LES JURIDICTIONS CIVILES"
+            ]
+          },
+          {
+            "articleLabel": "Article 11",
+            "occurrences": 2,
+            "titles": [
+              "Article 11 - TITRE II: DE LA COMPETENCE DES JURIDICTIONS CHAPITRE PREMIER: DISPOSITIONS GENERALES",
+              "Article 11"
+            ]
+          }
+        ],
+        "legacyComparison": {
+          "articleCount": 571,
+          "duplicateArticleLabels": 85,
+          "duplicateRate": 0.1489,
+          "currentDuplicateRate": 0.014
+        },
+        "tocPagesExcluded": [],
+        "footnotePagesSeparated": [
+          5,
+          10,
+          15,
+          17,
+          23,
+          26,
+          27,
+          32,
+          35,
+          43,
+          55,
+          56,
+          86,
+          89,
+          95,
+          116,
+          126,
+          134,
+          149,
+          155,
+          156,
+          167,
+          168,
+          169,
+          176
+        ],
+        "repairedFootnoteArticleLabels": 34
+      },
+      "extractionStrategies": {
+        "applied": [
+          "native-text-page-aware",
+          "page-local-footnote-label-repair"
+        ],
+        "nextIfRejected": [
+          "human-legal-and-temporal-review"
+        ],
+        "sourcePolicy": "official-sources-only",
+        "ocrPolicy": "last-resort-and-never-auto-activate"
+      },
+      "failureReasons": [],
+      "checks": {
+        "officialHttpsSource": true,
+        "pdfChecksumPresent": true,
+        "minimumTextLength": true,
+        "articleHeadingsDetected": true,
+        "duplicateArticleLabelRateAcceptable": true
+      },
+      "extractionStatus": "passed",
+      "quarantineStatus": "released-for-legal-review",
+      "activationStatus": "blocked-pending-human-legal-and-temporal-review",
+      "legalStatus": "applicability-unverified",
+      "temporallyVerified": false,
+      "stagedAt": "2026-07-17T18:53:12.101736+00:00"
+    },
+    {
+      "registryId": "adala-6141",
+      "title": "Code de Commerce Maritime",
+      "officialUrl": "https://adala.justice.gov.ma/api/uploads/2025/11/14/Code%20de%20Commerce%20Maritime-1763117464086.pdf",
+      "suggestedDomain": "maritime-fisheries",
+      "priorityScore": 75,
+      "sha256": "72ddf9645110dd4a9b32e48d03e27eea1f25bdbd567e69e0570b178d03baac38",
+      "textCharacters": 234290,
+      "articleCount": 445,
+      "duplicateArticleLabels": 6,
+      "extractionDiagnostics": {
+        "primaryExtractor": "pypdf-native-page-aware",
+        "pageCount": 134,
+        "nativeTextPages": 134,
+        "emptyPages": [],
+        "lowTextPages": [
+          1
+        ],
+        "scannedPageCandidates": [],
+        "rawTextCharacters": 244154,
+        "normalizedTextCharacters": 234290,
+        "articleCount": 445,
+        "duplicateArticleLabels": 6,
+        "duplicateExamples": [
+          {
+            "articleLabel": "Article 12",
+            "occurrences": 2,
+            "titles": [
+              "Article 12",
+              "Article 12 - Section III : De la distribution des deniers"
+            ]
+          },
+          {
+            "articleLabel": "Article 16",
+            "occurrences": 2,
+            "titles": [
+              "Article 16",
+              "Article 16 - TTIITTRREE QQUUAATTRRIIEEMMEE :: DDEE LL''EEQQUUIIPPAAGGEE Chapitre premier : Du contrat d'engagement maritime, de sa"
+            ]
+          },
+          {
+            "articleLabel": "Article 37",
+            "occurrences": 2,
+            "titles": [
+              "Article 37",
+              "Article 37 - titre est fixée par décret"
+            ]
+          },
+          {
+            "articleLabel": "Article 176",
+            "occurrences": 2,
+            "titles": [
+              "Article 176",
+              "Article 176"
+            ]
+          },
+          {
+            "articleLabel": "Article 182",
+            "occurrences": 2,
+            "titles": [
+              "Article 182",
+              "Article 182"
+            ]
+          },
+          {
+            "articleLabel": "Article 188",
+            "occurrences": 2,
+            "titles": [
+              "Article 188",
+              "Article 188"
+            ]
+          }
+        ],
+        "legacyComparison": {
+          "articleCount": 445,
+          "duplicateArticleLabels": 19,
+          "duplicateRate": 0.0427,
+          "currentDuplicateRate": 0.0135
+        },
+        "tocPagesExcluded": [],
+        "footnotePagesSeparated": [
+          2,
+          6,
+          14,
+          18,
+          19,
+          20,
+          21,
+          23,
+          25,
+          26,
+          27,
+          29,
+          31,
+          32,
+          34,
+          35,
+          37,
+          40,
+          41,
+          42,
+          52,
+          53,
+          54,
+          61,
+          65,
+          66,
+          67,
+          71,
+          73,
+          74,
+          75,
+          76,
+          85,
+          86,
+          87,
+          89,
+          93,
+          99,
+          105,
+          106
+        ],
+        "repairedFootnoteArticleLabels": 54
+      },
+      "extractionStrategies": {
+        "applied": [
+          "native-text-page-aware",
+          "page-local-footnote-label-repair"
+        ],
+        "nextIfRejected": [
+          "human-legal-and-temporal-review"
+        ],
+        "sourcePolicy": "official-sources-only",
+        "ocrPolicy": "last-resort-and-never-auto-activate"
+      },
+      "failureReasons": [],
+      "checks": {
+        "officialHttpsSource": true,
+        "pdfChecksumPresent": true,
+        "minimumTextLength": true,
+        "articleHeadingsDetected": true,
+        "duplicateArticleLabelRateAcceptable": true
+      },
+      "extractionStatus": "passed",
+      "quarantineStatus": "released-for-legal-review",
+      "activationStatus": "blocked-pending-human-legal-and-temporal-review",
+      "legalStatus": "applicability-unverified",
+      "temporallyVerified": false,
+      "stagedAt": "2026-07-17T18:53:15.442708+00:00"
+    },
+    {
+      "registryId": "adala-2170",
+      "title": "Code de la Nationalité Marocaine",
+      "officialUrl": "https://adala.justice.gov.ma/api/uploads/2025/11/28/Dahir%20n%C2%B0%201-58-250%20portant%20code%20de%20la%20nationalit%C3%A9%20marocaine-1764341585221.pdf",
+      "suggestedDomain": "family",
+      "priorityScore": 75,
+      "sha256": "0f0dad4ce87a8f175869fbf6ed60da526adc89b89dc2c5b2dfd0eb9872eb11ad",
+      "textCharacters": 32103,
+      "articleCount": 46,
+      "duplicateArticleLabels": 0,
+      "extractionDiagnostics": {
+        "primaryExtractor": "pypdf-native-page-aware",
+        "pageCount": 26,
+        "nativeTextPages": 26,
+        "emptyPages": [],
+        "lowTextPages": [
+          1
+        ],
+        "scannedPageCandidates": [],
+        "rawTextCharacters": 46198,
+        "normalizedTextCharacters": 32103,
+        "articleCount": 46,
+        "duplicateArticleLabels": 0,
+        "duplicateExamples": [],
+        "legacyComparison": {
+          "articleCount": 95,
+          "duplicateArticleLabels": 49,
+          "duplicateRate": 0.5158,
+          "currentDuplicateRate": 0.0
+        },
+        "tocPagesExcluded": [
+          25,
+          26
+        ],
+        "footnotePagesSeparated": [
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12,
+          13,
+          14,
+          16,
+          17,
+          19,
+          20,
+          21,
+          22
+        ],
+        "repairedFootnoteArticleLabels": 0
+      },
+      "extractionStrategies": {
+        "applied": [
+          "native-text-page-aware",
+          "table-of-contents-exclusion"
+        ],
+        "nextIfRejected": [
+          "human-legal-and-temporal-review"
+        ],
+        "sourcePolicy": "official-sources-only",
+        "ocrPolicy": "last-resort-and-never-auto-activate"
+      },
+      "failureReasons": [],
+      "checks": {
+        "officialHttpsSource": true,
+        "pdfChecksumPresent": true,
+        "minimumTextLength": true,
+        "articleHeadingsDetected": true,
+        "duplicateArticleLabelRateAcceptable": true
+      },
+      "extractionStatus": "passed",
+      "quarantineStatus": "released-for-legal-review",
+      "activationStatus": "blocked-pending-human-legal-and-temporal-review",
+      "legalStatus": "applicability-unverified",
+      "temporallyVerified": false,
+      "stagedAt": "2026-07-17T18:53:16.041861+00:00"
+    },
+    {
+      "registryId": "adala-2139",
+      "title": "Code du médicament et de la pharmacie",
+      "officialUrl": "https://adala.justice.gov.ma/api/uploads/2024/03/27/code%20du%20medicament-1711530608794.pdf",
+      "suggestedDomain": "health-and-social-protection",
+      "priorityScore": 75,
+      "sha256": "64597a08a7bf7f9538efc826ccb6a1ce6fe54ef847585e2621ac8634bbf2e02a",
+      "textCharacters": 106640,
+      "articleCount": 159,
+      "duplicateArticleLabels": 0,
+      "extractionDiagnostics": {
+        "primaryExtractor": "pypdf-native-page-aware",
+        "pageCount": 63,
+        "nativeTextPages": 63,
+        "emptyPages": [],
+        "lowTextPages": [
+          1
+        ],
+        "scannedPageCandidates": [],
+        "rawTextCharacters": 106817,
+        "normalizedTextCharacters": 106640,
+        "articleCount": 159,
+        "duplicateArticleLabels": 0,
+        "duplicateExamples": [],
+        "legacyComparison": {
+          "articleCount": 159,
+          "duplicateArticleLabels": 0,
+          "duplicateRate": 0.0,
+          "currentDuplicateRate": 0.0
+        },
+        "tocPagesExcluded": [],
+        "footnotePagesSeparated": [
+          2
+        ],
+        "repairedFootnoteArticleLabels": 0
+      },
+      "extractionStrategies": {
+        "applied": [
+          "native-text-page-aware"
+        ],
+        "nextIfRejected": [
+          "human-legal-and-temporal-review"
+        ],
+        "sourcePolicy": "official-sources-only",
+        "ocrPolicy": "last-resort-and-never-auto-activate"
+      },
+      "failureReasons": [],
+      "checks": {
+        "officialHttpsSource": true,
+        "pdfChecksumPresent": true,
+        "minimumTextLength": true,
+        "articleHeadingsDetected": true,
+        "duplicateArticleLabelRateAcceptable": true
+      },
+      "extractionStatus": "passed",
+      "quarantineStatus": "released-for-legal-review",
+      "activationStatus": "blocked-pending-human-legal-and-temporal-review",
+      "legalStatus": "applicability-unverified",
+      "temporallyVerified": false,
+      "stagedAt": "2026-07-17T18:53:17.220230+00:00"
+    },
+    {
+      "registryId": "adala-2115",
+      "title": "Code de recouvrement des créances publiques",
+      "officialUrl": "https://adala.justice.gov.ma/api/uploads/2024/12/13/Code%20de%20recouvrement%20%282%29-1734081544501.pdf",
+      "suggestedDomain": "criminal",
+      "priorityScore": 75,
+      "sha256": "412abad0ce598c4c2775a739f8c73cae2ae612afbeccab2dbf032771d1c217d6",
+      "textCharacters": 77279,
+      "articleCount": 158,
+      "duplicateArticleLabels": 2,
+      "extractionDiagnostics": {
+        "primaryExtractor": "pypdf-native-page-aware",
+        "pageCount": 51,
+        "nativeTextPages": 51,
+        "emptyPages": [],
+        "lowTextPages": [],
+        "scannedPageCandidates": [],
+        "rawTextCharacters": 84339,
+        "normalizedTextCharacters": 77279,
+        "articleCount": 158,
+        "duplicateArticleLabels": 2,
+        "duplicateExamples": [
+          {
+            "articleLabel": "Article 17",
+            "occurrences": 2,
+            "titles": [
+              "Article 17",
+              "Article 17"
+            ]
+          },
+          {
+            "articleLabel": "Article 21",
+            "occurrences": 2,
+            "titles": [
+              "Article 21 - Section II : Sanctions pour paiement tardif",
+              "Article 21"
+            ]
+          }
+        ],
+        "legacyComparison": {
+          "articleCount": 158,
+          "duplicateArticleLabels": 8,
+          "duplicateRate": 0.0506,
+          "currentDuplicateRate": 0.0127
+        },
+        "tocPagesExcluded": [],
+        "footnotePagesSeparated": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          15,
+          17,
+          18,
+          26,
+          34,
+          41,
+          45,
+          46,
+          47,
+          48
+        ],
+        "repairedFootnoteArticleLabels": 19
+      },
+      "extractionStrategies": {
+        "applied": [
+          "native-text-page-aware",
+          "page-local-footnote-label-repair"
+        ],
+        "nextIfRejected": [
+          "human-legal-and-temporal-review"
+        ],
+        "sourcePolicy": "official-sources-only",
+        "ocrPolicy": "last-resort-and-never-auto-activate"
+      },
+      "failureReasons": [],
+      "checks": {
+        "officialHttpsSource": true,
+        "pdfChecksumPresent": true,
+        "minimumTextLength": true,
+        "articleHeadingsDetected": true,
+        "duplicateArticleLabelRateAcceptable": true
+      },
+      "extractionStatus": "passed",
+      "quarantineStatus": "released-for-legal-review",
+      "activationStatus": "blocked-pending-human-legal-and-temporal-review",
+      "legalStatus": "applicability-unverified",
+      "temporallyVerified": false,
+      "stagedAt": "2026-07-17T18:53:18.224989+00:00"
+    },
+    {
+      "registryId": "adala-9279",
+      "title": "Décret n° 2-06-574 du 10 hija 1427  (31 décembre 2006) pris pour l'application de la taxe sur la valeur ajoutée prévue au titre III du code général des impôts",
+      "officialUrl": "https://adala.justice.gov.ma/api/uploads/2026/01/26/D%C3%A9cret%20n%C2%B0%202-06-574%20pris%20pour%20l%27application%20de%20la%20taxe-1769436554964.pdf",
+      "suggestedDomain": "administrative-and-public-finance",
+      "priorityScore": 74,
+      "sha256": "29d6abbe3c555ea8aebfc74949c0d719305eb7b96702dd832c6be3f1891aa534",
+      "textCharacters": 86064,
+      "articleCount": 34,
+      "duplicateArticleLabels": 1,
+      "extractionDiagnostics": {
+        "primaryExtractor": "pypdf-native-page-aware",
+        "pageCount": 56,
+        "nativeTextPages": 56,
+        "emptyPages": [],
+        "lowTextPages": [],
+        "scannedPageCandidates": [],
+        "rawTextCharacters": 91995,
+        "normalizedTextCharacters": 86064,
+        "articleCount": 34,
+        "duplicateArticleLabels": 1,
+        "duplicateExamples": [
+          {
+            "articleLabel": "Article 16",
+            "occurrences": 2,
+            "titles": [
+              "Article 16",
+              "Article 16"
+            ]
+          }
+        ],
+        "legacyComparison": {
+          "articleCount": 34,
+          "duplicateArticleLabels": 1,
+          "duplicateRate": 0.0294,
+          "currentDuplicateRate": 0.0294
+        },
+        "tocPagesExcluded": [],
+        "footnotePagesSeparated": [
+          4,
+          5,
+          9,
+          11,
+          14,
+          17,
+          18,
+          26,
+          32,
+          34,
+          37,
+          38,
+          39,
+          45
+        ],
+        "repairedFootnoteArticleLabels": 0
+      },
+      "extractionStrategies": {
+        "applied": [
+          "native-text-page-aware"
+        ],
+        "nextIfRejected": [
+          "human-legal-and-temporal-review"
+        ],
+        "sourcePolicy": "official-sources-only",
+        "ocrPolicy": "last-resort-and-never-auto-activate"
+      },
+      "failureReasons": [],
+      "checks": {
+        "officialHttpsSource": true,
+        "pdfChecksumPresent": true,
+        "minimumTextLength": true,
+        "articleHeadingsDetected": true,
+        "duplicateArticleLabelRateAcceptable": true
+      },
+      "extractionStatus": "passed",
+      "quarantineStatus": "released-for-legal-review",
+      "activationStatus": "blocked-pending-human-legal-and-temporal-review",
+      "legalStatus": "applicability-unverified",
+      "temporallyVerified": false,
+      "stagedAt": "2026-07-17T18:53:19.487986+00:00"
+    },
+    {
+      "registryId": "adala-8859",
+      "title": "Décret pris pour l'application de certaines dispositions du titre IV du livre II de la loi n° 17-99 portant code des assurances",
+      "officialUrl": "https://adala.justice.gov.ma/api/uploads/2025/10/13/D%C3%A9cret%20n%C2%B0%202-20-372%20du%2010%20rabii%20II%201442%20%2826%20novembre%202020%29-1760354502642.pdf",
+      "suggestedDomain": "administrative-and-public-finance",
+      "priorityScore": 74,
+      "sha256": "c7a33e98756e4473e917d97494c79535c3385c2d087e2c17d6b8c071d8a94059",
+      "textCharacters": 2655,
+      "articleCount": 3,
+      "duplicateArticleLabels": 0,
+      "extractionDiagnostics": {
+        "primaryExtractor": "pypdf-native-page-aware",
+        "pageCount": 3,
+        "nativeTextPages": 3,
+        "emptyPages": [],
+        "lowTextPages": [],
+        "scannedPageCandidates": [],
+        "rawTextCharacters": 2864,
+        "normalizedTextCharacters": 2655,
+        "articleCount": 3,
+        "duplicateArticleLabels": 0,
+        "duplicateExamples": [],
+        "legacyComparison": {
+          "articleCount": 3,
+          "duplicateArticleLabels": 0,
+          "duplicateRate": 0.0,
+          "currentDuplicateRate": 0.0
+        },
+        "tocPagesExcluded": [],
+        "footnotePagesSeparated": [
+          2
+        ],
+        "repairedFootnoteArticleLabels": 0
+      },
+      "extractionStrategies": {
+        "applied": [
+          "native-text-page-aware"
+        ],
+        "nextIfRejected": [
+          "human-legal-and-temporal-review"
+        ],
+        "sourcePolicy": "official-sources-only",
+        "ocrPolicy": "last-resort-and-never-auto-activate"
+      },
+      "failureReasons": [],
+      "checks": {
+        "officialHttpsSource": true,
+        "pdfChecksumPresent": true,
+        "minimumTextLength": true,
+        "articleHeadingsDetected": true,
+        "duplicateArticleLabelRateAcceptable": true
+      },
+      "extractionStatus": "passed",
+      "quarantineStatus": "released-for-legal-review",
+      "activationStatus": "blocked-pending-human-legal-and-temporal-review",
+      "legalStatus": "applicability-unverified",
+      "temporallyVerified": false,
+      "stagedAt": "2026-07-17T18:53:19.528163+00:00"
+    },
+    {
+      "registryId": "adala-9034",
+      "title": "Décret pris pour l'application de la loi  n° 110-14 instituant un régime de couverture des conséquences d'événements catastrophiques et modifiant et complétant la loi n° 17-99 portant code des assurances",
+      "officialUrl": "https://adala.justice.gov.ma/api/uploads/2025/12/05/D%C3%A9cret%20n%C2%B0%202-18-785%20pris%20pour%20l%27application%20de%20la%20loi%20n%C2%B0%20110-14%20instituant%20un%20r%C3%A9gime%20de%20couverture-1764945876523.pdf",
+      "suggestedDomain": "insurance",
+      "priorityScore": 74,
+      "sha256": "966254a14b7191985e91cb3a434caf6166757c92173063b6f88979703c254584",
+      "textCharacters": 19216,
+      "articleCount": 25,
+      "duplicateArticleLabels": 0,
+      "extractionDiagnostics": {
+        "primaryExtractor": "pypdf-native-page-aware",
+        "pageCount": 13,
+        "nativeTextPages": 13,
+        "emptyPages": [],
+        "lowTextPages": [],
+        "scannedPageCandidates": [],
+        "rawTextCharacters": 20166,
+        "normalizedTextCharacters": 19216,
+        "articleCount": 25,
+        "duplicateArticleLabels": 0,
+        "duplicateExamples": [],
+        "legacyComparison": {
+          "articleCount": 25,
+          "duplicateArticleLabels": 1,
+          "duplicateRate": 0.04,
+          "currentDuplicateRate": 0.0
+        },
+        "tocPagesExcluded": [],
+        "footnotePagesSeparated": [
+          2,
+          4,
+          5,
+          7,
+          9,
+          11
+        ],
+        "repairedFootnoteArticleLabels": 0
+      },
+      "extractionStrategies": {
+        "applied": [
+          "native-text-page-aware"
+        ],
+        "nextIfRejected": [
+          "human-legal-and-temporal-review"
+        ],
+        "sourcePolicy": "official-sources-only",
+        "ocrPolicy": "last-resort-and-never-auto-activate"
+      },
+      "failureReasons": [],
+      "checks": {
+        "officialHttpsSource": true,
+        "pdfChecksumPresent": true,
+        "minimumTextLength": true,
+        "articleHeadingsDetected": true,
+        "duplicateArticleLabelRateAcceptable": true
+      },
+      "extractionStatus": "passed",
+      "quarantineStatus": "released-for-legal-review",
+      "activationStatus": "blocked-pending-human-legal-and-temporal-review",
+      "legalStatus": "applicability-unverified",
+      "temporallyVerified": false,
+      "stagedAt": "2026-07-17T18:53:19.772641+00:00"
+    }
+  ]
+}

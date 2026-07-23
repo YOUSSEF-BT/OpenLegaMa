@@ -1,585 +1,435 @@
 "use client";
 
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { BalanceLogo } from "@/components/balance-logo";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { LanguageSelector } from "@/components/language-selector";
-import type { SupportedLanguage } from "@/lib/chat-config";
+import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import {
-  Shield,
-  Sparkles,
   ArrowRight,
-  Users,
-  Target,
-  Heart,
-  Zap,
-  Globe,
-  Mail,
-  Share2,
-  GitBranch,
+  BookOpenText,
+  CheckCircle2,
+  Code2,
+  Database,
+  ExternalLink,
+  FileCheck2,
+  Languages,
+  SearchCheck,
+  ShieldCheck,
 } from "lucide-react";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import type { SupportedLanguage } from "@/lib/chat-config";
+import { useSiteLanguage } from "@/hooks/use-site-language";
 import { cn } from "@/lib/utils";
 
-export default function AboutPage() {
-  const [language, setLanguage] = useState<SupportedLanguage>("en");
+type PillarIcon = "sources" | "traceability" | "languages" | "safety";
 
+type AboutCopy = {
+  eyebrow: string;
+  title: string;
+  introduction: string;
+  openAssistant: string;
+  exploreCodes: string;
+  metrics: Array<{ value: string; label: string }>;
+  approachEyebrow: string;
+  approachTitle: string;
+  approachDescription: string;
+  pillars: Array<{ icon: PillarIcon; title: string; description: string }>;
+  methodEyebrow: string;
+  methodTitle: string;
+  methodDescription: string;
+  steps: Array<{ title: string; description: string }>;
+  foundationEyebrow: string;
+  foundationTitle: string;
+  foundationDescription: string;
+  foundationPoints: string[];
+  repository: string;
+  finalTitle: string;
+  finalDescription: string;
+};
+
+const COPY: Record<SupportedLanguage, AboutCopy> = {
+  fr: {
+    eyebrow: "À propos du projet",
+    title: "Une réponse juridique utile commence par une source vérifiable.",
+    introduction:
+      "OpenLegaMa est un assistant d’information consacré au droit marocain. Il combine un corpus juridique local, la recherche documentaire et une génération encadrée pour produire des réponses lisibles avec leurs références.",
+    openAssistant: "Ouvrir l’assistant",
+    exploreCodes: "Explorer les codes",
+    metrics: [
+      { value: "16", label: "textes juridiques indexés" },
+      { value: "28", label: "tests automatisés" },
+      { value: "3", label: "langues prises en charge" },
+      { value: "RAG", label: "réponses reliées aux sources" },
+    ],
+    approachEyebrow: "Notre approche",
+    approachTitle: "Conçu pour expliquer, citer et signaler ses limites",
+    approachDescription:
+      "Le projet privilégie la traçabilité plutôt que les réponses affirmatives sans preuve. Chaque étape vise à rendre l’information plus facile à contrôler par l’utilisateur.",
+    pillars: [
+      {
+        icon: "sources",
+        title: "Corpus marocain",
+        description: "Les documents indexés renvoient vers Adala, le Bulletin Officiel et le Secrétariat Général du Gouvernement.",
+      },
+      {
+        icon: "traceability",
+        title: "Citations visibles",
+        description: "Les réponses sourcées indiquent le texte, l’article, l’extrait retrouvé et le lien officiel disponible.",
+      },
+      {
+        icon: "languages",
+        title: "Réponse dans votre langue",
+        description: "L’interface et les réponses prennent en charge le français, l’arabe et l’anglais, y compris la darija juridique courante.",
+      },
+      {
+        icon: "safety",
+        title: "Prudence juridique",
+        description: "Le niveau de confiance et les limites de la réponse restent visibles lorsque la source ou le contexte est insuffisant.",
+      },
+    ],
+    methodEyebrow: "Méthode RAG",
+    methodTitle: "Du texte officiel à une réponse contrôlable",
+    methodDescription:
+      "La réponse n’est pas générée isolément: elle est construite à partir des passages retrouvés dans le corpus juridique.",
+    steps: [
+      { title: "Comprendre", description: "Détection de la langue, du domaine juridique et de l’intention de la question." },
+      { title: "Rechercher", description: "Sélection des passages les plus pertinents dans le corpus local indexé." },
+      { title: "Répondre", description: "Génération encadrée par les extraits récupérés et les règles de prudence." },
+      { title: "Vérifier", description: "Affichage des articles, sources officielles et indicateur de confiance." },
+    ],
+    foundationEyebrow: "Fondation technique",
+    foundationTitle: "Une base claire, testable et auditable",
+    foundationDescription:
+      "L’application sépare l’interface, le corpus, la recherche, la génération et les garde-fous. Cette structure permet de tester les comportements sensibles et d’améliorer le projet sans masquer ses limites.",
+    foundationPoints: [
+      "Next.js 16 et TypeScript",
+      "Corpus juridique local versionné",
+      "Recherche RAG et score de confiance",
+      "Benchmarks multilingues reproductibles",
+      "Citations et liens officiels consultables",
+      "Contrôles de domaine et de sécurité",
+    ],
+    repository: "Voir le profil GitHub",
+    finalTitle: "Posez une question juridique précise",
+    finalDescription:
+      "Consultez la réponse, ouvrez les sources utilisées et vérifiez la version du texte applicable à votre situation.",
+  },
+  ar: {
+    eyebrow: "عن المشروع",
+    title: "تبدأ الإجابة القانونية المفيدة من مصدر قابل للتحقق.",
+    introduction:
+      "OpenLegaMa مساعد للمعلومات القانونية المغربية. يجمع بين قاعدة وثائق قانونية محلية والبحث داخل النصوص وتوليد مضبوط لإنتاج أجوبة واضحة مرفقة بمراجعها.",
+    openAssistant: "فتح المساعد",
+    exploreCodes: "تصفح القوانين",
+    metrics: [
+      { value: "16", label: "نصاً قانونياً مفهرساً" },
+      { value: "28", label: "اختباراً آلياً" },
+      { value: "3", label: "لغات مدعومة" },
+      { value: "RAG", label: "أجوبة مرتبطة بالمصادر" },
+    ],
+    approachEyebrow: "منهجنا",
+    approachTitle: "مصمم للشرح والاستشهاد بالمصادر وإظهار الحدود",
+    approachDescription:
+      "يعطي المشروع الأولوية لإمكانية التحقق بدل تقديم أجوبة جازمة دون سند. وتهدف كل مرحلة إلى تسهيل مراجعة المعلومة من طرف المستخدم.",
+    pillars: [
+      {
+        icon: "sources",
+        title: "مرجع قانوني مغربي",
+        description: "تحيل الوثائق المفهرسة على بوابة عدالة والجريدة الرسمية والأمانة العامة للحكومة.",
+      },
+      {
+        icon: "traceability",
+        title: "إحالات واضحة",
+        description: "تعرض الأجوبة الموثقة اسم النص والمادة والمقتطف المسترجع والرابط الرسمي المتاح.",
+      },
+      {
+        icon: "languages",
+        title: "الجواب بلغتك",
+        description: "تدعم الواجهة والأجوبة العربية والفرنسية والإنجليزية، بما فيها الدارجة القانونية المتداولة.",
+      },
+      {
+        icon: "safety",
+        title: "حذر قانوني",
+        description: "تظل درجة الثقة وحدود الجواب ظاهرة عندما لا يكون المصدر أو سياق السؤال كافياً.",
+      },
+    ],
+    methodEyebrow: "منهجية RAG",
+    methodTitle: "من النص الرسمي إلى جواب قابل للمراجعة",
+    methodDescription: "لا يتم إنشاء الجواب بمعزل عن المصادر، بل يُبنى على المقاطع المسترجعة من المرجع القانوني.",
+    steps: [
+      { title: "الفهم", description: "تحديد اللغة والمجال القانوني والمقصود من السؤال." },
+      { title: "البحث", description: "اختيار المقاطع الأكثر صلة من النصوص المحلية المفهرسة." },
+      { title: "الإجابة", description: "صياغة جواب مقيد بالمقاطع المسترجعة وقواعد الحذر." },
+      { title: "التحقق", description: "عرض المواد والمصادر الرسمية ومؤشر الثقة." },
+    ],
+    foundationEyebrow: "الأساس التقني",
+    foundationTitle: "بنية واضحة قابلة للاختبار والتدقيق",
+    foundationDescription:
+      "يفصل التطبيق بين الواجهة والمرجع والبحث والتوليد وضوابط السلامة. وتسمح هذه البنية باختبار السلوكيات الحساسة وتطوير المشروع مع إبقاء حدوده واضحة.",
+    foundationPoints: [
+      "Next.js 16 وTypeScript",
+      "مرجع قانوني محلي محفوظ الإصدارات",
+      "بحث RAG ودرجة ثقة",
+      "اختبارات معيارية متعددة اللغات",
+      "إحالات وروابط رسمية قابلة للفتح",
+      "ضوابط للمجال القانوني والسلامة",
+    ],
+    repository: "زيارة حساب GitHub",
+    finalTitle: "اطرح سؤالاً قانونياً دقيقاً",
+    finalDescription: "راجع الجواب وافتح المصادر المستعملة وتحقق من نسخة النص المطبقة على وضعيتك.",
+  },
+  en: {
+    eyebrow: "About the project",
+    title: "A useful legal answer starts with a verifiable source.",
+    introduction:
+      "OpenLegaMa is an information assistant focused on Moroccan law. It combines a local legal corpus, document retrieval, and constrained generation to produce readable answers with their references.",
+    openAssistant: "Open assistant",
+    exploreCodes: "Explore legal codes",
+    metrics: [
+      { value: "16", label: "indexed legal texts" },
+      { value: "28", label: "automated tests" },
+      { value: "3", label: "supported languages" },
+      { value: "RAG", label: "source-grounded answers" },
+    ],
+    approachEyebrow: "Our approach",
+    approachTitle: "Built to explain, cite, and make its limits visible",
+    approachDescription:
+      "The project prioritizes traceability over unsupported certainty. Each step is designed to make legal information easier for the user to review.",
+    pillars: [
+      {
+        icon: "sources",
+        title: "Moroccan legal corpus",
+        description: "Indexed documents link to Adala, the Official Gazette, and the General Secretariat of the Government.",
+      },
+      {
+        icon: "traceability",
+        title: "Visible citations",
+        description: "Grounded answers show the text, article, retrieved excerpt, and available official link.",
+      },
+      {
+        icon: "languages",
+        title: "Answers in your language",
+        description: "The interface and answers support French, Arabic, and English, including common legal Darija.",
+      },
+      {
+        icon: "safety",
+        title: "Legal caution",
+        description: "Confidence and answer limitations remain visible when the source or context is insufficient.",
+      },
+    ],
+    methodEyebrow: "RAG method",
+    methodTitle: "From official text to a reviewable answer",
+    methodDescription:
+      "The answer is not generated in isolation: it is built from passages retrieved from the legal corpus.",
+    steps: [
+      { title: "Understand", description: "Detect the language, legal area, and intent behind the question." },
+      { title: "Retrieve", description: "Select the most relevant passages from the indexed local corpus." },
+      { title: "Answer", description: "Generate within the retrieved evidence and legal caution rules." },
+      { title: "Verify", description: "Display articles, official sources, and a confidence indicator." },
+    ],
+    foundationEyebrow: "Technical foundation",
+    foundationTitle: "A clear, testable, and auditable foundation",
+    foundationDescription:
+      "The application separates the interface, corpus, retrieval, generation, and guardrails. This structure makes sensitive behavior testable while keeping the project’s limits visible.",
+    foundationPoints: [
+      "Next.js 16 and TypeScript",
+      "Versioned local legal corpus",
+      "RAG retrieval and confidence scoring",
+      "Reproducible multilingual benchmarks",
+      "Reviewable citations and official links",
+      "Domain and security guardrails",
+    ],
+    repository: "View GitHub profile",
+    finalTitle: "Ask a precise legal question",
+    finalDescription:
+      "Review the answer, open the sources it used, and verify the version of the law relevant to your situation.",
+  },
+};
+
+const PILLAR_ICONS: Record<PillarIcon, LucideIcon> = {
+  sources: Database,
+  traceability: FileCheck2,
+  languages: Languages,
+  safety: ShieldCheck,
+};
+
+export default function AboutPage() {
+  const [language, setLanguage] = useSiteLanguage();
+  const copy = COPY[language];
   const isRtl = language === "ar";
 
-  const content = {
-    fr: {
-      hero: {
-        title: "À Propos de Legal Bot Maroc",
-        subtitle: "Votre Partenaire Juridique Numérique",
-        description: "Nous sommes une équipe passionnée par l'innovation juridique, dédiée à rendre le droit marocain accessible à tous grâce à l'intelligence artificielle.",
-      },
-      mission: {
-        title: "Notre Mission",
-        description: "Démocratiser l'accès au droit marocain en fournissant des conseils juridiques précis, accessibles et abordables à tous les Marocains, où qu'ils soient.",
-        items: [
-          {
-            icon: "Target",
-            title: "Accessibilité",
-            description: "Rendre le droit accessible à tous, sans barrières géographiques ou financières.",
-          },
-          {
-            icon: "Shield",
-            title: "Fiabilité",
-            description: "Fournir des réponses juridiques précises et basées sur le droit marocain actuel.",
-          },
-          {
-            icon: "Heart",
-            title: "Innovation",
-            description: "Utiliser les dernières technologies IA pour améliorer l'accès à la justice.",
-          },
-        ],
-      },
-      vision: {
-        title: "Notre Vision",
-        description: "Devenir la référence en matière d'assistance juridique numérique au Maroc et dans la région MENA, en combinant expertise juridique et intelligence artificielle.",
-      },
-      values: {
-        title: "Nos Valeurs",
-        items: [
-          {
-            icon: "Shield",
-            title: "Intégrité",
-            description: "Nous agissons avec honnêteté et transparence dans toutes nos interactions.",
-          },
-          {
-            icon: "Users",
-            title: "Inclusion",
-            description: "Nous croyons que le droit doit être accessible à tous, sans exception.",
-          },
-          {
-            icon: "Zap",
-            title: "Innovation",
-            description: "Nous repoussons les limites de ce qui est possible en matière d'assistance juridique.",
-          },
-          {
-            icon: "Globe",
-            title: "Excellence",
-            description: "Nous nous efforçons de fournir la meilleure qualité de service possible.",
-          },
-        ],
-      },
-      team: {
-        title: "Notre Équipe",
-        description: "Une équipe passionnée dédiée à l'innovation juridique et technologique.",
-        members: [],
-      },
-      stats: {
-        title: "Notre Engagement",
-        description: "Nous nous engageons à fournir un service de qualité supérieure.",
-        items: [],
-      },
-      contact: {
-        title: "Contactez-Nous",
-        description: "Nous sommes là pour répondre à toutes vos questions.",
-        email: "contact@legalbotmaroc.com",
-        phone: "",
-        address: "Maroc",
-      },
-      cta: {
-        title: "Prêt à Découvrir Legal Bot Maroc ?",
-        description: "Rejoignez des milliers de Marocains qui font confiance à notre assistant juridique IA.",
-        primary: "Commencer Gratuitement",
-        secondary: "Contacter l'Équipe",
-      },
-    },
-    ar: {
-      hero: {
-        title: "عن Legal Bot Maroc",
-        subtitle: "شريكك القانوني الرقمي",
-        description: "نحن فريق شغوف بالابتكار القانوني، مكرس لجعل القانون المغربي متاحاً للجميع بفضل الذكاء الاصطناعي.",
-      },
-      mission: {
-        title: "مهمتنا",
-        description: "تسهيل الوصول إلى القانون المغربي من خلال تقديم نصائح قانونية دقيقة وميسورة وبأسعار معقولة لجميع المغاربة، أينما كانوا.",
-        items: [
-          {
-            icon: "Target",
-            title: "إمكانية الوصول",
-            description: "جعل القانون متاحاً للجميع، دون حواجز جغرافي أو مالي.",
-          },
-          {
-            icon: "Shield",
-            title: "الموثوقية",
-            description: "تقديم إجابات قانونية دقيقة ومبنية على القانون المغربي الحالي.",
-          },
-          {
-            icon: "Heart",
-            title: "الابتكار",
-            description: "استخدام أحدث تقنيات الذكاء الاصطناعي لتحسين الوصول إلى العدالة.",
-          },
-        ],
-      },
-      vision: {
-        title: "رؤيتنا",
-        description: "أن نصبح المرجع في المساعدة القانونية الرقمية في المغرب ومنطقة الشرق الأوسط وشمال إفريقيا، من خلال الجمع بين الخبرة القانونية والذكاء الاصطناعي.",
-      },
-      values: {
-        title: "قيمنا",
-        items: [
-          {
-            icon: "Shield",
-            title: "النزاهة",
-            description: "نحن نتصرف بأمانة وشفافية في جميع تفاعلاتنا.",
-          },
-          {
-            icon: "Users",
-            title: "الشمول",
-            description: "نحن نؤمن بأن القانون يجب أن يكون متاحاً للجميع، دون استثناء.",
-          },
-          {
-            icon: "Zap",
-            title: "الابتكار",
-            description: "نحن ندفع حدود الممكن في المساعدة القانونية.",
-          },
-          {
-            icon: "Globe",
-            title: "التميز",
-            description: "نحن نسعى جاهدين لتقديم أعلى جودة خدمة ممكنة.",
-          },
-        ],
-      },
-      team: {
-        title: "فريقنا",
-        description: "فريق شغوف بالابتكار القانوني والتكنولوجي.",
-        members: [],
-      },
-      stats: {
-        title: "التزامنا",
-        description: "نحن نلتزم بتقديم خدمة عالية الجودة.",
-        items: [],
-      },
-      contact: {
-        title: "تواصل معنا",
-        description: "نحن هنا للإجابة على جميع أسئلتك.",
-        email: "contact@legalbotmaroc.com",
-        phone: "",
-        address: "المغرب",
-      },
-      cta: {
-        title: "هل أنت مستعد لاكتشاف Legal Bot Maroc؟",
-        description: "انضم إلى آلاف المغاربة الذين يثقون بمساعدنا القانوني بالذكاء الاصطناعي.",
-        primary: "ابدأ مجاناً",
-        secondary: "تواصل مع الفريق",
-      },
-    },
-    en: {
-      hero: {
-        title: "About Legal Bot Maroc",
-        subtitle: "Your Digital Legal Partner",
-        description: "We are a passionate team dedicated to legal innovation, making Moroccan law accessible to everyone through artificial intelligence.",
-      },
-      mission: {
-        title: "Our Mission",
-        description: "Democratize access to Moroccan law by providing accurate, accessible, and affordable legal advice to all Moroccans, wherever they are.",
-        items: [
-          {
-            icon: "Target",
-            title: "Accessibility",
-            description: "Make law accessible to everyone, without geographical or financial barriers.",
-          },
-          {
-            icon: "Shield",
-            title: "Reliability",
-            description: "Provide accurate legal answers based on current Moroccan law.",
-          },
-          {
-            icon: "Heart",
-            title: "Innovation",
-            description: "Use the latest AI technologies to improve access to justice.",
-          },
-        ],
-      },
-      vision: {
-        title: "Our Vision",
-        description: "Become the reference in digital legal assistance in Morocco and the MENA region, combining legal expertise with artificial intelligence.",
-      },
-      values: {
-        title: "Our Values",
-        items: [
-          {
-            icon: "Shield",
-            title: "Integrity",
-            description: "We act with honesty and transparency in all our interactions.",
-          },
-          {
-            icon: "Users",
-            title: "Inclusion",
-            description: "We believe law should be accessible to everyone, without exception.",
-          },
-          {
-            icon: "Zap",
-            title: "Innovation",
-            description: "We push the boundaries of what's possible in legal assistance.",
-          },
-          {
-            icon: "Globe",
-            title: "Excellence",
-            description: "We strive to provide the highest quality service possible.",
-          },
-        ],
-      },
-      team: {
-        title: "Our Team",
-        description: "A passionate team dedicated to legal and technological innovation.",
-        members: [],
-      },
-      stats: {
-        title: "Our Commitment",
-        description: "We are committed to providing superior quality service.",
-        items: [],
-      },
-      contact: {
-        title: "Contact Us",
-        description: "We're here to answer all your questions.",
-        email: "contact@legalbotmaroc.com",
-        phone: "",
-        address: "Morocco",
-      },
-      cta: {
-        title: "Ready to Discover Legal Bot Maroc?",
-        description: "Join thousands of Moroccans who trust our AI legal assistant.",
-        primary: "Start for Free",
-        secondary: "Contact Team",
-      },
-    },
-  };
-
-  const t = content[language as keyof typeof content];
-
-  const getIcon = (iconName: string) => {
-    const icons: Record<string, LucideIcon> = {
-      Target,
-      Shield,
-      Heart,
-      Zap,
-      Globe,
-      Users,
-    };
-    return icons[iconName] || Sparkles;
-  };
-
   return (
-    <div className="min-h-screen bg-background/70">
-      {/* Header */}
-      <header className="sticky top-0 z-50 border-b border-border/70 bg-background/88 backdrop-blur-xl supports-[backdrop-filter]:bg-background/80">
-        <div className="container mx-auto px-6 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <div className="relative">
-                <div className="absolute inset-0 bg-[#C8A96B]/20 blur-xl rounded-full animate-pulse" />
-                <div className="relative text-[#C8A96B] animate-float">
-                  <BalanceLogo className="w-10 h-10" />
+    <div className="min-h-screen bg-background/70" dir={isRtl ? "rtl" : "ltr"}>
+      <SiteHeader language={language} onLanguageChange={setLanguage} />
+
+      <main>
+        <section className="border-b border-border bg-card/35 py-14 sm:py-18 lg:py-20">
+          <div className="app-container">
+            <div className="max-w-4xl">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">{copy.eyebrow}</p>
+              <h1 className="mt-4 max-w-3xl font-heading text-4xl font-bold leading-tight text-foreground sm:text-5xl lg:text-6xl">
+                {copy.title}
+              </h1>
+              <p className="mt-6 max-w-3xl text-base leading-7 text-muted-foreground sm:text-lg">
+                {copy.introduction}
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  href="/chat"
+                  className="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
+                >
+                  {copy.openAssistant}
+                  <ArrowRight className={cn("size-4", isRtl && "rotate-180")} />
+                </Link>
+                <Link
+                  href="/codes"
+                  className="inline-flex h-11 items-center gap-2 rounded-md border border-border bg-background px-5 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
+                >
+                  <BookOpenText className="size-4 text-accent" />
+                  {copy.exploreCodes}
+                </Link>
+              </div>
+            </div>
+
+            <div className="mt-12 grid grid-cols-2 border-y border-border sm:grid-cols-4">
+              {copy.metrics.map((metric, index) => (
+                <div
+                  key={metric.label}
+                  className={cn(
+                    "min-w-0 px-3 py-5 sm:px-5",
+                    index % 2 !== 0 && "border-s border-border",
+                    index > 1 && "border-t border-border sm:border-t-0",
+                    index > 0 && "sm:border-s sm:border-border"
+                  )}
+                >
+                  <p className="text-2xl font-bold text-foreground sm:text-3xl">{metric.value}</p>
+                  <p className="mt-1 text-xs leading-5 text-muted-foreground sm:text-sm">{metric.label}</p>
                 </div>
-              </div>
-              <div>
-                <h1 className="text-xl font-bold text-foreground">
-                  Legal Bot <span className="text-primary">Maroc</span>
-                </h1>
-                <p className="text-xs text-muted-foreground flex items-center gap-1">
-                  <Sparkles className="w-3 h-3 text-primary" />
-                  AI Legal Assistant
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
-              <LanguageSelector
-                currentLanguage={language}
-                onLanguageChange={setLanguage}
-              />
-              <ThemeToggle />
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => (window.location.href = "/login")}
-              >
-                {language === "ar" ? "تسجيل الدخول" : "Login"}
-              </Button>
-              <Button
-                size="sm"
-                onClick={() => (window.location.href = "/chat")}
-              >
-                {language === "ar" ? "ابدأ" : "Get Started"}
-              </Button>
+              ))}
             </div>
           </div>
-        </div>
-      </header>
+        </section>
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden py-20 lg:py-32">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/16 via-background/58 to-accent/16" />
-        <div className="container mx-auto px-6 relative">
-          <div className="max-w-4xl mx-auto text-center space-y-8">
-            <div className="space-y-4">
-              <h2 className="text-5xl lg:text-7xl font-bold text-foreground leading-tight">
-                {t.hero.title}
+        <section className="py-16 lg:py-20">
+          <div className="app-container grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">{copy.approachEyebrow}</p>
+              <h2 className="mt-3 font-heading text-3xl font-bold leading-tight text-foreground sm:text-4xl">
+                {copy.approachTitle}
               </h2>
-              <p className="text-2xl lg:text-3xl text-primary font-semibold">
-                {t.hero.subtitle}
-              </p>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-                {t.hero.description}
+              <p className="mt-5 text-sm leading-7 text-muted-foreground sm:text-base">
+                {copy.approachDescription}
               </p>
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Mission Section */}
-      <section className="py-20 lg:py-32">
-        <div className="container mx-auto px-6">
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center space-y-4 mb-16">
-              <h3 className="text-4xl lg:text-5xl font-bold text-foreground">
-                {t.mission.title}
-              </h3>
-              <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-                {t.mission.description}
-              </p>
-            </div>
-            <div className="grid md:grid-cols-3 gap-8">
-              {(t.mission?.items || []).map((item, index) => {
-                const Icon = getIcon(item.icon);
+            <div className="grid gap-4 sm:grid-cols-2">
+              {copy.pillars.map((pillar) => {
+                const Icon = PILLAR_ICONS[pillar.icon];
                 return (
-                  <div
-                    key={index}
-                    className="bg-card border border-border rounded-2xl p-8 hover:shadow-lg transition-all duration-300"
-                  >
-                    <div className="flex flex-col items-center text-center space-y-4">
-                      <div className="w-16 h-16 rounded-2xl bg-primary/20 flex items-center justify-center">
-                        <Icon className="w-8 h-8 text-primary" />
-                      </div>
-                      <h4 className="text-xl font-semibold text-foreground">
-                        {item.title}
-                      </h4>
-                      <p className="text-sm text-muted-foreground leading-relaxed">
-                        {item.description}
-                      </p>
+                  <article key={pillar.title} className="rounded-lg border border-border bg-card p-5 shadow-sm">
+                    <div className="flex size-10 items-center justify-center rounded-md border border-border bg-muted text-primary">
+                      <Icon className="size-5" />
                     </div>
-                  </div>
+                    <h3 className="mt-4 text-base font-bold text-foreground">{pillar.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-muted-foreground">{pillar.description}</p>
+                  </article>
                 );
               })}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Vision Section */}
-      <section className="py-20 lg:py-32">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto">
-            <div className="bg-gradient-to-br from-primary/10 to-accent/10 border border-border rounded-3xl p-12 text-center space-y-6">
-              <div className="w-20 h-20 rounded-full bg-primary/20 flex items-center justify-center mx-auto">
-                <Target className="w-10 h-10 text-primary" />
-              </div>
-              <h3 className="text-4xl lg:text-5xl font-bold text-foreground">
-                {t.vision.title}
-              </h3>
-              <p className="text-xl text-muted-foreground leading-relaxed">
-                {t.vision.description}
-              </p>
+        <section className="border-y border-border bg-card/35 py-16 lg:py-20">
+          <div className="app-container">
+            <div className="max-w-3xl">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">{copy.methodEyebrow}</p>
+              <h2 className="mt-3 font-heading text-3xl font-bold leading-tight text-foreground sm:text-4xl">
+                {copy.methodTitle}
+              </h2>
+              <p className="mt-4 text-sm leading-7 text-muted-foreground sm:text-base">{copy.methodDescription}</p>
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Values Section */}
-      <section className="py-20 lg:py-32">
-        <div className="container mx-auto px-6">
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center space-y-4 mb-16">
-              <h3 className="text-4xl lg:text-5xl font-bold text-foreground">
-                {t.values.title}
-              </h3>
-            </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {(t.values?.items || []).map((item, index) => {
-                const Icon = getIcon(item.icon);
-                return (
-                  <div
-                    key={index}
-                    className="bg-card border border-border rounded-2xl p-6 hover:shadow-lg transition-all duration-300"
-                  >
-                    <div className="flex flex-col items-center text-center space-y-4">
-                      <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
-                        <Icon className="w-6 h-6 text-primary" />
-                      </div>
-                      <h4 className="text-lg font-semibold text-foreground">
-                        {item.title}
-                      </h4>
-                      <p className="text-sm text-muted-foreground leading-relaxed">
-                        {item.description}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+            <ol className="mt-10 grid gap-6 md:grid-cols-4">
+              {copy.steps.map((step, index) => (
+                <li key={step.title} className="relative border-t border-border pt-5">
+                  <span className="font-mono text-xs font-bold text-accent">0{index + 1}</span>
+                  <h3 className="mt-3 text-base font-bold text-foreground">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{step.description}</p>
+                </li>
+              ))}
+            </ol>
           </div>
-        </div>
-      </section>
-      {/* CTA Section */}
-      <section className="py-20 lg:py-32">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto text-center space-y-8 bg-gradient-to-br from-primary/10 to-accent/10 border border-border rounded-3xl p-12">
-            <div className="space-y-4">
-              <h3 className="text-4xl lg:text-5xl font-bold text-foreground">
-                {t.cta.title}
-              </h3>
-              <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                {t.cta.description}
+        </section>
+
+        <section className="py-16 lg:py-20">
+          <div className="app-container grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-start lg:gap-16">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">{copy.foundationEyebrow}</p>
+              <h2 className="mt-3 font-heading text-3xl font-bold leading-tight text-foreground sm:text-4xl">
+                {copy.foundationTitle}
+              </h2>
+              <p className="mt-5 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
+                {copy.foundationDescription}
               </p>
-            </div>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button
-                size="lg"
-                className="gap-2 text-lg px-8 py-6"
-                onClick={() => (window.location.href = "/chat")}
+              <a
+                href="https://github.com/YOUSSEF-BT"
+                target="_blank"
+                rel="noreferrer"
+                className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary"
               >
-                {t.cta.primary}
-                <ArrowRight className={cn("w-5 h-5", isRtl && "rotate-180")} />
-              </Button>
-              <Button size="lg" variant="outline" className="gap-2 text-lg px-8 py-6">
-                <Mail className="w-5 h-5" />
-                {t.cta.secondary}
-              </Button>
+                <Code2 className="size-4" />
+                {copy.repository}
+                <ExternalLink className="size-3.5" />
+              </a>
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Footer */}
-      <footer className="border-t border-border py-12">
-        <div className="container mx-auto px-6">
-          <div className="grid md:grid-cols-3 gap-8 mb-8">
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <BalanceLogo className="w-8 h-8 text-[#C8A96B]" />
-                <span className="text-lg font-bold text-foreground">
-                  Legal Bot Maroc
+            <div className="rounded-lg border border-border bg-card p-5 shadow-sm sm:p-6">
+              <div className="flex items-center gap-3 border-b border-border pb-4">
+                <div className="flex size-10 items-center justify-center rounded-md bg-primary text-primary-foreground">
+                  <SearchCheck className="size-5" />
+                </div>
+                <span className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-muted-foreground">
+                  OpenLegaMa
                 </span>
               </div>
-              <p className="text-sm text-muted-foreground">
-                {language === "ar"
-                  ? "مساعدك القانوني بالذكاء الاصطناعي"
-                  : "Your AI-powered legal assistant"}
-              </p>
-            </div>
-            <div>
-              <h4 className="font-semibold text-foreground mb-4">
-                {language === "ar" ? "روابط" : "Links"}
-              </h4>
-              <ul className="space-y-2">
-                <li>
-                  <a
-                    href="/landing"
-                    className="text-sm text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    {language === "ar" ? "الرئيسية" : "Home"}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/about"
-                    className="text-sm text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    {language === "ar" ? "من نحن" : "About"}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/login"
-                    className="text-sm text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    {language === "ar" ? "تسجيل الدخول" : "Login"}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/pricing"
-                    className="text-sm text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    {language === "ar" ? "الأسعار" : "Pricing"}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/privacy"
-                    className="text-sm text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    {language === "ar" ? "سياسة الخصوصية" : "Privacy Policy"}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/terms"
-                    className="text-sm text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    {language === "ar" ? "شروط الاستخدام" : "Terms of Service"}
-                  </a>
-                </li>
+              <ul className="mt-2 divide-y divide-border">
+                {copy.foundationPoints.map((point) => (
+                  <li key={point} className="flex items-center gap-3 py-3 text-sm text-foreground">
+                    <CheckCircle2 className="size-4 shrink-0 text-accent" />
+                    <span>{point}</span>
+                  </li>
+                ))}
               </ul>
             </div>
-            <div>
-              <h4 className="font-semibold text-foreground mb-4">
-                {language === "ar" ? "تابعنا" : "Follow Us"}
-              </h4>
-              <div className="flex gap-4">
-                <a
-                  href="#"
-                  className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center hover:bg-primary/30 transition-colors"
-                >
-                  <Share2 className="w-5 h-5 text-primary" />
-                </a>
-                <a
-                  href="#"
-                  className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center hover:bg-primary/30 transition-colors"
-                >
-                  <Globe className="w-5 h-5 text-primary" />
-                </a>
-                <a
-                  href="#"
-                  className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center hover:bg-primary/30 transition-colors"
-                >
-                  <GitBranch className="w-5 h-5 text-primary" />
-                </a>
-              </div>
+          </div>
+        </section>
+
+        <section className="border-t border-border bg-card/35 py-12">
+          <div className="app-container flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+            <div className="max-w-2xl">
+              <h2 className="font-heading text-2xl font-bold text-foreground sm:text-3xl">{copy.finalTitle}</h2>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">{copy.finalDescription}</p>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-3">
+              <Link
+                href="/chat"
+                className="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
+              >
+                {copy.openAssistant}
+                <ArrowRight className={cn("size-4", isRtl && "rotate-180")} />
+              </Link>
+              <Link
+                href="/codes"
+                className="inline-flex h-10 items-center gap-2 rounded-md border border-border bg-background px-4 text-sm font-semibold text-foreground hover:bg-muted"
+              >
+                <BookOpenText className="size-4 text-accent" />
+                {copy.exploreCodes}
+              </Link>
             </div>
           </div>
-          <div className="border-t border-border pt-8 text-center text-sm text-muted-foreground">
-            <p>
-              © 2024 Legal Bot Maroc.{" "}
-              {language === "ar" ? "جميع الحقوق محفوظة." : "All rights reserved."}
-            </p>
-          </div>
-        </div>
-      </footer>
+        </section>
+      </main>
+
+      <SiteFooter language={language} />
     </div>
   );
 }

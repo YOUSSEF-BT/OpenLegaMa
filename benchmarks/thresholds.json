@@ -1,0 +1,15 @@
+{
+  "minimumGeneratedCases": 300,
+  "recallAt5": 0.85,
+  "contextPrecisionAt5": 0.75,
+  "mrr": 0.75,
+  "ndcgAt5": 0.8,
+  "exactArticleRecall": 0.9,
+  "maximumWrongVersionRate": 0.03,
+  "minimumTemporalCoverageRate": 0,
+  "targetTemporalCoverageRate": 0.95,
+  "citationIntegrityRate": 1,
+  "minimumCitationEntailmentRate": 0.95,
+  "minimumCitationEntailmentCoverage": 0.95,
+  "targetCitationEntailmentRate": 0.97
+}

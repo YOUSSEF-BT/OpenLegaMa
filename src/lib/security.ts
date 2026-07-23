@@ -120,7 +120,13 @@ export function validateApiKey(apiKey: string): {
  */
 export function generateSecureToken(): string {
   const array = new Uint8Array(32);
-  crypto.getRandomValues(array);
+  const cryptoSource = globalThis.crypto;
+
+  if (!cryptoSource?.getRandomValues) {
+    throw new Error('Secure random generator is not available');
+  }
+
+  cryptoSource.getRandomValues(array);
   return Array.from(array, (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
@@ -139,14 +145,18 @@ export function validateToken(token: string): boolean {
 /**
  * Nettoie les données sensibles pour le logging
  */
-export function sanitizeForLogging(data: any): any {
+export function sanitizeForLogging(data: unknown): unknown {
   if (typeof data !== 'object' || data === null) {
     return data;
   }
 
-  const sanitized: any = {};
+  if (Array.isArray(data)) {
+    return data.map((item) => sanitizeForLogging(item));
+  }
 
-  for (const key in data) {
+  const sanitized: Record<string, unknown> = {};
+
+  for (const [key, value] of Object.entries(data)) {
     // Masquer les champs sensibles
     if (key.toLowerCase().includes('password') ||
         key.toLowerCase().includes('secret') ||
@@ -155,19 +165,28 @@ export function sanitizeForLogging(data: any): any {
       sanitized[key] = '[REDACTED]';
     } else if (key.toLowerCase().includes('email')) {
       // Masquer partiellement l'email
-      const email = data[key];
-      if (typeof email === 'string' && email.includes('@')) {
-        const [local, domain] = email.split('@');
-        sanitized[key] = `${local.substring(0, 2)}***@${domain}`;
+      if (typeof value === 'string' && value.includes('@')) {
+        sanitized[key] = redactEmail(value);
       } else {
         sanitized[key] = '[REDACTED]';
       }
+    } else if (typeof value === 'object' && value !== null) {
+      sanitized[key] = sanitizeForLogging(value);
     } else {
-      sanitized[key] = data[key];
+      sanitized[key] = value;
     }
   }
 
   return sanitized;
+}
+
+export function redactEmail(email: string): string {
+  const [local, domain] = email.split('@');
+  if (!local || !domain) {
+    return '[REDACTED]';
+  }
+
+  return `${local.slice(0, 2)}***@${domain}`;
 }
 
 /**
@@ -222,6 +241,39 @@ export class SimpleRateLimiter {
   }
 }
 
-// Rate limiter global pour l'API
-export const apiRateLimiter = new SimpleRateLimiter(100, 60000); // 100 requêtes par minute
-export const authRateLimiter = new SimpleRateLimiter(5, 60000); // 5 tentatives par minute
+// Rate limiters globaux en memoire. En production multi-instance, remplacer par Redis/KV partage.
+export const apiRateLimiter = new SimpleRateLimiter(60, 60000); // 60 requetes par minute
+export const authRateLimiter = new SimpleRateLimiter(10, 15 * 60000); // 10 tentatives par 15 minutes
+
+/**
+ * Réinitialise le rate limiter (pour les tests)
+ */
+export function resetRateLimiters(): void {
+  // Créer de nouvelles instances pour réinitialiser les compteurs
+  const newApiLimiter = new SimpleRateLimiter(60, 60000);
+  const newAuthLimiter = new SimpleRateLimiter(10, 15 * 60000);
+
+  // Copier les propriétés
+  Object.assign(apiRateLimiter, newApiLimiter);
+  Object.assign(authRateLimiter, newAuthLimiter);
+
+  console.log('[Security] Rate limiters reset');
+}
+
+/**
+ * Réinitialise le rate limiter depuis le navigateur (pour les tests)
+ */
+export function resetRateLimitersFromBrowser(): void {
+  if (typeof window === 'undefined') return;
+
+  // Nettoyer les données de rate limiting dans localStorage
+  const keys = Object.keys(localStorage).filter(key =>
+    key.includes('rate_limit') || key.includes('ratelimit')
+  );
+
+  keys.forEach(key => {
+    localStorage.removeItem(key);
+  });
+
+  console.log('[Security] Rate limiters reset from browser');
+}

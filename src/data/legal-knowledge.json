@@ -1,198 +1,30 @@
 {
-  "name": "Base de connaissances juridique marocaine",
-  "description": "Base de connaissances pour l'assistant juridique marocain",
-  "version": "1.0.0",
-  "domains": [
+  "name": "Base juridique marocaine locale",
+  "version": "2.0.0",
+  "status": "generated_from_official_sources",
+  "lastReviewed": "2026-06-28",
+  "manifest": "legal-corpus-manifest.json",
+  "generatedCorpus": "legal-corpus.generated.json",
+  "policy": {
+    "authoritativeSourcesOnly": true,
+    "articleReferencesMustBeRetrieved": true,
+    "notice": "Le corpus assiste la recherche et ne remplace pas la verification de la version applicable au Bulletin Officiel ni l'analyse d'un professionnel."
+  },
+  "officialCatalogs": [
     {
-      "name": "Code civil marocain",
-      "description": "Ensemble des règles régissant les relations entre personnes privées",
-      "key_articles": [
-        {
-          "article": "Article 1",
-          "content": "La loi civile régit les rapports entre les personnes, à l'exception de ceux qui sont régis par d'autres lois."
-        },
-        {
-          "article": "Article 4",
-          "content": "Les lois d'ordre public ne peuvent être modifiées par convention."
-        },
-        {
-          "article": "Article 230",
-          "content": "Le contrat est une convention par laquelle une ou plusieurs personnes s'obligent, envers une ou plusieurs autres, à donner, à faire ou à ne pas faire quelque chose."
-        }
-      ]
+      "name": "Portail juridique Adala",
+      "institution": "Ministere de la Justice",
+      "url": "https://adala.justice.gov.ma/fr"
     },
     {
-      "name": "Code pénal marocain",
-      "description": "Ensemble des règles définissant les infractions et les sanctions",
-      "key_articles": [
-        {
-          "article": "Article 1",
-          "content": "Nul ne peut être puni pour un fait qui n'est pas prévu comme infraction par la loi."
-        },
-        {
-          "article": "Article 2",
-          "content": "Nulle peine ne peut être infligée pour un fait qui n'est pas prévu comme infraction par la loi."
-        },
-        {
-          "article": "Article 3",
-          "content": "La loi pénale n'a d'effet rétroactif que lorsqu'elle est plus douce pour l'auteur de l'infraction."
-        }
-      ]
+      "name": "Textes consolides",
+      "institution": "Secretariat General du Gouvernement",
+      "url": "https://www.sgg.gov.ma/textesconsolides.aspx"
     },
     {
-      "name": "Code de commerce marocain",
-      "description": "Règles régissant les activités commerciales et les sociétés",
-      "key_articles": [
-        {
-          "article": "Article 1",
-          "content": "Sont commerçants ceux qui font des actes de commerce et en font leur profession habituelle."
-        },
-        {
-          "article": "Article 2",
-          "content": "Sont aussi considérés comme commerçants, toutes les sociétés commerciales."
-        },
-        {
-          "article": "Article 5",
-          "content": "Le commerçant doit tenir une comptabilité régulière."
-        }
-      ]
-    },
-    {
-      "name": "Code du travail marocain",
-      "description": "Règles régissant les relations de travail",
-      "key_articles": [
-        {
-          "article": "Article 1",
-          "content": "Le présent code détermine les principes fondamentaux et les règles juridiques régissant les relations de travail."
-        },
-        {
-          "article": "Article 34",
-          "content": "Le contrat de travail est conclu pour une durée déterminée ou indéterminée."
-        },
-        {
-          "article": "Article 35",
-          "content": "Le contrat de travail à durée déterminée ne peut excéder une durée d'un an."
-        }
-      ]
-    },
-    {
-      "name": "Code de la famille marocain (Moudawana)",
-      "description": "Règles régissant le statut personnel et familial",
-      "key_articles": [
-        {
-          "article": "Article 4",
-          "content": "Le mariage est une alliance légale entre un homme et une femme, dans le but de fonder une famille."
-        },
-        {
-          "article": "Article 5",
-          "content": "Les futurs époux doivent remplir les conditions de capacité et de consentement prévues par la loi."
-        },
-        {
-          "article": "Article 19",
-          "content": "Le divorce peut être demandé par l'un des époux ou par les deux."
-        }
-      ]
-    },
-    {
-      "name": "Droit administratif marocain",
-      "description": "Règles régissant l'administration publique",
-      "key_concepts": [
-        {
-          "concept": "Acte administratif",
-          "description": "Décision unilatérale prise par l'administration dans un but d'intérêt général."
-        },
-        {
-          "concept": "Recours administratif",
-          "description": "Possibilité pour les citoyens de contester les décisions administratives."
-        },
-        {
-          "concept": "Responsabilité administrative",
-          "description": "L'administration peut être tenue responsable des dommages causés aux citoyens."
-        }
-      ]
-    },
-    {
-      "name": "Droit des affaires au Maroc",
-      "description": "Règles régissant les activités commerciales et financières",
-      "key_concepts": [
-        {
-          "concept": "Société à responsabilité limitée (SARL)",
-          "description": "Forme de société où la responsabilité des associés est limitée à leurs apports."
-        },
-        {
-          "concept": "Société anonyme (SA)",
-          "description": "Forme de société adaptée aux grandes entreprises avec un capital divisé en actions."
-        },
-        {
-          "concept": "Société en nom collectif (SNC)",
-          "description": "Forme de société où les associés ont une responsabilité illimitée et solidaire."
-        }
-      ]
-    },
-    {
-      "name": "Procédures judiciaires au Maroc",
-      "description": "Règles régissant les procédures devant les tribunaux",
-      "key_concepts": [
-        {
-          "concept": "Juridictions de première instance",
-          "description": "Tribunaux qui jugent les affaires en premier ressort."
-        },
-        {
-          "concept": "Cours d'appel",
-          "description": "Juridictions qui examinent les décisions des tribunaux de première instance."
-        },
-        {
-          "concept": "Cour suprême",
-          "description": "Juridiction suprême qui statue sur les pourvois en cassation."
-        }
-      ]
-    }
-  ],
-  "important_dates": [
-    {
-      "date": "2004",
-      "event": "Promulgation du Code de la famille",
-      "description": "Réforme majeure du droit de la famille marocain"
-    },
-    {
-      "date": "2004",
-      "event": "Promulgation du Code du travail",
-      "description": "Modernisation du droit du travail marocain"
-    },
-    {
-      "date": "1996",
-      "event": "Promulgation du Code de commerce",
-      "description": "Modernisation du droit des affaires marocain"
-    }
-  ],
-  "legal_procedures": [
-    {
-      "name": "Procédure de divorce",
-      "steps": [
-        "Déposer une demande de divorce auprès du tribunal de la famille",
-        "Le tribunal convoque les époux pour une tentative de réconciliation",
-        "En cas d'échec de la réconciliation, le tribunal prononce le divorce",
-        "Le tribunal fixe les droits de garde et la pension alimentaire"
-      ]
-    },
-    {
-      "name": "Procédure de création d'entreprise",
-      "steps": [
-        "Choisir la forme juridique de l'entreprise",
-        "Rédiger les statuts de la société",
-        "Déposer les statuts auprès du tribunal de commerce",
-        "Immatriculer l'entreprise au registre du commerce",
-        "Obtenir le numéro d'identification fiscale"
-      ]
-    },
-    {
-      "name": "Procédure de licenciement",
-      "steps": [
-        "Convoquer le salarié à un entretien préalable",
-        "Motiver le licenciement par écrit",
-        "Respecter le préavis légal",
-        "Verser les indemnités de licenciement"
-      ]
+      "name": "Bulletin Officiel",
+      "institution": "Secretariat General du Gouvernement",
+      "url": "https://www.sgg.gov.ma/BulletinOfficiel.aspx"
     }
   ]
 }

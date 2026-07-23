@@ -1,13 +1,13 @@
-/**
- * Hook simplifié pour la reconnaissance vocale multilingue
- * Version robuste qui évite les erreurs d'état
- */
+"use client";
 
-import { useState, useCallback, useRef, useEffect } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { getLanguageCode, type DetectedLanguage } from "@/lib/language-detection";
 
 interface SpeechRecognitionEvent extends Event {
   results: SpeechRecognitionResultList;
+}
+
+interface SpeechRecognitionErrorEvent extends Event {
   error: string;
 }
 
@@ -15,227 +15,225 @@ interface SpeechRecognitionInstance {
   lang: string;
   continuous: boolean;
   interimResults: boolean;
+  maxAlternatives: number;
   onresult: (event: SpeechRecognitionEvent) => void;
-  onerror: (event: SpeechRecognitionEvent) => void;
+  onerror: (event: SpeechRecognitionErrorEvent) => void;
   onend: () => void;
   start: () => void;
   stop: () => void;
+  abort: () => void;
+}
+
+interface SpeechRecognitionConstructor {
+  new (): SpeechRecognitionInstance;
 }
 
 interface UseMultilingualSpeechRecognitionOptions {
+  initialLanguage?: DetectedLanguage;
   onTranscript: (transcript: string, detectedLanguage: DetectedLanguage) => void;
   onError?: (error: string) => void;
 }
 
-/**
- * Map des langues vers les codes de reconnaissance vocale
- */
 const LANGUAGE_TO_SPEECH_CODE: Record<DetectedLanguage, string> = {
   fr: "fr-FR",
   ar: "ar-SA",
   en: "en-US",
 };
 
-/**
- * Hook simplifié pour la reconnaissance vocale multilingue
- */
+function getSpeechRecognitionConstructor(): SpeechRecognitionConstructor | null {
+  if (typeof window === "undefined") {
+    return null;
+  }
+
+  const speechWindow = window as typeof window & {
+    SpeechRecognition?: SpeechRecognitionConstructor;
+    webkitSpeechRecognition?: SpeechRecognitionConstructor;
+  };
+
+  return speechWindow.SpeechRecognition || speechWindow.webkitSpeechRecognition || null;
+}
+
 export function useMultilingualSpeechRecognition({
+  initialLanguage = "fr",
   onTranscript,
   onError,
 }: UseMultilingualSpeechRecognitionOptions) {
   const [isRecording, setIsRecording] = useState(false);
-  const [currentLanguage, setCurrentLanguage] = useState<DetectedLanguage>("fr");
+  const [isSupported, setIsSupported] = useState(false);
+  const [currentLanguage, setCurrentLanguage] = useState<DetectedLanguage>(initialLanguage);
   const [transcript, setTranscript] = useState("");
 
   const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
   const isRecordingRef = useRef(false);
   const isStartingRef = useRef(false);
+  const languageRef = useRef<DetectedLanguage>(initialLanguage);
+  const onTranscriptRef = useRef(onTranscript);
+  const onErrorRef = useRef(onError);
 
-  /**
-   * Nettoie la reconnaissance vocale
-   */
-  const cleanup = useCallback(() => {
-    if (recognitionRef.current) {
-      try {
-        recognitionRef.current.stop();
-      } catch (error) {
-        // Ignorer les erreurs lors du nettoyage
-      }
-      recognitionRef.current = null;
-    }
+  useEffect(() => {
+    onTranscriptRef.current = onTranscript;
+  }, [onTranscript]);
+
+  useEffect(() => {
+    onErrorRef.current = onError;
+  }, [onError]);
+
+  const finishRecordingState = useCallback(() => {
     isRecordingRef.current = false;
     isStartingRef.current = false;
     setIsRecording(false);
   }, []);
 
-  /**
-   * Initialise la reconnaissance vocale
-   */
+  const stopRecognition = useCallback((dispose = false) => {
+    const recognition = recognitionRef.current;
+
+    if (recognition) {
+      try {
+        if (dispose) {
+          recognition.abort();
+        } else {
+          recognition.stop();
+        }
+      } catch {
+        // Chrome throws if stop/abort is called while recognition is already idle.
+      }
+    }
+
+    finishRecordingState();
+
+    if (dispose) {
+      recognitionRef.current = null;
+      setIsSupported(false);
+    }
+  }, [finishRecordingState]);
+
   useEffect(() => {
-    const SpeechRecognitionClass =
-      (window as typeof window & {
-        SpeechRecognition?: {
-          new(): SpeechRecognitionInstance;
-        };
-        webkitSpeechRecognition?: {
-          new(): SpeechRecognitionInstance;
-        };
-      }).SpeechRecognition ||
-      (window as typeof window & {
-        SpeechRecognition?: {
-          new(): SpeechRecognitionInstance;
-        };
-        webkitSpeechRecognition?: {
-          new(): SpeechRecognitionInstance;
-        };
-      }).webkitSpeechRecognition;
+    const SpeechRecognitionClass = getSpeechRecognitionConstructor();
 
     if (!SpeechRecognitionClass) {
-      console.warn("[Speech Recognition] Not supported by this browser");
+      setIsSupported(false);
       return;
     }
 
-    const recognitionInstance = new SpeechRecognitionClass();
-    recognitionInstance.lang = "ar-MA"; // Démarrer en darija par défaut pour le Maroc
-    recognitionInstance.continuous = false; // Mode simple pour éviter les erreurs
-    recognitionInstance.interimResults = true;
+    const recognition = new SpeechRecognitionClass();
+    recognition.lang = LANGUAGE_TO_SPEECH_CODE[languageRef.current];
+    recognition.continuous = false;
+    recognition.interimResults = true;
+    recognition.maxAlternatives = 1;
 
-    recognitionInstance.onresult = (event: SpeechRecognitionEvent) => {
-      try {
-        const result = event.results[0];
-        const transcript = result[0].transcript;
-        const isFinal = result.isFinal;
+    recognition.onresult = (event: SpeechRecognitionEvent) => {
+      let interimTranscript = "";
+      let finalTranscript = "";
 
-        console.log(`[Speech Recognition] Result: "${transcript}" (final: ${isFinal})`);
+      for (let index = 0; index < event.results.length; index += 1) {
+        const result = event.results[index];
+        const text = result[0]?.transcript?.trim() || "";
 
-        if (isFinal) {
-          // Détecter la langue du texte final
-          const detectedLanguage = getLanguageCode(transcript);
-          console.log(`[Speech Recognition] Detected language: ${detectedLanguage}`);
-
-          // Envoyer le transcript avec la langue détectée
-          onTranscript(transcript, detectedLanguage);
-
-          // Arrêter l'enregistrement après un résultat final
-          cleanup();
-        } else {
-          // Résultat intermédiaire
-          setTranscript(transcript);
+        if (!text) {
+          continue;
         }
-      } catch (error) {
-        console.error("[Speech Recognition] Error processing result:", error);
+
+        if (result.isFinal) {
+          finalTranscript += `${text} `;
+        } else {
+          interimTranscript += `${text} `;
+        }
+      }
+
+      const visibleTranscript = (finalTranscript || interimTranscript).trim();
+      setTranscript(visibleTranscript);
+
+      if (finalTranscript.trim()) {
+        const finalText = finalTranscript.trim();
+        const detectedLanguage = getLanguageCode(finalText);
+
+        onTranscriptRef.current(finalText, detectedLanguage);
+        finishRecordingState();
       }
     };
 
-    recognitionInstance.onerror = (event: SpeechRecognitionEvent) => {
-      console.log(`[Speech Recognition] Error: ${event.error}`);
+    recognition.onerror = (event: SpeechRecognitionErrorEvent) => {
+      const messages: Record<string, string> = {
+        "not-allowed": "Autorisez le micro dans Chrome pour utiliser la dictée vocale.",
+        "service-not-allowed": "Le service de reconnaissance vocale est bloqué par le navigateur.",
+        "audio-capture": "Aucun micro détecté. Vérifiez le micro dans les réglages système.",
+        "no-speech": "Aucune voix détectée. Réessayez en parlant après le clic sur le micro.",
+        network: "La reconnaissance vocale Chrome nécessite parfois une connexion internet.",
+        aborted: "",
+      };
 
-      switch (event.error) {
-        case "no-speech":
-          console.log("[Speech Recognition] No speech detected");
-          break;
-        case "aborted":
-          console.log("[Speech Recognition] Recognition aborted");
-          break;
-        case "not-allowed":
-          console.error("[Speech Recognition] Permission denied");
-          onError?.("Microphone permission denied");
-          cleanup();
-          break;
-        case "audio-capture":
-          console.error("[Speech Recognition] No microphone");
-          onError?.("Microphone not available");
-          cleanup();
-          break;
-        default:
-          console.error(`[Speech Recognition] Unknown error: ${event.error}`);
-          cleanup();
+      finishRecordingState();
+
+      const message = messages[event.error] ?? "La dictée vocale n'a pas pu démarrer.";
+      if (message) {
+        onErrorRef.current?.(message);
       }
     };
 
-    recognitionInstance.onend = () => {
-      console.log("[Speech Recognition] Recognition ended");
-      // Nettoyer l'état
-      isRecordingRef.current = false;
-      isStartingRef.current = false;
-      setIsRecording(false);
+    recognition.onend = () => {
+      finishRecordingState();
     };
 
-    recognitionRef.current = recognitionInstance;
+    recognitionRef.current = recognition;
+    setIsSupported(true);
 
     return () => {
-      cleanup();
+      stopRecognition(true);
     };
-  }, [onTranscript, onError, cleanup]);
+  }, [finishRecordingState, stopRecognition]);
 
-  /**
-   * Démarre l'enregistrement vocal
-   */
   const startRecording = useCallback(() => {
-    if (!recognitionRef.current) {
-      console.error("[Speech Recognition] Not supported");
-      onError?.("Speech recognition not supported");
+    const recognition = recognitionRef.current;
+
+    if (!recognition) {
+      onErrorRef.current?.("La reconnaissance vocale n'est pas supportée par ce navigateur.");
       return;
     }
 
-    // Protection contre les démarrages multiples
     if (isRecordingRef.current || isStartingRef.current) {
-      console.log("[Speech Recognition] Already recording or starting");
       return;
     }
 
     isStartingRef.current = true;
+    recognition.lang = LANGUAGE_TO_SPEECH_CODE[languageRef.current];
+    setTranscript("");
 
     try {
-      console.log("[Speech Recognition] Starting...");
-      recognitionRef.current.start();
-      setIsRecording(true);
+      recognition.start();
       isRecordingRef.current = true;
-      setTranscript("");
+      setIsRecording(true);
     } catch (error) {
-      console.error("[Speech Recognition] Error starting:", error);
-      isStartingRef.current = false;
-      setIsRecording(false);
-      isRecordingRef.current = false;
+      finishRecordingState();
 
-      if (error instanceof Error && error.message.includes("already started")) {
-        console.log("[Speech Recognition] Already started, setting state");
-        setIsRecording(true);
+      if (error instanceof Error && error.message.toLowerCase().includes("already started")) {
         isRecordingRef.current = true;
-      } else {
-        onError?.("Failed to start speech recognition");
+        setIsRecording(true);
+        return;
       }
+
+      onErrorRef.current?.("Impossible de démarrer la dictée vocale. Réessayez.");
     }
-  }, [onError]);
+  }, [finishRecordingState]);
 
-  /**
-   * Arrête l'enregistrement vocal
-   */
   const stopRecording = useCallback(() => {
-    console.log("[Speech Recognition] Stopping...");
-    cleanup();
-  }, [cleanup]);
+    stopRecognition(false);
+  }, [stopRecognition]);
 
-  /**
-   * Bascule l'état d'enregistrement
-   */
   const toggleRecording = useCallback(() => {
     if (isRecordingRef.current) {
       stopRecording();
-    } else {
-      startRecording();
+      return;
     }
+
+    startRecording();
   }, [startRecording, stopRecording]);
 
-  /**
-   * Change manuellement la langue de reconnaissance
-   */
   const setLanguage = useCallback((language: DetectedLanguage) => {
+    languageRef.current = language;
+    setCurrentLanguage(language);
+
     if (recognitionRef.current) {
-      const speechLang = LANGUAGE_TO_SPEECH_CODE[language];
-      recognitionRef.current.lang = speechLang;
-      setCurrentLanguage(language);
-      console.log(`[Speech Recognition] Language changed to: ${speechLang} (${language})`);
+      recognitionRef.current.lang = LANGUAGE_TO_SPEECH_CODE[language];
     }
   }, []);
 
@@ -247,6 +245,6 @@ export function useMultilingualSpeechRecognition({
     stopRecording,
     toggleRecording,
     setLanguage,
-    isSupported: recognitionRef.current !== null,
+    isSupported,
   };
 }

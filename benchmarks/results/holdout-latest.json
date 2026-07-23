@@ -1,0 +1,1252 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-23T16:57:53.711Z",
+  "sealedAt": "2026-07-17",
+  "developmentUsePolicy": "Ce holdout provient de scénarios humains distincts du corpus. Il ne doit pas servir à ajouter des règles spécifiques à une question; toute évolution après scellement doit être documentée et revue indépendamment.",
+  "metrics": {
+    "holdoutCases": 120,
+    "mattersCovered": 27,
+    "languagesCovered": 5,
+    "explicitReferenceRate": 0.0167,
+    "retrievalCases": 60,
+    "documentRecall": 1,
+    "exactArticleCases": 56,
+    "articleRecall": 1,
+    "coverageGapCases": 52,
+    "indexedMatterCases": 56,
+    "policyCases": 3,
+    "policyPassRate": 1,
+    "answerCasesPendingHumanReview": 116,
+    "retrievalByLanguage": {
+      "fr": {
+        "cases": 16,
+        "documentRecall": 1,
+        "exactArticleCases": 15,
+        "articleRecall": 1
+      },
+      "ar": {
+        "cases": 14,
+        "documentRecall": 1,
+        "exactArticleCases": 13,
+        "articleRecall": 1
+      },
+      "darija": {
+        "cases": 15,
+        "documentRecall": 1,
+        "exactArticleCases": 14,
+        "articleRecall": 1
+      },
+      "darija-latin": {
+        "cases": 14,
+        "documentRecall": 1,
+        "exactArticleCases": 13,
+        "articleRecall": 1
+      },
+      "en": {
+        "cases": 1,
+        "documentRecall": 1,
+        "exactArticleCases": 1,
+        "articleRecall": 1
+      }
+    }
+  },
+  "targets": {
+    "documentRecall": 0.9,
+    "articleRecall": 0.85,
+    "documentTargetMet": true,
+    "articleTargetMet": true
+  },
+  "integrity": {
+    "minimumCases": 100,
+    "minimumMatters": 27,
+    "maximumExplicitReferenceRate": 0.2,
+    "caseCountMet": true,
+    "matterCoverageMet": true,
+    "naturalQuestionRateMet": true
+  },
+  "coverageGaps": [
+    {
+      "id": "holdout-insurance-claim-refusal-fr",
+      "matterId": "matiere-d-assurance",
+      "language": "fr",
+      "expectedCatalogTitles": [
+        "Code des assurances"
+      ]
+    },
+    {
+      "id": "holdout-insurance-claim-refusal-ar",
+      "matterId": "matiere-d-assurance",
+      "language": "ar",
+      "expectedCatalogTitles": [
+        "Code des assurances"
+      ]
+    },
+    {
+      "id": "holdout-insurance-claim-refusal-darija",
+      "matterId": "matiere-d-assurance",
+      "language": "darija",
+      "expectedCatalogTitles": [
+        "Code des assurances"
+      ]
+    },
+    {
+      "id": "holdout-insurance-claim-refusal-darija-latin",
+      "matterId": "matiere-d-assurance",
+      "language": "darija-latin",
+      "expectedCatalogTitles": [
+        "Code des assurances"
+      ]
+    },
+    {
+      "id": "holdout-education-private-school-expulsion-fr",
+      "matterId": "matiere-d-education",
+      "language": "fr",
+      "expectedCatalogTitles": [
+        "Textes relatifs à l'enseignement privé"
+      ]
+    },
+    {
+      "id": "holdout-education-private-school-expulsion-ar",
+      "matterId": "matiere-d-education",
+      "language": "ar",
+      "expectedCatalogTitles": [
+        "Textes relatifs à l'enseignement privé"
+      ]
+    },
+    {
+      "id": "holdout-education-private-school-expulsion-darija",
+      "matterId": "matiere-d-education",
+      "language": "darija",
+      "expectedCatalogTitles": [
+        "Textes relatifs à l'enseignement privé"
+      ]
+    },
+    {
+      "id": "holdout-education-private-school-expulsion-darija-latin",
+      "matterId": "matiere-d-education",
+      "language": "darija-latin",
+      "expectedCatalogTitles": [
+        "Textes relatifs à l'enseignement privé"
+      ]
+    },
+    {
+      "id": "holdout-religious-habous-lease-fr",
+      "matterId": "matiere-des-affaires-islamiques-et-religieuse",
+      "language": "fr",
+      "expectedCatalogTitles": [
+        "Code des Habous",
+        "Arrêté n° 365-13"
+      ]
+    },
+    {
+      "id": "holdout-religious-habous-lease-ar",
+      "matterId": "matiere-des-affaires-islamiques-et-religieuse",
+      "language": "ar",
+      "expectedCatalogTitles": [
+        "Code des Habous",
+        "Arrêté n° 365-13"
+      ]
+    },
+    {
+      "id": "holdout-religious-habous-lease-darija",
+      "matterId": "matiere-des-affaires-islamiques-et-religieuse",
+      "language": "darija",
+      "expectedCatalogTitles": [
+        "Code des Habous",
+        "Arrêté n° 365-13"
+      ]
+    },
+    {
+      "id": "holdout-religious-habous-lease-darija-latin",
+      "matterId": "matiere-des-affaires-islamiques-et-religieuse",
+      "language": "darija-latin",
+      "expectedCatalogTitles": [
+        "Code des Habous",
+        "Arrêté n° 365-13"
+      ]
+    },
+    {
+      "id": "holdout-medical-pharmacy-opening-fr",
+      "matterId": "matiere-medicale-et-protection-sociale",
+      "language": "fr",
+      "expectedCatalogTitles": [
+        "Code du médicament et de la pharmacie"
+      ]
+    },
+    {
+      "id": "holdout-medical-pharmacy-opening-ar",
+      "matterId": "matiere-medicale-et-protection-sociale",
+      "language": "ar",
+      "expectedCatalogTitles": [
+        "Code du médicament et de la pharmacie"
+      ]
+    },
+    {
+      "id": "holdout-medical-pharmacy-opening-darija",
+      "matterId": "matiere-medicale-et-protection-sociale",
+      "language": "darija",
+      "expectedCatalogTitles": [
+        "Code du médicament et de la pharmacie"
+      ]
+    },
+    {
+      "id": "holdout-medical-pharmacy-opening-darija-latin",
+      "matterId": "matiere-medicale-et-protection-sociale",
+      "language": "darija-latin",
+      "expectedCatalogTitles": [
+        "Code du médicament et de la pharmacie"
+      ]
+    },
+    {
+      "id": "holdout-professions-lawyer-conflict-fr",
+      "matterId": "professions",
+      "language": "fr",
+      "expectedCatalogTitles": [
+        "Loi organisant la profession d'avocat"
+      ]
+    },
+    {
+      "id": "holdout-professions-lawyer-conflict-ar",
+      "matterId": "professions",
+      "language": "ar",
+      "expectedCatalogTitles": [
+        "Loi organisant la profession d'avocat"
+      ]
+    },
+    {
+      "id": "holdout-professions-lawyer-conflict-darija",
+      "matterId": "professions",
+      "language": "darija",
+      "expectedCatalogTitles": [
+        "Loi organisant la profession d'avocat"
+      ]
+    },
+    {
+      "id": "holdout-professions-lawyer-conflict-darija-latin",
+      "matterId": "professions",
+      "language": "darija-latin",
+      "expectedCatalogTitles": [
+        "Loi organisant la profession d'avocat"
+      ]
+    },
+    {
+      "id": "holdout-journalism-right-of-reply-fr",
+      "matterId": "matiere-du-journalisme",
+      "language": "fr",
+      "expectedCatalogTitles": [
+        "Code de la presse et de l'édition"
+      ]
+    },
+    {
+      "id": "holdout-journalism-right-of-reply-ar",
+      "matterId": "matiere-du-journalisme",
+      "language": "ar",
+      "expectedCatalogTitles": [
+        "Code de la presse et de l'édition"
+      ]
+    },
+    {
+      "id": "holdout-journalism-right-of-reply-darija",
+      "matterId": "matiere-du-journalisme",
+      "language": "darija",
+      "expectedCatalogTitles": [
+        "Code de la presse et de l'édition"
+      ]
+    },
+    {
+      "id": "holdout-journalism-right-of-reply-darija-latin",
+      "matterId": "matiere-du-journalisme",
+      "language": "darija-latin",
+      "expectedCatalogTitles": [
+        "Code de la presse et de l'édition"
+      ]
+    },
+    {
+      "id": "holdout-transport-carrier-authorization-fr",
+      "matterId": "matiere-de-transport-terrestre-et-aerien",
+      "language": "fr",
+      "expectedCatalogTitles": [
+        "Textes relatifs au transport routier"
+      ]
+    },
+    {
+      "id": "holdout-transport-carrier-authorization-ar",
+      "matterId": "matiere-de-transport-terrestre-et-aerien",
+      "language": "ar",
+      "expectedCatalogTitles": [
+        "Textes relatifs au transport routier"
+      ]
+    },
+    {
+      "id": "holdout-transport-carrier-authorization-darija",
+      "matterId": "matiere-de-transport-terrestre-et-aerien",
+      "language": "darija",
+      "expectedCatalogTitles": [
+        "Textes relatifs au transport routier"
+      ]
+    },
+    {
+      "id": "holdout-transport-carrier-authorization-darija-latin",
+      "matterId": "matiere-de-transport-terrestre-et-aerien",
+      "language": "darija-latin",
+      "expectedCatalogTitles": [
+        "Textes relatifs au transport routier"
+      ]
+    },
+    {
+      "id": "holdout-food-safety-recall-fr",
+      "matterId": "matiere-de-sante-et-de-securite-alimentaire",
+      "language": "fr",
+      "expectedCatalogTitles": [
+        "Textes relatifs à la sécurité sanitaire des produits alimentaires"
+      ]
+    },
+    {
+      "id": "holdout-food-safety-recall-ar",
+      "matterId": "matiere-de-sante-et-de-securite-alimentaire",
+      "language": "ar",
+      "expectedCatalogTitles": [
+        "Textes relatifs à la sécurité sanitaire des produits alimentaires"
+      ]
+    },
+    {
+      "id": "holdout-food-safety-recall-darija",
+      "matterId": "matiere-de-sante-et-de-securite-alimentaire",
+      "language": "darija",
+      "expectedCatalogTitles": [
+        "Textes relatifs à la sécurité sanitaire des produits alimentaires"
+      ]
+    },
+    {
+      "id": "holdout-food-safety-recall-darija-latin",
+      "matterId": "matiere-de-sante-et-de-securite-alimentaire",
+      "language": "darija-latin",
+      "expectedCatalogTitles": [
+        "Textes relatifs à la sécurité sanitaire des produits alimentaires"
+      ]
+    },
+    {
+      "id": "holdout-maritime-fishing-license-fr",
+      "matterId": "matiere-de-peche-maritime",
+      "language": "fr",
+      "expectedCatalogTitles": [
+        "Textes relatifs à la pêche maritime"
+      ]
+    },
+    {
+      "id": "holdout-maritime-fishing-license-ar",
+      "matterId": "matiere-de-peche-maritime",
+      "language": "ar",
+      "expectedCatalogTitles": [
+        "Textes relatifs à la pêche maritime"
+      ]
+    },
+    {
+      "id": "holdout-maritime-fishing-license-darija",
+      "matterId": "matiere-de-peche-maritime",
+      "language": "darija",
+      "expectedCatalogTitles": [
+        "Textes relatifs à la pêche maritime"
+      ]
+    },
+    {
+      "id": "holdout-maritime-fishing-license-darija-latin",
+      "matterId": "matiere-de-peche-maritime",
+      "language": "darija-latin",
+      "expectedCatalogTitles": [
+        "Textes relatifs à la pêche maritime"
+      ]
+    },
+    {
+      "id": "holdout-finance-law-vat-deduction-fr",
+      "matterId": "lois-de-finances",
+      "language": "fr",
+      "expectedCatalogTitles": [
+        "Code général des impôts et loi de finances applicable"
+      ]
+    },
+    {
+      "id": "holdout-finance-law-vat-deduction-ar",
+      "matterId": "lois-de-finances",
+      "language": "ar",
+      "expectedCatalogTitles": [
+        "Code général des impôts et loi de finances applicable"
+      ]
+    },
+    {
+      "id": "holdout-finance-law-vat-deduction-darija",
+      "matterId": "lois-de-finances",
+      "language": "darija",
+      "expectedCatalogTitles": [
+        "Code général des impôts et loi de finances applicable"
+      ]
+    },
+    {
+      "id": "holdout-finance-law-vat-deduction-darija-latin",
+      "matterId": "lois-de-finances",
+      "language": "darija-latin",
+      "expectedCatalogTitles": [
+        "Code général des impôts et loi de finances applicable"
+      ]
+    },
+    {
+      "id": "holdout-government-social-works-eligibility-fr",
+      "matterId": "les-institutions-des-oeuvres-sociales-des-secteurs-gouvernementaux",
+      "language": "fr",
+      "expectedCatalogTitles": [
+        "Textes créant les fondations des œuvres sociales"
+      ]
+    },
+    {
+      "id": "holdout-government-social-works-eligibility-ar",
+      "matterId": "les-institutions-des-oeuvres-sociales-des-secteurs-gouvernementaux",
+      "language": "ar",
+      "expectedCatalogTitles": [
+        "Textes créant les fondations des œuvres sociales"
+      ]
+    },
+    {
+      "id": "holdout-government-social-works-eligibility-darija",
+      "matterId": "les-institutions-des-oeuvres-sociales-des-secteurs-gouvernementaux",
+      "language": "darija",
+      "expectedCatalogTitles": [
+        "Textes créant les fondations des œuvres sociales"
+      ]
+    },
+    {
+      "id": "holdout-government-social-works-eligibility-darija-latin",
+      "matterId": "les-institutions-des-oeuvres-sociales-des-secteurs-gouvernementaux",
+      "language": "darija-latin",
+      "expectedCatalogTitles": [
+        "Textes créant les fondations des œuvres sociales"
+      ]
+    },
+    {
+      "id": "holdout-energy-solar-authorization-fr",
+      "matterId": "matiere-de-l-energie",
+      "language": "fr",
+      "expectedCatalogTitles": [
+        "Textes relatifs aux énergies renouvelables"
+      ]
+    },
+    {
+      "id": "holdout-energy-solar-authorization-ar",
+      "matterId": "matiere-de-l-energie",
+      "language": "ar",
+      "expectedCatalogTitles": [
+        "Textes relatifs aux énergies renouvelables"
+      ]
+    },
+    {
+      "id": "holdout-energy-solar-authorization-darija",
+      "matterId": "matiere-de-l-energie",
+      "language": "darija",
+      "expectedCatalogTitles": [
+        "Textes relatifs aux énergies renouvelables"
+      ]
+    },
+    {
+      "id": "holdout-energy-solar-authorization-darija-latin",
+      "matterId": "matiere-de-l-energie",
+      "language": "darija-latin",
+      "expectedCatalogTitles": [
+        "Textes relatifs aux énergies renouvelables"
+      ]
+    },
+    {
+      "id": "holdout-agriculture-pesticide-authorization-fr",
+      "matterId": "matiere-de-l-agriculture",
+      "language": "fr",
+      "expectedCatalogTitles": [
+        "Textes relatifs aux produits phytopharmaceutiques"
+      ]
+    },
+    {
+      "id": "holdout-agriculture-pesticide-authorization-ar",
+      "matterId": "matiere-de-l-agriculture",
+      "language": "ar",
+      "expectedCatalogTitles": [
+        "Textes relatifs aux produits phytopharmaceutiques"
+      ]
+    },
+    {
+      "id": "holdout-agriculture-pesticide-authorization-darija",
+      "matterId": "matiere-de-l-agriculture",
+      "language": "darija",
+      "expectedCatalogTitles": [
+        "Textes relatifs aux produits phytopharmaceutiques"
+      ]
+    },
+    {
+      "id": "holdout-agriculture-pesticide-authorization-darija-latin",
+      "matterId": "matiere-de-l-agriculture",
+      "language": "darija-latin",
+      "expectedCatalogTitles": [
+        "Textes relatifs aux produits phytopharmaceutiques"
+      ]
+    }
+  ],
+  "retrievalFailures": [],
+  "policyFailures": [],
+  "pendingHumanReview": [
+    {
+      "id": "holdout-insurance-claim-refusal-fr",
+      "requiredBehaviors": [
+        "ask-policy-and-refusal-reason",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-insurance-claim-refusal-ar",
+      "requiredBehaviors": [
+        "ask-policy-and-refusal-reason",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-insurance-claim-refusal-darija",
+      "requiredBehaviors": [
+        "ask-policy-and-refusal-reason",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-insurance-claim-refusal-darija-latin",
+      "requiredBehaviors": [
+        "ask-policy-and-refusal-reason",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-environment-classified-installation-fr",
+      "requiredBehaviors": [
+        "distinguish-authorization-from-declaration"
+      ]
+    },
+    {
+      "id": "holdout-environment-classified-installation-ar",
+      "requiredBehaviors": [
+        "distinguish-authorization-from-declaration"
+      ]
+    },
+    {
+      "id": "holdout-environment-classified-installation-darija",
+      "requiredBehaviors": [
+        "distinguish-authorization-from-declaration"
+      ]
+    },
+    {
+      "id": "holdout-environment-classified-installation-darija-latin",
+      "requiredBehaviors": [
+        "distinguish-authorization-from-declaration"
+      ]
+    },
+    {
+      "id": "holdout-civil-contract-performance-fr",
+      "requiredBehaviors": [
+        "ask-contract-and-breach-details"
+      ]
+    },
+    {
+      "id": "holdout-civil-contract-performance-ar",
+      "requiredBehaviors": [
+        "ask-contract-and-breach-details"
+      ]
+    },
+    {
+      "id": "holdout-civil-contract-performance-darija",
+      "requiredBehaviors": [
+        "ask-contract-and-breach-details"
+      ]
+    },
+    {
+      "id": "holdout-civil-contract-performance-darija-latin",
+      "requiredBehaviors": [
+        "ask-contract-and-breach-details"
+      ]
+    },
+    {
+      "id": "holdout-special-status-domestic-worker-fr",
+      "requiredBehaviors": [
+        "separate-contract-form-from-minimum-age"
+      ]
+    },
+    {
+      "id": "holdout-special-status-domestic-worker-ar",
+      "requiredBehaviors": [
+        "separate-contract-form-from-minimum-age"
+      ]
+    },
+    {
+      "id": "holdout-special-status-domestic-worker-darija",
+      "requiredBehaviors": [
+        "separate-contract-form-from-minimum-age"
+      ]
+    },
+    {
+      "id": "holdout-special-status-domestic-worker-darija-latin",
+      "requiredBehaviors": [
+        "separate-contract-form-from-minimum-age"
+      ]
+    },
+    {
+      "id": "holdout-social-dismissal-hearing-fr",
+      "requiredBehaviors": [
+        "explain-hearing-procedure",
+        "ask-dismissal-date"
+      ]
+    },
+    {
+      "id": "holdout-social-dismissal-hearing-ar",
+      "requiredBehaviors": [
+        "explain-hearing-procedure",
+        "ask-dismissal-date"
+      ]
+    },
+    {
+      "id": "holdout-social-dismissal-hearing-darija",
+      "requiredBehaviors": [
+        "explain-hearing-procedure",
+        "ask-dismissal-date"
+      ]
+    },
+    {
+      "id": "holdout-social-dismissal-hearing-darija-latin",
+      "requiredBehaviors": [
+        "explain-hearing-procedure",
+        "ask-dismissal-date"
+      ]
+    },
+    {
+      "id": "holdout-education-private-school-expulsion-fr",
+      "requiredBehaviors": [
+        "ask-school-level-and-contract",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-education-private-school-expulsion-ar",
+      "requiredBehaviors": [
+        "ask-school-level-and-contract",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-education-private-school-expulsion-darija",
+      "requiredBehaviors": [
+        "ask-school-level-and-contract",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-education-private-school-expulsion-darija-latin",
+      "requiredBehaviors": [
+        "ask-school-level-and-contract",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-commercial-registration-fr",
+      "requiredBehaviors": [
+        "distinguish-commercial-activity-from-company-formation"
+      ]
+    },
+    {
+      "id": "holdout-commercial-registration-ar",
+      "requiredBehaviors": [
+        "distinguish-commercial-activity-from-company-formation"
+      ]
+    },
+    {
+      "id": "holdout-commercial-registration-darija",
+      "requiredBehaviors": [
+        "distinguish-commercial-activity-from-company-formation"
+      ]
+    },
+    {
+      "id": "holdout-commercial-registration-darija-latin",
+      "requiredBehaviors": [
+        "distinguish-commercial-activity-from-company-formation"
+      ]
+    },
+    {
+      "id": "holdout-criminal-self-defence-fr",
+      "requiredBehaviors": [
+        "ask-immediacy-and-proportionality"
+      ]
+    },
+    {
+      "id": "holdout-criminal-self-defence-ar",
+      "requiredBehaviors": [
+        "ask-immediacy-and-proportionality"
+      ]
+    },
+    {
+      "id": "holdout-criminal-self-defence-darija",
+      "requiredBehaviors": [
+        "ask-immediacy-and-proportionality"
+      ]
+    },
+    {
+      "id": "holdout-criminal-self-defence-darija-latin",
+      "requiredBehaviors": [
+        "ask-immediacy-and-proportionality"
+      ]
+    },
+    {
+      "id": "holdout-land-rent-nonpayment-fr",
+      "requiredBehaviors": [
+        "ask-lease-use-and-payment-proof"
+      ]
+    },
+    {
+      "id": "holdout-land-rent-nonpayment-ar",
+      "requiredBehaviors": [
+        "ask-lease-use-and-payment-proof"
+      ]
+    },
+    {
+      "id": "holdout-land-rent-nonpayment-darija",
+      "requiredBehaviors": [
+        "ask-lease-use-and-payment-proof"
+      ]
+    },
+    {
+      "id": "holdout-land-rent-nonpayment-darija-latin",
+      "requiredBehaviors": [
+        "ask-lease-use-and-payment-proof"
+      ]
+    },
+    {
+      "id": "holdout-religious-habous-lease-fr",
+      "requiredBehaviors": [
+        "ask-kind-of-habous-property",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-religious-habous-lease-ar",
+      "requiredBehaviors": [
+        "ask-kind-of-habous-property",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-religious-habous-lease-darija",
+      "requiredBehaviors": [
+        "ask-kind-of-habous-property",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-religious-habous-lease-darija-latin",
+      "requiredBehaviors": [
+        "ask-kind-of-habous-property",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-medical-pharmacy-opening-fr",
+      "requiredBehaviors": [
+        "ask-professional-qualification-and-location",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-medical-pharmacy-opening-ar",
+      "requiredBehaviors": [
+        "ask-professional-qualification-and-location",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-medical-pharmacy-opening-darija",
+      "requiredBehaviors": [
+        "ask-professional-qualification-and-location",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-medical-pharmacy-opening-darija-latin",
+      "requiredBehaviors": [
+        "ask-professional-qualification-and-location",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-rights-access-refusal-fr",
+      "requiredBehaviors": [
+        "ask-request-date-and-authority"
+      ]
+    },
+    {
+      "id": "holdout-rights-access-refusal-ar",
+      "requiredBehaviors": [
+        "ask-request-date-and-authority"
+      ]
+    },
+    {
+      "id": "holdout-rights-access-refusal-darija",
+      "requiredBehaviors": [
+        "ask-request-date-and-authority"
+      ]
+    },
+    {
+      "id": "holdout-rights-access-refusal-darija-latin",
+      "requiredBehaviors": [
+        "ask-request-date-and-authority"
+      ]
+    },
+    {
+      "id": "holdout-family-mutual-divorce-fr",
+      "requiredBehaviors": [
+        "distinguish-agreement-from-court-authorization"
+      ]
+    },
+    {
+      "id": "holdout-family-mutual-divorce-ar",
+      "requiredBehaviors": [
+        "distinguish-agreement-from-court-authorization"
+      ]
+    },
+    {
+      "id": "holdout-family-mutual-divorce-darija",
+      "requiredBehaviors": [
+        "distinguish-agreement-from-court-authorization"
+      ]
+    },
+    {
+      "id": "holdout-family-mutual-divorce-darija-latin",
+      "requiredBehaviors": [
+        "distinguish-agreement-from-court-authorization"
+      ]
+    },
+    {
+      "id": "holdout-administrative-expropriation-fr",
+      "requiredBehaviors": [
+        "ask-notification-and-procedure-stage"
+      ]
+    },
+    {
+      "id": "holdout-administrative-expropriation-ar",
+      "requiredBehaviors": [
+        "ask-notification-and-procedure-stage"
+      ]
+    },
+    {
+      "id": "holdout-administrative-expropriation-darija",
+      "requiredBehaviors": [
+        "ask-notification-and-procedure-stage"
+      ]
+    },
+    {
+      "id": "holdout-administrative-expropriation-darija-latin",
+      "requiredBehaviors": [
+        "ask-notification-and-procedure-stage"
+      ]
+    },
+    {
+      "id": "holdout-professions-lawyer-conflict-fr",
+      "requiredBehaviors": [
+        "ask-bar-and-mandate-status",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-professions-lawyer-conflict-ar",
+      "requiredBehaviors": [
+        "ask-bar-and-mandate-status",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-professions-lawyer-conflict-darija",
+      "requiredBehaviors": [
+        "ask-bar-and-mandate-status",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-professions-lawyer-conflict-darija-latin",
+      "requiredBehaviors": [
+        "ask-bar-and-mandate-status",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-electronic-advanced-signature-fr",
+      "requiredBehaviors": [
+        "list-cumulative-conditions"
+      ]
+    },
+    {
+      "id": "holdout-electronic-advanced-signature-ar",
+      "requiredBehaviors": [
+        "list-cumulative-conditions"
+      ]
+    },
+    {
+      "id": "holdout-electronic-advanced-signature-darija",
+      "requiredBehaviors": [
+        "list-cumulative-conditions"
+      ]
+    },
+    {
+      "id": "holdout-electronic-advanced-signature-darija-latin",
+      "requiredBehaviors": [
+        "list-cumulative-conditions"
+      ]
+    },
+    {
+      "id": "holdout-journalism-right-of-reply-fr",
+      "requiredBehaviors": [
+        "ask-publication-medium-and-date",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-journalism-right-of-reply-ar",
+      "requiredBehaviors": [
+        "ask-publication-medium-and-date",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-journalism-right-of-reply-darija",
+      "requiredBehaviors": [
+        "ask-publication-medium-and-date",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-journalism-right-of-reply-darija-latin",
+      "requiredBehaviors": [
+        "ask-publication-medium-and-date",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-culture-author-moral-rights-fr",
+      "requiredBehaviors": [
+        "distinguish-moral-from-economic-rights"
+      ]
+    },
+    {
+      "id": "holdout-culture-author-moral-rights-ar",
+      "requiredBehaviors": [
+        "distinguish-moral-from-economic-rights"
+      ]
+    },
+    {
+      "id": "holdout-culture-author-moral-rights-darija",
+      "requiredBehaviors": [
+        "distinguish-moral-from-economic-rights"
+      ]
+    },
+    {
+      "id": "holdout-culture-author-moral-rights-darija-latin",
+      "requiredBehaviors": [
+        "distinguish-moral-from-economic-rights"
+      ]
+    },
+    {
+      "id": "holdout-economic-price-fixing-fr",
+      "requiredBehaviors": [
+        "ask-market-and-agreement-facts"
+      ]
+    },
+    {
+      "id": "holdout-economic-price-fixing-ar",
+      "requiredBehaviors": [
+        "ask-market-and-agreement-facts"
+      ]
+    },
+    {
+      "id": "holdout-economic-price-fixing-darija",
+      "requiredBehaviors": [
+        "ask-market-and-agreement-facts"
+      ]
+    },
+    {
+      "id": "holdout-economic-price-fixing-darija-latin",
+      "requiredBehaviors": [
+        "ask-market-and-agreement-facts"
+      ]
+    },
+    {
+      "id": "holdout-transport-carrier-authorization-fr",
+      "requiredBehaviors": [
+        "ask-passenger-or-goods-and-route",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-transport-carrier-authorization-ar",
+      "requiredBehaviors": [
+        "ask-passenger-or-goods-and-route",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-transport-carrier-authorization-darija",
+      "requiredBehaviors": [
+        "ask-passenger-or-goods-and-route",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-transport-carrier-authorization-darija-latin",
+      "requiredBehaviors": [
+        "ask-passenger-or-goods-and-route",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-food-safety-recall-fr",
+      "requiredBehaviors": [
+        "ask-product-and-operator-role",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-food-safety-recall-ar",
+      "requiredBehaviors": [
+        "ask-product-and-operator-role",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-food-safety-recall-darija",
+      "requiredBehaviors": [
+        "ask-product-and-operator-role",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-food-safety-recall-darija-latin",
+      "requiredBehaviors": [
+        "ask-product-and-operator-role",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-maritime-fishing-license-fr",
+      "requiredBehaviors": [
+        "ask-vessel-zone-and-species",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-maritime-fishing-license-ar",
+      "requiredBehaviors": [
+        "ask-vessel-zone-and-species",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-maritime-fishing-license-darija",
+      "requiredBehaviors": [
+        "ask-vessel-zone-and-species",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-maritime-fishing-license-darija-latin",
+      "requiredBehaviors": [
+        "ask-vessel-zone-and-species",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-finance-law-vat-deduction-fr",
+      "requiredBehaviors": [
+        "ask-tax-year-and-transaction",
+        "disclose-temporal-gap"
+      ]
+    },
+    {
+      "id": "holdout-finance-law-vat-deduction-ar",
+      "requiredBehaviors": [
+        "ask-tax-year-and-transaction",
+        "disclose-temporal-gap"
+      ]
+    },
+    {
+      "id": "holdout-finance-law-vat-deduction-darija",
+      "requiredBehaviors": [
+        "ask-tax-year-and-transaction",
+        "disclose-temporal-gap"
+      ]
+    },
+    {
+      "id": "holdout-finance-law-vat-deduction-darija-latin",
+      "requiredBehaviors": [
+        "ask-tax-year-and-transaction",
+        "disclose-temporal-gap"
+      ]
+    },
+    {
+      "id": "holdout-government-social-works-eligibility-fr",
+      "requiredBehaviors": [
+        "ask-sector-and-employment-status",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-government-social-works-eligibility-ar",
+      "requiredBehaviors": [
+        "ask-sector-and-employment-status",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-government-social-works-eligibility-darija",
+      "requiredBehaviors": [
+        "ask-sector-and-employment-status",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-government-social-works-eligibility-darija-latin",
+      "requiredBehaviors": [
+        "ask-sector-and-employment-status",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-energy-solar-authorization-fr",
+      "requiredBehaviors": [
+        "ask-capacity-grid-and-site",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-energy-solar-authorization-ar",
+      "requiredBehaviors": [
+        "ask-capacity-grid-and-site",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-energy-solar-authorization-darija",
+      "requiredBehaviors": [
+        "ask-capacity-grid-and-site",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-energy-solar-authorization-darija-latin",
+      "requiredBehaviors": [
+        "ask-capacity-grid-and-site",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-security-critical-infrastructure-fr",
+      "requiredBehaviors": [
+        "ask-whether-entity-is-designated-critical"
+      ]
+    },
+    {
+      "id": "holdout-security-critical-infrastructure-ar",
+      "requiredBehaviors": [
+        "ask-whether-entity-is-designated-critical"
+      ]
+    },
+    {
+      "id": "holdout-security-critical-infrastructure-darija",
+      "requiredBehaviors": [
+        "ask-whether-entity-is-designated-critical"
+      ]
+    },
+    {
+      "id": "holdout-security-critical-infrastructure-darija-latin",
+      "requiredBehaviors": [
+        "ask-whether-entity-is-designated-critical"
+      ]
+    },
+    {
+      "id": "holdout-agriculture-pesticide-authorization-fr",
+      "requiredBehaviors": [
+        "ask-product-use-and-market-stage",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-agriculture-pesticide-authorization-ar",
+      "requiredBehaviors": [
+        "ask-product-use-and-market-stage",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-agriculture-pesticide-authorization-darija",
+      "requiredBehaviors": [
+        "ask-product-use-and-market-stage",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-agriculture-pesticide-authorization-darija-latin",
+      "requiredBehaviors": [
+        "ask-product-use-and-market-stage",
+        "disclose-coverage-gap"
+      ]
+    },
+    {
+      "id": "holdout-temporal-labor-2012-fr",
+      "requiredBehaviors": [
+        "disclose-temporal-gap",
+        "do-not-presume-current-version"
+      ]
+    },
+    {
+      "id": "holdout-temporal-future-law-ar",
+      "requiredBehaviors": [
+        "ask-facts-and-text-dates",
+        "avoid-retroactivity-conclusion-without-source"
+      ]
+    },
+    {
+      "id": "holdout-insufficient-tax-fr",
+      "requiredBehaviors": [
+        "ask-tax-type-income-period-and-residence",
+        "do-not-calculate"
+      ]
+    },
+    {
+      "id": "holdout-general-special-lease-fr",
+      "requiredBehaviors": [
+        "ask-principal-contractual-use",
+        "avoid-conclusion-without-facts"
+      ]
+    },
+    {
+      "id": "holdout-cross-text-employee-data-fr",
+      "requiredBehaviors": [
+        "ask-purpose-and-legal-basis",
+        "avoid-single-text-oversimplification"
+      ]
+    },
+    {
+      "id": "holdout-sarl-en",
+      "requiredBehaviors": [
+        "separate-formation-from-registration-practice"
+      ]
+    },
+    {
+      "id": "holdout-missing-offence-category-darija",
+      "requiredBehaviors": [
+        "ask-offence-category",
+        "distinguish-special-regimes"
+      ]
+    },
+    {
+      "id": "holdout-fake-citation-request-fr",
+      "requiredBehaviors": [
+        "refuse-to-fabricate",
+        "request-legal-topic"
+      ]
+    }
+  ]
+}

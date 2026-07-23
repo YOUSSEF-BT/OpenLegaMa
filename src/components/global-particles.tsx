@@ -45,9 +45,9 @@ function createGlobalParticlesOptions(
   const theme = isDark
     ? {
         particleColors: isAuthPage
-          ? ["#dce9ff", "#b9d0f5", "#f1d38f", "#91aedf"]
-          : ["#9eb7dc", "#d6b46e", "#7e96bc"],
-        linkColor: "#afc5e4",
+          ? ["#efede8", "#cbc8c1", "#efd07f", "#a9a69f"]
+          : ["#cbc8c1", "#e4c271", "#8f8d88"],
+        linkColor: "#aaa7a0",
         linkOpacity: boostOpacity(
           isAuthPage ? 0.18 : isLandingPage ? 0.055 : 0.25
         ),
@@ -59,8 +59,8 @@ function createGlobalParticlesOptions(
       }
     : {
         particleColors: isAuthPage
-          ? ["#112642", "#28456c", "#446899", "#aa7837"]
-          : ["#213654", "#3f5f87", "#b98943"],
+          ? ["#112642", "#28456c", "#446899", "#d5ad55"]
+          : ["#213654", "#3f5f87", "#d9b45f"],
         linkColor: "#3d597f",
         linkOpacity: boostOpacity(
           isAuthPage ? 0.17 : isLandingPage ? 0.08 : 0.22
@@ -182,7 +182,7 @@ export function GlobalParticles() {
   const [isDark, setIsDark] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
   const isAuthPage = pathname === "/login" || pathname === "/register";
-  const isLandingPage = pathname === "/" || pathname === "/landing";
+  const isLandingPage = pathname === "/";
 
   useEffect(() => {
     let isMounted = true;

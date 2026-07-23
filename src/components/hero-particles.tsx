@@ -27,8 +27,8 @@ function createHeroParticlesOptions(
 
   const theme = isDark
     ? {
-        particleColors: ["#f6e9c8", "#e1c488", "#bdd1f0", "#8ea9d4"],
-        linkColor: "#e4cb92",
+        particleColors: ["#f0eee9", "#d8d4cc", "#c0bdb6", "#efd07f"],
+        linkColor: "#aaa69e",
         linkOpacity: boostOpacity(0.14),
         hoverOpacity: boostOpacity(0.32),
         particleOpacity: { max: boostOpacity(0.62), min: boostOpacity(0.24) },
@@ -36,7 +36,7 @@ function createHeroParticlesOptions(
         particleCount: boostCount(reduceMotion ? 26 : 64),
       }
     : {
-        particleColors: ["#15253f", "#2f496d", "#5f7ca6", "#b98943"],
+        particleColors: ["#15253f", "#2f496d", "#5f7ca6", "#d9b45f"],
         linkColor: "#304c72",
         linkOpacity: boostOpacity(0.2),
         hoverOpacity: boostOpacity(0.38),

@@ -1,276 +1,278 @@
-# Legal Bot Maroc
+# OpenLegaMa
 
-Assistant juridique intelligent spécialisé pour le droit marocain, propulsé par l'IA.
+Assistant d'information juridique marocain multilingue, construit avec Next.js,
+TypeScript et un moteur RAG local contrôlé.
 
-## 🎯 Fonctionnalités
+[![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6)](https://www.typescriptlang.org/)
+[![Tests](https://img.shields.io/badge/tests-automatises-success)](#tests-et-qualité)
+[![License](https://img.shields.io/badge/licence-propriétaire-gold)](LICENSE)
 
-- **Chat juridique intelligent** : Réponses aux questions juridiques basées sur le droit marocain
-- **Analyse de documents** : Upload et analyse de documents juridiques (PDF, DOC, DOCX, TXT)
-- **Reconnaissance vocale** : Dictée de questions en français marocain
-- **Support multilingue** : Interface disponible en français, arabe et anglais
-- **Mode sombre/clair** : Thème adaptatif selon les préférences utilisateur
-- **Historique des conversations** : Sauvegarde et gestion des conversations précédentes
-- **Détection de domaine** : Identification automatique des questions hors domaine ou ambiguës
-- **Interface moderne** : Design épuré avec couleurs blanc et abricot clair
-- **Logo personnalisé** : Balance de justice stylisée
+OpenLegaMa distingue les explications juridiques générales, les demandes qui
+nécessitent une clarification, les recherches exactes de textes et le RAG
+juridique marocain. Les citations sont filtrées avant affichage et seules les
+sources officielles activées dans le corpus peuvent soutenir une conclusion.
 
-## 🏛️ Domaines juridiques couverts
+> **Avertissement juridique**
+>
+> OpenLegaMa fournit une information juridique générale à partir d'un corpus
+> officiel sélectionné. Il ne remplace pas un avocat, un juriste ou une
+> consultation professionnelle.
 
-- Code civil marocain
-- Code pénal marocain
-- Code de commerce marocain
-- Code du travail marocain
-- Code de la famille marocain (Moudawana)
-- Droit administratif marocain
-- Droit des affaires au Maroc
-- Procédures judiciaires au Maroc
+## Demo
 
-## 📄 Pages disponibles
+Après installation, l'application est disponible sur
+[`http://localhost:3000`](http://localhost:3000).
 
-- `/` - Page d'accueil
-- `/login` - Page de connexion
-- `/chat` - Interface de chat
-- `/landing` - Page marketing
-- `/about` - À propos
-- `/pricing` - Tarifs
-- `/privacy` - Confidentialité
-- `/terms` - Conditions d'utilisation
+Exemples de parcours :
 
-## 🚀 Démarrage rapide
+```text
+Question générale
+  "Quelle est la différence entre la nullité et la résolution ?"
+  -> explication pédagogique sans recherche forcée
+
+Question incomplète
+  "Mon propriétaire veut m'expulser. Est-ce légal ?"
+  -> clarification sur le bail, le motif, la notification et les dates
+
+Référence exacte
+  "Que prévoit l'article 62 du Code du travail marocain ?"
+  -> vérification de la référence puis recherche exacte
+
+Question marocaine précise
+  "Un employeur peut-il licencier sans préavis au Maroc ?"
+  -> RAG juridique strict avec citations contrôlées
+```
+
+L’interface comprend également une recherche juridique, un lecteur de codes,
+une gestion locale des conversations, la saisie vocale et la lecture des
+réponses.
+
+## Fonctionnalités
+
+- réponses générales sans RAG obligatoire ;
+- français, arabe, darija arabe, darija latine et anglais ;
+- réponse dans la langue de l'utilisateur ;
+- clarification avant récupération lorsque des faits essentiels manquent ;
+- RAG hybride lexical et sémantique sur le corpus local ;
+- recherche déterministe des lois et articles explicites ;
+- rejet des lois et articles inexistants sans citation de remplacement ;
+- filtrage par juridiction, matière, pertinence et date ;
+- contrôle affirmation-citation et suppression des sources inutilisées ;
+- abstention `CORPUS_GAP` lorsque le corpus actif ne suffit pas ;
+- mémoire conversationnelle structurée pour les faits juridiques ;
+- lecture des textes officiels et recherche interne par article ;
+- traces de routage, récupération, fournisseur et build pour les évaluations.
+
+## Architecture
+
+```text
+Question utilisateur
+       |
+       v
+Normalisation multilingue + extraction des faits
+       |
+       v
+Routeur juridique contrôlé
+       |
+       +--> GENERAL_LEGAL_EXPLANATION --> réponse générale
+       +--> CLARIFICATION_REQUIRED -----> question ciblée
+       +--> EXACT_LEGAL_REFERENCE ------> recherche exacte
+       +--> SIMPLE_MOROCCAN_LEGAL_RAG --> récupération multilingue
+       +--> PERSONAL_LEGAL_CASE --------> récupération avec faits mémorisés
+       +--> CORPUS_GAP -----------------> abstention
+       +--> SAFETY_REFUSAL -------------> refus de sécurité
+                                                |
+                                                v
+                              filtre fail-closed des citations
+                                                |
+                                                v
+                                   réponse dans la langue source
+```
+
+La logique de recherche reste volontairement simple : un seul moteur RAG,
+des contrôles déterministes et une abstention explicite en cas de preuve
+insuffisante.
+
+## Corpus actuel
+
+État du registre au 20 juillet 2026 :
+
+| Indicateur | Valeur |
+| --- | ---: |
+| Documents actifs dans le RAG | 30 |
+| Segments d'articles actifs | environ 7 700 |
+| Matières juridiques représentées | 27 |
+| Fichiers officiels inventoriés dans le catalogue Adala | 867 |
+| Documents du catalogue représentés | 27 |
+| Couverture de représentation du catalogue | 3,11 % |
+| Documents temporellement vérifiés | 0 |
+| Jurisprudences indexées | 0 |
+| Conventions internationales indexées | 0 |
+
+Sources actuellement utilisées :
+
+- [Portail juridique Adala](https://adala.justice.gov.ma/fr) ;
+- [Bulletin Officiel et textes consolidés du SGG](https://www.sgg.gov.ma/BulletinOfficiel.aspx).
+
+Le registre inventorie d’autres autorités, mais leurs documents ne deviennent
+pas automatiquement des sources actives. Un document en attente, rejeté ou en
+quarantaine ne peut pas soutenir une réponse.
+
+## Installation
 
 ### Prérequis
 
-- Node.js 18+ installé
-- npm 9+ installé
-- Une clé API Groq ([obtenir ici](https://console.groq.com/))
-- Une clé API Anthropic (optionnel, pour l'analyse de documents)
+- Node.js 20 ou version compatible ;
+- npm 10 ou version compatible ;
+- Python 3.11+ pour les scripts de corpus ;
+- une clé Groq pour les réponses générées.
 
-### Installation
+### Démarrage
 
-Cloner le repository :
 ```bash
-git clone <repository-url>
-cd CHATBOT-LEGAL
-```
-
-Installer les dépendances :
-```bash
+git clone https://github.com/YOUSSEF-BT/OpenLegaMa.git
+cd OpenLegaMa
 npm install
-```
-
-Configurer les variables d'environnement :
-```bash
-cp .env.local.example .env.local
-```
-
-Ajouter vos clés API dans `.env.local` :
-```bash
-GROQ_API_KEY=votre_clé_groq_api_ici
-ANTHROPIC_API_KEY=votre_clé_anthropic_api_ici
-```
-
-Lancer le serveur de développement :
-```bash
+cp .env.example .env.local
 npm run dev
 ```
 
-Ouvrir [http://localhost:3000](http://localhost:3000) dans votre navigateur
+Ouvrir ensuite `http://localhost:3000`.
 
-## 📁 Structure du projet
+## Configuration
 
+Variables documentées dans [`.env.example`](.env.example) :
+
+```dotenv
+GROQ_API_KEY=
+
+SENDGRID_API_KEY=
+SENDGRID_FROM_EMAIL=
+SENDGRID_FROM_NAME=OpenLegaMa
+
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+NEXT_PUBLIC_ENCRYPTION_KEY=
 ```
-CHATBOT-LEGAL/
+
+`SENDGRID_*` est optionnel tant que la réinitialisation par email n'est pas
+utilisée. Une variable `NEXT_PUBLIC_*` est visible dans le navigateur et ne
+doit jamais contenir un secret serveur.
+
+Ne commitez jamais `.env.local`, une clé API, un jeton ou un export contenant
+des données personnelles.
+
+## Commandes npm
+
+```bash
+npm run dev                         # serveur de développement
+npm run build                       # build Next.js de production
+npm start                           # serveur de production
+npm run typecheck                   # TypeScript sans émission
+npm run lint                        # ESLint
+npm test                            # suite automatisée complète
+npm run check                       # contrôles complets de livraison
+npm run audit:prod                  # audit des dépendances de production
+npm run benchmark:evaluate          # benchmark de récupération principal
+npm run benchmark:holdout           # holdout indépendant
+npm run benchmark:manual-regressions
+npm run benchmark:quality-regressions
+```
+
+Les scripts Python de `scripts/` synchronisent le registre, préparent la file
+d'ingestion, valident les métadonnées temporelles et reconstruisent le corpus.
+
+## Tests et qualité
+
+La validation couvre notamment :
+
+- routage général, clarification, référence exacte et RAG ;
+- recherche multilingue et conservation de la langue ;
+- fausses lois, faux articles et références suffixées ;
+- pertinence des citations et contrôle des affirmations ;
+- mémoire conversationnelle en français, anglais et arabe ;
+- lecture des codes et recherche d'articles complets ;
+- registre, ingestion, quarantaine et statistiques du corpus ;
+- erreurs API structurées et absence d'erreur interne masquée en HTTP 200.
+
+Les rapports se trouvent dans [`benchmarks/results/`](benchmarks/results/).
+Le benchmark principal comprend 610 cas de récupération. Le holdout scellé
+comprend 120 cas dans 27 matières et cinq formes linguistiques. Ces scores
+mesurent surtout la récupération et l'intégrité technique ; 116 réponses du
+holdout restent signalées pour une évaluation juridique humaine.
+
+## Structure du projet
+
+```text
+OpenLegaMa/
+├── benchmarks/          jeux d'évaluation, seuils et résultats
+├── public/              ressources statiques
+├── scripts/             ingestion, registre et évaluations
 ├── src/
-│   ├── app/
-│   │   ├── api/
-│   │   │   ├── chat/          # API pour les messages (Groq)
-│   │   │   └── document/      # API pour l'analyse de documents (Anthropic)
-│   │   ├── about/             # Page À propos
-│   │   ├── chat/              # Interface de chat
-│   │   ├── landing/           # Page marketing
-│   │   ├── login/             # Page de connexion
-│   │   ├── pricing/           # Page Tarifs
-│   │   ├── privacy/           # Page Confidentialité
-│   │   ├── terms/             # Page Conditions d'utilisation
-│   │   ├── globals.css        # Styles globaux et thème
-│   │   ├── layout.tsx         # Layout principal
-│   │   └── page.tsx           # Page d'accueil
-│   ├── components/
-│   │   ├── balance-logo.tsx   # Logo balance de justice
-│   ├── conversation-sidebar.tsx # Sidebar des conversations
-│   ├── language-selector.tsx   # Sélecteur de langue
-│   ├── theme-toggle.tsx   # Toggle mode sombre/clair
-│   └── ui/                # Composants shadcn/ui
-│   ├── data/
-│   │   └── legal-knowledge.json # Base de connaissances juridique
-│   └── lib/
-│       ├── conversation-storage.ts # Gestion des conversations
-│       ├── domain-detection.ts     # Détection de domaine juridique
-│       └── utils.ts                 # Utilitaires
-├── public/                    # Assets statiques
-├── .env.local                 # Variables d'environnement (à créer)
-├── .env.local.example         # Exemple de variables d'environnement
-├── next.config.mjs           # Configuration Next.js
-├── package.json              # Dépendances du projet
-└── README.md                 # Ce fichier
+│   ├── app/             pages Next.js et routes API
+│   ├── components/      interface réutilisable
+│   ├── data/            corpus, manifestes et registres
+│   ├── hooks/           état client partagé
+│   └── lib/             routage, RAG, sécurité et services
+├── tests/               tests automatisés Node
+├── .env.example         configuration sans secrets
+├── package.json         commandes et dépendances
+└── README.md
 ```
 
-## 🎨 Personnalisation
+## Sécurité
 
-### Thème couleurs
+- validation et limitation des requêtes API ;
+- nettoyage des entrées et des journaux ;
+- citations limitées au corpus officiel actif ;
+- erreurs fournisseur structurées avec statuts HTTP adaptés ;
+- aucun secret requis dans le dépôt.
 
-Les couleurs principales sont définies dans src/app/globals.css :
+L'authentification et les conversations utilisent encore principalement le
+stockage du navigateur. Cette architecture convient à une démonstration et à
+un projet étudiant, mais une exploitation multi-utilisateur réelle exige une
+authentification serveur, une base de données, un chiffrement côté serveur,
+des politiques de rétention et une supervision de production.
 
-- **Primary** : Abricot clair (oklch(0.85 0.12 35))
-- **Background** : Blanc (oklch(1 0 0))
-- **Muted** : Abricot très clair (oklch(0.97 0.02 35))
+## Limites connues
 
-### Logo
+- le corpus ne couvre pas encore tout le droit marocain ;
+- aucune version historique n'est actuellement validée de bout en bout ;
+- la jurisprudence et les sources sectorielles ne sont pas encore indexées ;
+- une citation officielle ne garantit pas à elle seule que la conclusion est
+  juridiquement correcte pour un cas personnel ;
+- le modèle de langage peut produire une formulation incomplète ou erronée ;
+- les délais, montants et versions applicables doivent être vérifiés pour la
+  date et les faits du dossier.
 
-Le logo balance est personnalisable dans src/components/balance-logo.tsx.
+## Roadmap
 
-### Langues
+1. validation temporelle des textes actifs et de leurs modifications ;
+2. ingestion progressive des textes officiels prioritaires ;
+3. ajout contrôlé des conventions, sources sectorielles et jurisprudences ;
+4. évaluation en aveugle par des juristes marocains ;
+5. authentification serveur et stockage chiffré des conversations ;
+6. observabilité, tests de charge, sauvegardes et reprise après incident ;
+7. analyse documentaire juridique : prise en charge future de PDF/DOCX,
+   extraction structurée des clauses, questions de suivi sur un document,
+   comparaison contrôlée avec le corpus juridique marocain et citations
+   séparant clairement le document utilisateur des sources officielles ;
+8. déploiement public limité avec suivi des erreurs et politique de rétention.
 
-Les traductions sont gérées directement dans chaque composant de page pour un support multilingue optimal.
+## Statut
 
-## 🔧 Configuration
+**Version actuelle : prototype étudiant stable et livrable pour démonstration
+GitHub.**
 
-### API Routes
+Le moteur de récupération, le routage contrôlé, les clarifications, les fausses
+références, les citations et la mémoire conversationnelle disposent de tests
+automatisés. OpenLegaMa n'est pas encore validé comme service de conseil
+juridique de production.
 
-- **POST /api/chat** : Envoie un message et obtient une réponse de l'IA (Groq)
-- **POST /api/document** : Analyse un document juridique (Anthropic)
+## Auteur
 
-### Variables d'environnement
+Conçu et développé par [Youssef BT](https://github.com/YOUSSEF-BT).
 
-- `GROQ_API_KEY` : Clé API Groq pour le chat (obligatoire)
-- `ANTHROPIC_API_KEY` : Clé API Anthropic pour les documents (optionnel)
+## Licence
 
-## 🌍 Fonctionnalités multilingues
-
-- **Support français** : Interface et réponses en français
-- **Support arabe** : Interface et réponses en arabe (RTL)
-- **Support anglais** : Interface et réponses en anglais
-- **Détection automatique** : Adaptation selon la langue sélectionnée
-
-## 📝 Utilisation
-
-### Chat
-
-- Sélectionnez votre langue préférée (FR/AR/EN)
-- Tapez votre question juridique dans la zone de texte
-- Appuyez sur Entrée ou cliquez sur le bouton Envoyer
-- L'IA répondra en se basant sur le droit marocain
-- Les conversations sont sauvegardées automatiquement
-
-### Documents
-
-- Cliquez sur l'icône Upload
-- Sélectionnez un document (PDF, DOC, DOCX, TXT)
-- L'IA analysera le document et répondra à vos questions
-- *Note : Nécessite ANTHROPIC_API_KEY configuré*
-
-### Voix
-
-- Cliquez sur l'icône Microphone
-- Parlez en français marocain
-- Votre texte sera transcrit automatiquement
-- *Note : Nécessite un navigateur compatible Web Speech API*
-
-### Historique des conversations
-
-- Cliquez sur l'icône Menu pour ouvrir la sidebar
-- Sélectionnez une conversation précédente
-- Vous pouvez renommer, exporter ou supprimer des conversations
-
-## 🔧 Dépannage
-
-### L'API de document ne fonctionne pas
-**Problème** : Erreur 500 lors de l'upload de documents
-**Solution** : Vérifiez que `ANTHROPIC_API_KEY` est configuré dans `.env.local`
-
-### Erreurs de compilation
-**Problème** : Erreurs lors du `npm run dev`
-**Solution** :
-- Assurez-vous d'utiliser Node.js 18+ et npm 9+
-- Supprimez `node_modules` et `.next`, puis réinstallez :
-  `rm -rf node_modules .next && npm install`
-
-### Erreurs Turbopack
-**Problème** : Erreurs liées au répertoire avec espaces
-**Solution** : Utilisez le répertoire `CHATBOT-LEGAL` (sans espace)
-
-### Questions hors domaine
-**Comportement** : L'IA détecte automatiquement les questions non juridiques
-**Solution** : Reformulez votre question en lien avec le droit marocain
-
-### Questions ambiguës
-**Comportement** : L'IA demande des précisions pour les questions vagues
-**Solution** : Soyez plus spécifique dans votre question
-
-## ⚠️ Avertissement important
-
-Ce chatbot est un assistant d'information juridique et ne remplace pas un avocat
-ou un professionnel du droit qualifié. Les informations fournies sont à titre informatif
-uniquement et ne constituent pas un avis juridique professionnel.
-
-Pour des questions juridiques complexes ou importantes, il est recommandé de consulter
-un avocat ou un notaire.
-
-## 🛠️ Technologies utilisées
-
-- **Next.js 14.2.5** : Framework React
-- **React 18.3.1** : Bibliothèque UI
-- **TypeScript 5** : Typage statique
-- **Tailwind CSS 4** : Styling
-- **shadcn/ui** : Composants UI
-- **Groq SDK** : Intégration API de chat
-- **Anthropic SDK** : Intégration API de documents
-- **Web Speech API** : Reconnaissance vocale
-- **Lucide React** : Icônes
-
-## 📊 Statistiques du projet
-
-- **17 fichiers** TypeScript/React
-- **6,544 lignes** de code
-- **8 pages** principales
-- **2 API endpoints**
-- **5 composants** UI réutilisables
-- **3 langues** supportées
-
-## 🔒 Sécurité
-
-- Aucune vulnérabilité XSS détectée
-- Validation des entrées utilisateur
-- Gestion sécurisée des clés API
-- Pas d'utilisation de `eval()` ou `innerHTML`
-
-## 📄 Licence
-
-Ce projet est fourni à titre d'exemple et peut être utilisé et modifié librement.
-
-## 🤝 Contribution
-
-Les contributions sont les bienvenues ! N'hésitez pas à ouvrir une issue ou un pull request.
-
-### Guidelines de contribution
-
-- Fork le projet
-- Créez une branche pour votre fonctionnalité (`git checkout -b feature/AmazingFeature`)
-- Committez vos changements (`git commit -m 'Add some AmazingFeature'`)
-- Push vers la branche (`git push origin feature/AmazingFeature`)
-- Ouvrez une Pull Request
-
-## 📞 Support
-
-Pour toute question ou problème, n'hésitez pas à ouvrir une issue sur le repository.
-
-## 🙏 Remerciements
-
-- Groq pour l'API de chat performante
-- Anthropic pour l'API d'analyse de documents
-- L'équipe Next.js pour le framework excellent
-- La communauté open source pour les composants UI
-
----
-
-**Développé avec ❤️ pour le droit marocain**
+Ce dépôt utilise la licence propriétaire décrite dans [LICENSE](LICENSE).

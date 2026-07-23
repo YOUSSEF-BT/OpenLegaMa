@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-17T03:13:24.960074+00:00",
+  "baselineGeneratedAt": "2026-07-17T00:58:53.559815+00:00",
+  "baselineAvailable": true,
+  "notice": "A removal from the Adala catalog is not proof of legal repeal. Every detected change requires Bulletin Officiel and human verification.",
+  "counts": {
+    "addedToCatalog": 0,
+    "updatedInCatalog": 0,
+    "removedFromCatalog": 0,
+    "pendingHumanReview": 0
+  },
+  "addedRegistryIds": [],
+  "updatedRegistryIds": [],
+  "removedRegistryIds": [],
+  "pendingHumanReviewRegistryIds": []
+}

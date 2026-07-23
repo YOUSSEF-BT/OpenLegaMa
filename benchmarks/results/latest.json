@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-23T16:57:30.424Z",
+  "benchmarkCases": 614,
+  "generatedCases": 599,
+  "curatedCases": 15,
+  "metrics": {
+    "evaluatedCases": 610,
+    "recallAt5": 1,
+    "precisionAt5": 0.2233,
+    "contextPrecisionAt5": 0.9997,
+    "mrr": 1,
+    "ndcgAt5": 0.9999,
+    "exactArticleRecall": 1,
+    "temporalCoverageRate": 0,
+    "wrongVersionRate": 0,
+    "citationIntegrityRate": 1,
+    "citationEntailmentRate": 1,
+    "citationEntailmentCoverage": 0.9934
+  },
+  "byLanguage": {
+    "fr": {
+      "cases": 206,
+      "recallAt5": 1,
+      "mrr": 1,
+      "exactArticleRecall": 1,
+      "citationEntailmentCoverage": 0.9903
+    },
+    "ar": {
+      "cases": 202,
+      "recallAt5": 1,
+      "mrr": 1,
+      "exactArticleRecall": 1,
+      "citationEntailmentCoverage": 1
+    },
+    "darija": {
+      "cases": 202,
+      "recallAt5": 1,
+      "mrr": 1,
+      "exactArticleRecall": 1,
+      "citationEntailmentCoverage": 0.9901
+    }
+  },
+  "methodology": {
+    "precisionAt5": "Précision stricte: passages pertinents / 5. Avec un seul passage jugé pertinent, son maximum théorique est 20%.",
+    "contextPrecisionAt5": "Précision du classement de type average precision, adaptée aux jeux où un seul article cible est jugé.",
+    "humanReview": "Les cas complexes pending-human-review ne constituent pas une validation juridique professionnelle.",
+    "temporalCoverage": "Part des cas dont la citation pertinente possède une date d'entrée en vigueur vérifiable. Une date inconnue n'est pas comptée comme une bonne version.",
+    "citationEntailment": "Vérifie les articles, nombres et le recouvrement sémantique entre la réponse de référence et le passage cité. Les cas bilingues ou trop paraphrasés restent indéterminés au lieu d'être comptés comme réussis."
+  },
+  "targets": {
+    "citationEntailmentRate": 0.97,
+    "citationEntailmentTargetMet": true
+  },
+  "failures": []
+}
