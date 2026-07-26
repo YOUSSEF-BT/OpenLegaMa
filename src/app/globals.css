@@ -562,6 +562,12 @@
   right: 0;
 }
 
+@media (hover: none), (pointer: coarse) {
+  .chat-message-actions {
+    opacity: 1;
+  }
+}
+
 * {
   scrollbar-width: none;
   -ms-overflow-style: none;

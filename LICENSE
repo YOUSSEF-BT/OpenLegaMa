@@ -1,173 +1,104 @@
-================================================================================
-                    LICENCE PROPRIÉTAIRE - OPENLEGAMA
-================================================================================
+OpenLegaMa Proprietary License
+All Rights Reserved
 
-DÉNOMINATION DU LOGICIEL :
-OpenLegaMa - Assistant Juridique IA pour le Droit Marocain
+Copyright © 2026 Youssef Bouzit
 
-DÉTENTEUR DES DROITS (ÉDITEUR) :
-OpenLegaMa
-Email : contact@legalbotmaroc.com
+1. Ownership
 
-DATE D'EFFET :
-8 juin 2026
+OpenLegaMa, including its original source code, original documentation,
+original interface designs, original project architecture, original prompts,
+and other original materials created for the project (collectively, the
+"Software"), is proprietary software owned by Youssef Bouzit.
 
-VERSION DU LOGICIEL :
-1.0.0
+All rights are reserved. No rights are granted except those explicitly stated
+in this license.
 
-================================================================================
-                             DROITS RÉSERVÉS
-================================================================================
+Official Moroccan legal texts, official public records, third-party software,
+libraries, trademarks, and other third-party materials are not claimed as the
+property of Youssef Bouzit and remain subject to their respective legal status,
+terms, and licenses.
 
-Le présent logiciel, incluant l'ensemble de ses codes source, 코드 objet,
-documentation, interfaces, designs, bases de données et toute autre composante,
-est la propriété exclusive de OpenLegaMa et est protégé par les lois
-internationales sur le droit d'auteur et les traités internationaux.
+2. Limited Permission to View
 
-TOUS LES DROITS QUI NE SONT PAS EXPRESSÉMENT ACCORDÉS PAR LA PRÉSENTE LICENCE
-SONT RÉSERVÉS AU DÉTENTEUR DES DROITS.
+You may view this repository solely for:
 
-================================================================================
-                         CONDITIONS D'UTILISATION
-================================================================================
+- portfolio review;
+- educational evaluation;
+- recruitment assessment; and
+- use of GitHub functionality that GitHub itself permits under its applicable
+  Terms of Service.
 
-1. DROIT D'USAGE INTERNE
-   Sous réserve du strict respect des présentes conditions, OpenLegaMa
-   accorde une licence limitée, non exclusive, non transférable et
-   révocable d'utilisation du logiciel à des fins internes uniquement.
+This limited permission does not grant a license to use, modify, distribute,
+commercialize, or create derivative works from the Software.
 
-2. INTERDICTIONS STRICTES
-   Sont expressément interdits sans autorisation écrite préalable de
-   OpenLegaMa :
+3. Prohibited Uses
 
-   a) La reproduction, partielle ou totale, du logiciel sous quelque forme
-      que ce soit (code source, code objet, documentation, interfaces, etc.)
-   b) La distribution, la publication, la location, la vente ou la mise
-      à disposition du logiciel à des tiers
-   c) La modification, l'adaptation, la traduction ou la création d'œuvres
-      dérivées basées sur le logiciel
-   d) L'ingénierie inverse, la décompilation ou la désassemblage du logiciel
-   e) L'utilisation du logiciel à des fins commerciales sans autorisation
-   f) La suppression ou la modification des mentions de propriété intellectuelle
-   g) L'extraction ou l'utilisation des données, modèles ou algorithmes
-      d'intelligence artificielle à des fins externes
+Except with prior written permission from Youssef Bouzit, you may not:
 
-3. USAGE AUTORISÉ
-   Le logiciel peut être utilisé par :
-   - Les employés ou agents de OpenLegaMa dans le cadre de leurs fonctions
-   - Les utilisateurs finaux via l'application web hébergée officiellement
-   - Toute personne ayant obtenu une autorisation écrite explicite
+- copy or reproduce the source code, except as necessarily permitted through
+  GitHub functionality under GitHub's applicable Terms of Service;
+- redistribute, republish, transmit, or make the Software available to others;
+- modify, adapt, translate, reverse engineer, decompile, or disassemble the
+  Software;
+- create derivative works based on the Software;
+- sublicense, sell, rent, lease, assign, or transfer the Software;
+- use the Software or substantial portions of it for commercial purposes;
+- incorporate the source code or substantial portions of it into another
+  product, service, repository, model, dataset, or software project;
+- republish substantial portions of the source code or original documentation;
+- remove, obscure, or alter copyright, authorship, license, or proprietary
+  notices; or
+- represent the Software as open-source software.
 
-4. VALIDATION DES CONDITIONS
-   L'utilisation du logiciel vaut acceptation pleine et entière des présentes
-   conditions. En cas de refus, l'utilisation du logiciel est interdite.
+4. GitHub Public Repository Notice
 
-================================================================================
-                     RESPONSABILITÉ ET GARANTIES
-================================================================================
+The availability of source code on GitHub does not constitute an open-source
+license.
 
-1. ABSENCE DE GARANTIE
-   LE LOGICIEL EST FOURNI "TEL QUEL" SANS AUCUNE GARANTIE, EXPRESSE OU
-   IMPLICITE, Y COMPRIS, MAIS SANS S'Y LIMITER, LES GARANTIES DE
-   QUALITÉ MARCHANDE, D'ADÉQUATION À UN USAGE PARTICULIER OU DE
-   NON-VIOLATION DES DROITS DE TIERS.
+If this repository is made public, GitHub users may be able to view and fork it
+through GitHub functionality under GitHub's Terms of Service. This license does
+not claim to disable or override rights that must be granted to GitHub or its
+users for that platform functionality.
 
-2. LIMITATION DE RESPONSABILITÉ
-   OpenLegaMa ne pourra en aucun cas être tenu responsable de tout
-   dommage direct, indirect, accessoire, spécial, exemplaire ou consécutif
-   résultant de l'utilisation ou de l'impossibilité d'utiliser le logiciel,
-   y compris, sans limitation, les dommages liés à la perte de données,
-   à l'interruption d'activité ou à la perte de bénéfices.
+A public repository is not a technical barrier against viewing, cloning,
+downloading, or forking. The restrictions in this license are legal terms, not
+technical access controls.
 
-3. EXCLUSION DE CONSEIL JURIDIQUE
-   Le chatbot fournit des informations à titre indicatif uniquement.
-   Il ne remplace pas un avocat ou un conseil juridique professionnel.
-   OpenLegaMa décline toute responsabilité quant aux décisions prises
-   sur la base des réponses fournies par le système d'IA.
+5. No Implied Rights
 
-================================================================================
-                        CONFIDENTIALITÉ ET DONNÉES
-================================================================================
+No patent, trademark, copyright, trade-secret, commercial-use, redistribution,
+modification, or other right is granted by implication, estoppel, public
+visibility, access to a hosted demonstration, or otherwise.
 
-1. PROTECTION DES DONNÉES
-   Les données personnelles des utilisateurs sont traitées conformément
-   à la politique de confidentialité disponible sur le site officiel.
-   L'utilisation du logiciel implique l'acceptation de cette politique.
+6. Permission Requests
 
-2. INTERDICTION D'EXTRACTION
-   Toute extraction, réutilisation ou compilation des données, conversations,
-   requêtes ou réponses du chatbot est strictement interdite sans autorisation
-   écrite de OpenLegaMa.
+Requests for permission, licensing, evaluation beyond the limited permission
+above, partnership, or commercial use must receive prior written approval from:
 
-================================================================================
-                          PROPRIÉTÉ INTELLECTUELLE
-================================================================================
+Youssef Bouzit
+GitHub: https://github.com/YOUSSEF-BT
 
-Le logiciel, y compris mais sans s'y limiter :
-- Les codes source et objet
-- Les noms, logos, marques et désignations commerciales
-- Les designs d'interface et éléments graphiques
-- Les modèles d'intelligence artificielle et prompts système
-- Les bases de données et contenus juridiques
-- La documentation et supports associés
+7. No Legal Service
 
-Sont la propriété exclusive de OpenLegaMa et protégés par le droit
-d'auteur, le droit des marques et toutes autres lois applicables.
+OpenLegaMa provides general legal information from a curated corpus. It does
+not provide legal representation and does not replace advice from a qualified
+legal professional.
 
-Aucune disposition des présentes ne peut être interprétée comme transférant
-un quelconque droit de propriété intellectuelle au bénéficiaire de la licence.
+8. Disclaimer of Warranty
 
-================================================================================
-                       VIOLATIONS ET SANCTIONS
-================================================================================
+THE SOFTWARE IS PROVIDED FOR DEMONSTRATION AND EVALUATION PURPOSES "AS IS" AND
+"AS AVAILABLE", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+WITHOUT LIMITATION WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE, ACCURACY, RELIABILITY, AVAILABILITY, TITLE, AND NON-INFRINGEMENT.
 
-Toute violation des présentes conditions constitue une atteinte aux droits
-de propriété intellectuelle de OpenLegaMa et pourra donner lieu à :
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE COPYRIGHT HOLDER SHALL
+NOT BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY,
+CONSEQUENTIAL, OR OTHER DAMAGES ARISING FROM ACCESS TO OR USE OF, OR INABILITY
+TO ACCESS OR USE, THE SOFTWARE.
 
-- La résiliation immédiate de la licence
-- Des poursuites judiciaires devant les tribunaux compétents
-- L'allocation de dommages-intérêts pour préjudice subi
-- La publication des décisions de justice obtenues
+9. Reservation of Rights
 
-Les tribunaux de Casablanca, Maroc, sont seuls compétents pour connaître
-des différends relatifs à la présente licence.
+Any use not expressly permitted by this license requires prior written
+permission from Youssef Bouzit.
 
-================================================================================
-                          CONTACT ET AUTORISATIONS
-================================================================================
-
-Pour toute demande d'utilisation, de licence commerciale, de partenariat
-ou d'autorisation particulière, veuillez contacter :
-
-OpenLegaMa
-Email : contact@legalbotmaroc.com
-
-================================================================================
-                              DISPOSITIONS FINALES
-================================================================================
-
-1. Les présentes conditions constituent l'intégralité de l'accord entre
-   les parties concernant l'utilisation du logiciel.
-
-2. Si une disposition de cette licence est jugée invalide ou inapplicable,
-   les autres dispositions restent en vigueur.
-
-3. OpenLegaMa se réserve le droit de modifier les présentes conditions
-   à tout moment. Les utilisateurs seront informés des modifications
-   importantes via le site officiel.
-
-4. La version française des présentes conditions fait foi. Toute traduction
-   n'est fournie qu'à titre indicatif.
-
-================================================================================
-                        ACCEPTATION EXPLICITE
-================================================================================
-
-L'utilisation du Logiciel OpenLegaMa implique l'acceptation sans réserve
-des termes et conditions énoncés dans la présente Licence Propriétaire.
-
-Sans cette acceptation, toute utilisation du logiciel est interdite.
-
-================================================================================
-                          FIN DE LA LICENCE
-================================================================================
+OpenLegaMa is not open source.

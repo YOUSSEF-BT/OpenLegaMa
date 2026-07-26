@@ -28,7 +28,10 @@ const SEARCH_ALIASES: Array<{ pattern: RegExp; value: string }> = [
   { pattern: /\b(?:khddam|khddama|lkhddama|mchghl|choghl|employee|worker|salarie)\b|(?:أجير|عامل)/, value: "travail salarié employee شغل أجير" },
   { pattern: /\b(?:kra|rent|lease|location|bail)\b|(?:كراء|مكتري)/, value: "bail location lease كراء" },
   { pattern: /\b(?:7adana|l7adana|custody|garde)\b|حضانة/, value: "garde enfant custody حضانة" },
-  { pattern: /\b(?:tla9|talaq|divorce)\b|طلاق/, value: "divorce طلاق" },
+  {
+    pattern: /\b(?:tla9|talaq|divorc(?:e|er|ing))\b|طلاق/,
+    value: "divorce طلاق",
+  },
   { pattern: /\b(?:chikaya|complaint|plainte)\b|شكاية/, value: "plainte complaint شكاية" },
   { pattern: /\b(?:charika|societe|sarl)\b|شركة/, value: "société company شركة SARL" },
   { pattern: /\bcompany\b/, value: "company entreprise" },

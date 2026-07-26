@@ -8,6 +8,7 @@ import { HeroParticles } from "@/components/hero-particles";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import type { SupportedLanguage } from "@/lib/chat-config";
+import type { PublicCoverageStats } from "@/lib/legal-coverage";
 import { useSiteLanguage } from "@/hooks/use-site-language";
 import { AuthService } from "@/lib/auth-service";
 import { LEGAL_CODE_DOCUMENTS } from "@/lib/legal-code-catalog";
@@ -87,7 +88,11 @@ const LEGAL_LIBRARY_COPY: Record<SupportedLanguage, {
   },
 };
 
-export default function LandingPage() {
+export default function LandingPage({
+  coverageStats,
+}: {
+  coverageStats: PublicCoverageStats;
+}) {
   const [language, setLanguage] = useSiteLanguage();
   const [userReviews, setUserReviews] = useState<UserReview[]>([]);
   const [reviewName, setReviewName] = useState("");
@@ -142,13 +147,15 @@ export default function LandingPage() {
         ],
       },
       stats: {
-        title: "Un Socle Technique Vérifiable",
-        items: [
-          { value: "16", label: "Textes Officiels Indexés" },
-          { value: "28", label: "Tests Automatisés" },
-          { value: "3", label: "Langues Disponibles" },
-          { value: "RAG", label: "Réponses Sourcées" },
-        ],
+        title: "Couverture Juridique Transparente",
+        description:
+          "Le corpus actif et le registre documentaire sont mesurés séparément. OpenLegaMa ne couvre pas encore l’ensemble du droit marocain.",
+        activeTexts: "Textes actifs",
+        articles: "Articles indexés",
+        registry: "Références recensées",
+        domains: "Domaines représentés",
+        note: "Une référence recensée n’est pas nécessairement une source active, indexée ou validée temporellement.",
+        link: "Voir la couverture du corpus",
       },
       testimonials: {
         title: "Ce Que Disent Nos Utilisateurs",
@@ -227,13 +234,15 @@ export default function LandingPage() {
         ],
       },
       stats: {
-        title: "أساس تقني قابل للتحقق",
-        items: [
-          { value: "16", label: "نصاً رسمياً مفهرساً" },
-          { value: "28", label: "اختباراً آلياً" },
-          { value: "3", label: "لغات متاحة" },
-          { value: "RAG", label: "إجابات موثقة" },
-        ],
+        title: "تغطية قانونية شفافة",
+        description:
+          "يتم قياس المتن النشط والسجل الوثائقي بشكل منفصل. ولا يغطي OpenLegaMa بعد جميع فروع القانون المغربي.",
+        activeTexts: "النصوص النشطة",
+        articles: "المواد المفهرسة",
+        registry: "المراجع المحصاة",
+        domains: "المجالات الممثلة",
+        note: "المرجع المحصى ليس بالضرورة مصدراً نشطاً أو مفهرساً أو متحققاً منه زمنياً.",
+        link: "عرض تغطية المتن",
       },
       testimonials: {
         title: "ماذا يقول مستخدمونا",
@@ -312,13 +321,15 @@ export default function LandingPage() {
         ],
       },
       stats: {
-        title: "A Verifiable Technical Foundation",
-        items: [
-          { value: "16", label: "Official Texts Indexed" },
-          { value: "28", label: "Automated Tests" },
-          { value: "3", label: "Available Languages" },
-          { value: "RAG", label: "Source-Grounded Answers" },
-        ],
+        title: "Transparent Legal Coverage",
+        description:
+          "The active corpus and document registry are measured separately. OpenLegaMa does not yet cover the entirety of Moroccan law.",
+        activeTexts: "Active legal texts",
+        articles: "Indexed articles",
+        registry: "Registry references",
+        domains: "Represented domains",
+        note: "A registry reference is not necessarily an active, indexed or temporally validated source.",
+        link: "View corpus coverage",
       },
       testimonials: {
         title: "What Our Users Say",
@@ -757,21 +768,60 @@ export default function LandingPage() {
             <h3 className="text-4xl font-bold text-foreground lg:text-5xl">
               {t.stats.title}
             </h3>
+            <p className="mx-auto max-w-3xl text-base leading-7 text-muted-foreground">
+              {t.stats.description}
+            </p>
           </div>
           <div className="grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
-            {(t.stats?.items || []).map((stat, index) => (
+            {[
+              {
+                value: coverageStats.activeLegalTexts,
+                label: t.stats.activeTexts,
+              },
+              {
+                value: coverageStats.indexedArticles,
+                label: t.stats.articles,
+              },
+              {
+                value: coverageStats.registryReferences,
+                label: t.stats.registry,
+              },
+              {
+                value: coverageStats.representedDomains,
+                label: t.stats.domains,
+              },
+            ].map((stat) => (
               <div
-                key={index}
-                className="surface-panel rounded-2xl p-6 text-center lg:p-8"
+                key={stat.label}
+                className="surface-panel rounded-lg p-6 text-center lg:p-8"
               >
                 <div className="text-4xl font-bold text-primary lg:text-5xl">
-                  {stat.value}
+                  {new Intl.NumberFormat(
+                    language === "ar"
+                      ? "ar-MA"
+                      : language === "en"
+                        ? "en-US"
+                        : "fr-FR",
+                  ).format(stat.value)}
                 </div>
                 <div className="mt-2 text-sm text-muted-foreground">
                   {stat.label}
                 </div>
               </div>
             ))}
+          </div>
+          <div className="mx-auto mt-8 flex max-w-4xl flex-col items-center justify-between gap-4 rounded-lg border border-border bg-card/75 px-5 py-4 text-center sm:flex-row sm:text-start">
+            <p className="text-sm leading-6 text-muted-foreground">
+              {t.stats.note}
+            </p>
+            <Link
+              href="/coverage"
+              className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-foreground transition-colors hover:text-accent"
+            >
+              <FileCheck2 className="size-4 text-accent" />
+              {t.stats.link}
+              <ArrowRight className={cn("size-4", isRtl && "rotate-180")} />
+            </Link>
           </div>
         </div>
       </section>

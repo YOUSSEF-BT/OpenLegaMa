@@ -15,6 +15,20 @@ export type CanonicalLegalIntent =
   | "EMPLOYMENT_DISMISSAL_NOTICE"
   | "EMPLOYMENT_DISMISSAL_COMPENSATION"
   | "EMPLOYMENT_DISMISSAL_CASE"
+  | "EMPLOYMENT_SALARY_PAYMENT"
+  | "EMPLOYMENT_RESIGNATION_WITHOUT_NOTICE"
+  | "EMPLOYMENT_SERIOUS_MISCONDUCT_PROCEDURE"
+  | "EMPLOYMENT_DISMISSAL_HEARING"
+  | "EMPLOYMENT_UNFAIR_DISMISSAL_RIGHTS"
+  | "EMPLOYMENT_NOTICE_DURATION"
+  | "SALARY_PAYMENT_FREQUENCY"
+  | "DELAYED_OR_UNPAID_SALARY"
+  | "EMPLOYEE_RESIGNATION_WITHOUT_NOTICE"
+  | "DISCIPLINARY_HEARING"
+  | "DISMISSAL_DECISION_NOTIFICATION"
+  | "UNFAIR_DISMISSAL_REMEDIES"
+  | "EXACT_NOTICE_DURATION"
+  | "DIVORCE_PROCEDURE"
   | "RESIDENTIAL_EVICTION_CASE"
   | "COMMERCIAL_LEASE_RECOVERY"
   | "PERSONAL_DATA_SHARING"
@@ -44,6 +58,8 @@ export interface CanonicalLegalUnderstanding {
   facts: Record<string, CanonicalFactValue>;
   missingCriticalFacts: string[];
   canonicalSearchText: string;
+  intentConfidence: number;
+  intentSource: "exact-reference" | "current-message" | "context" | "fallback";
 }
 
 const CANONICAL_SEARCH_TEXT: Partial<Record<CanonicalLegalIntent, string>> = {
@@ -54,6 +70,20 @@ const CANONICAL_SEARCH_TEXT: Partial<Record<CanonicalLegalIntent, string>> = {
   EMPLOYMENT_DISMISSAL_NOTICE: "licenciement preavis faute grave audition articles 43 51 61 62 فصل اشعار خطا جسيم الاستماع",
   EMPLOYMENT_DISMISSAL_COMPENSATION: "indemnite licenciement preavis anciennete salaire dismissal compensation تعويض الفصل الاجر الاقدمية",
   EMPLOYMENT_DISMISSAL_CASE: "licenciement faute grave audition decision ecrite preavis procedure فصل خطا جسيم الاستماع قرار مكتوب",
+  EMPLOYMENT_SALARY_PAYMENT: "Code du travail paiement salaire périodicité date paye bulletin de paie preuve sanctions articles 363 368 369 370 375",
+  EMPLOYMENT_RESIGNATION_WITHOUT_NOTICE: "Code du travail démission départ salarié sans préavis indemnité de préavis articles 34 43 51",
+  EMPLOYMENT_SERIOUS_MISCONDUCT_PROCEDURE: "Code du travail procédure licenciement faute grave audition défense décision écrite articles 61 62 63 64 65",
+  EMPLOYMENT_DISMISSAL_HEARING: "Code du travail audition défense salarié avant licenciement faute grave article 62",
+  EMPLOYMENT_UNFAIR_DISMISSAL_RIGHTS: "Code du travail licenciement abusif droits dommages intérêts préavis indemnité licenciement procédure articles 41 51 52 53 59 62 63 65",
+  EMPLOYMENT_NOTICE_DURATION: "Code du travail durée préavis CDI barème catégorie ancienneté article 43",
+  SALARY_PAYMENT_FREQUENCY: "Code du travail périodicité salaire employés ouvriers une fois par mois deux fois par mois seize jours article 363",
+  DELAYED_OR_UNPAID_SALARY: "Code du travail salaire impayé retard paiement périodicité affichage date paie bulletin sanctions articles 363 368 370 375",
+  EMPLOYEE_RESIGNATION_WITHOUT_NOTICE: "Code du travail démission salarié CDI départ immédiat sans préavis indemnité préavis congé payé articles 34 43 51 255",
+  DISCIPLINARY_HEARING: "Code du travail faute grave audition défense huit jours représentant procès verbal inspecteur travail article 62",
+  DISMISSAL_DECISION_NOTIFICATION: "Code du travail remise notification décision licenciement main propre recommandé accusé réception quarante huit heures article 63",
+  UNFAIR_DISMISSAL_REMEDIES: "Code du travail licenciement abusif tribunal dommages intérêts préavis indemnité licenciement articles 41 51 52 53 59",
+  EXACT_NOTICE_DURATION: "Code du travail durée exacte préavis CDI catégorie ancienneté décret 2-04-469 article 43",
+  DIVORCE_PROCEDURE: "procedure divorce Maroc tribunal demande conciliation autorisation decision droits epouse enfants Code de la famille مسطرة الطلاق المحكمة الطلب الصلح الاذن الحكم",
   RESIDENTIAL_EVICTION_CASE: "bail habitation expulsion conge motif notification locataire كراء السكن الافراغ الانذار",
   COMMERCIAL_LEASE_RECOVERY: "bail commercial loi 49-16 conge eviction recuperation local indemnisation كراء تجاري افراغ محل تجاري",
   PERSONAL_DATA_SHARING: "protection donnees personnelles loi 09-08 consentement information finalite communication tiers حماية المعطيات الشخصية الموافقة الاخبار",
@@ -119,16 +149,70 @@ const INTENT_RULES: Array<{
     submatter: "dismissal-compensation",
   },
   {
+    intent: "SALARY_PAYMENT_FREQUENCY",
+    pattern: /(?:frequence(?: du versement)?|payment frequency|frequency|how often|combien de fois|periodicite|tous les combien|chaque combien|وتيرة(?: اداء الاجر)?|دورية|كم مرة).{0,140}(?:salaire|salary|wages?|paie|versement|paye|paid|employe|employee|ouvrier|worker|الأجر|الاجر|اداء الاجر|موظف|مستخدم|عامل)|(?:salaire|salary|wages?|paie|versement|الأجر|الاجر|اداء الاجر).{0,140}(?:frequence|payment frequency|frequency|how often|combien de fois|periodicite|tous les combien|chaque combien|وتيرة|دورية|كم مرة)|(?:employe|employee|ouvrier|worker|موظف|مستخدم|عامل).{0,140}(?:paye(?: au mois)?|paid(?: monthly)?|mensuel|recevoir (?:son )?salaire|receive (?:their |a )?(?:salary|wage)|يتقاضى|يؤدى|يدفع).{0,80}(?:par mois|per month|monthly|شهريا|شهرياً)?/,
+    domains: ["labor"],
+    submatter: "salary-payment-frequency",
+  },
+  {
+    intent: "DELAYED_OR_UNPAID_SALARY",
+    pattern: /(?:salaire|salary|wages?|paie|الأجر|الاجر).{0,120}(?:impaye|unpaid|non verse|not paid|toujours pas|retard|late|delay|لم يؤد|لم يدفع|متأخر|تأخر)|(?:impaye|unpaid|non verse|not paid|toujours pas|retard|late|delay|لم يؤد|لم يدفع|متأخر|تأخر).{0,120}(?:salaire|salary|wages?|paie|الأجر|الاجر)|(?:employeur|employer|مشغل|المشغل).{0,100}(?:retard|delay|late|tard|يؤخر|يتأخر).{0,90}(?:salaire|salary|wages?|الأجر|الاجر)/,
+    domains: ["labor"],
+    submatter: "delayed-or-unpaid-salary",
+  },
+  {
+    intent: "EMPLOYEE_RESIGNATION_WITHOUT_NOTICE",
+    pattern: /(?:demission|demissionner|resign|resignation|quitte|quitter|partir|leave|استقال|استقالة|غادر).{0,150}(?:sans (?:effectuer |faire )?(?:mon |le )?preavis|without (?:serving |working )?(?:my |the )?notice|immediatement|immediately|دون اشعار|بلا اشعار|فورا)|(?:sans (?:effectuer |faire )?(?:mon |le )?preavis|without (?:serving |working )?(?:my |the )?notice|دون اشعار|بلا اشعار).{0,120}(?:demission|demissionner|resign|quitte|partir|leave|استقال|غادر)/,
+    domains: ["labor"],
+    submatter: "employee-resignation-without-notice",
+  },
+  {
+    intent: "DISMISSAL_DECISION_NOTIFICATION",
+    pattern: /(?=.{0,320}(?:comment|how|sous quelle forme|de quelle maniere|كيف|بأي طريقة))(?=.{0,320}(?:dismiss|licenci|فصل|طرد))(?=.{0,320}(?:notifi|inform|communiqu|transmi|transmett|prevenir|recevoir|serve|deliver|تسليم|تبليغ|اتوصل)).{0,320}|(?:decision de licenciement|dismissal decision|قرار الفصل|قرار الطرد|decision disciplinaire|lettre de licenciement).{0,180}(?:remise|remettre|notifi|inform|communiqu|transmi|transmett|prevenir|recevoir|forme|serve|deliver|handed|تسليم|تبليغ|اتوصل|التوصل)|(?:remise|remettre|notifi|inform|communiqu|transmi|transmett|prevenir|recevoir|sous quelle forme|de quelle maniere|how (?:must|should).{0,30}(?:notify|inform|communicate|serve|deliver)|serve|deliver|handed|تسليم|تبليغ|بأي طريقة|اتوصل|التوصل).{0,180}(?:decision de licenciement|dismissal decision|قرار الفصل|قرار الطرد|decision disciplinaire|lettre de licenciement)|(?:apres (?:l |un )?entretien disciplinaire|after (?:the |a )?disciplinary hearing|بعد جلسة الاستماع|بعد الاستماع).{0,180}(?:decision|قرار).{0,100}(?:remise|remettre|notifi|inform|communiqu|transmi|serve|deliver|تسليم|تبليغ)|(?:comment|how|sous quelle forme|de quelle maniere|كيف|بأي طريقة).{0,220}(?:(?:dismiss|licenci|فصل|طرد).{0,160}(?:notifi|inform|communiqu|transmi|transmett|prevenir|recevoir|serve|deliver|تسليم|تبليغ|اتوصل)|(?:notifi|inform|communiqu|transmi|transmett|prevenir|recevoir|serve|deliver|تسليم|تبليغ|اتوصل).{0,160}(?:dismiss|licenci|فصل|طرد))/,
+    domains: ["labor"],
+    submatter: "dismissal-decision-notification",
+  },
+  {
+    intent: "UNFAIR_DISMISSAL_REMEDIES",
+    pattern: /(?:que peut reclamer|what can .* claim|peut demander|remedies|حقوقه|ماذا يطالب|ما الذي يمكنه المطالبة).{0,180}(?:licenciement.{0,30}abusif|dismissal.{0,30}unfair|unfair dismissal|فصل.{0,30}تعسفي|الفصل.{0,30}تعسفيا)|(?:tribunal|court|المحكمة).{0,120}(?:licenciement.{0,30}abusif|dismissal.{0,30}unfair|فصل.{0,30}تعسفي).{0,120}(?:reclamer|claim|indemnit|compensation|تعويض)|(?:droits?|rights?|حقوق|indemnit|compensation|reparation|تعويض).{0,160}(?:licenciement.{0,40}(?:abusif|reconnu abusif)|unfair dismissal|wrongful dismissal|فصل تعسفي|الفصل التعسفي)|(?:licenciement.{0,40}(?:abusif|reconnu abusif)|unfair dismissal|wrongful dismissal|فصل تعسفي|الفصل التعسفي).{0,140}(?:droits?|rights?|حقوق|indemnit|compensation|reparation|تعويض)/,
+    domains: ["labor"],
+    submatter: "unfair-dismissal-remedies",
+  },
+  {
+    intent: "EXACT_NOTICE_DURATION",
+    pattern: /(?:quelle est (?:exactement )?la duree|quelle duree|combien de temps|duree exacte|how long|exact notice (?:period|duration)|what is the exact (?:notice )?(?:period|duration)|مدة أجل الإشعار|مدة اجل الاشعار|ما هي مدة الإشعار|ما هي مدة الاشعار).{0,100}(?:preavis|notice|إشعار|اشعار)?/,
+    domains: ["labor"],
+    submatter: "exact-notice-duration",
+  },
+  {
     intent: "EMPLOYMENT_DISMISSAL_NOTICE",
-    pattern: /(?:dismiss|licenci|فصل|طرد).{0,90}(?:without notice|sans preavis|دون اشعار|بلا اشعار|بلا ما يعلمو قبل)|(?:notice period|preavis|اجل الاشعار|إشعار مسبق).{0,90}(?:dismiss|licenci|فصل|طرد)/,
+    pattern: /(?:dismiss|licenci|فصل|طرد).{0,90}(?:without notice|sans preavis|دون اشعار|بلا اشعار|بلا ما يعلمو قبل)|(?:notice period|preavis|اجل الاشعار|إشعار مسبق).{0,90}(?:dismiss|licenci|فصل|طرد)|(?:concernant|about|regarding|بخصوص|وماذا عن).{0,40}(?:notice period|preavis|اجل الاشعار|إشعار مسبق)/,
     domains: ["labor"],
     submatter: "dismissal-without-notice",
   },
   {
+    intent: "DISCIPLINARY_HEARING",
+    pattern: /(?:entendre|entendu|audition|convoquer|convocation|heard|hearing|summon|defendre|defense|الاستماع|يستمع|استدعاء|الدفاع).{0,180}(?:licenci|dismiss|renvoye|faute grave|serious misconduct|فصل|طرد|خطأ جسيم|خطا جسيم)|(?:licenci|dismiss|renvoye|faute grave|serious misconduct|فصل|طرد|خطأ جسيم|خطا جسيم).{0,180}(?:entendre|entendu|audition|convoquer|convocation|heard|hearing|summon|defendre|defense|الاستماع|يستمع|استدعاء|الدفاع)/,
+    domains: ["labor"],
+    submatter: "disciplinary-hearing",
+  },
+  {
+    intent: "EMPLOYMENT_SERIOUS_MISCONDUCT_PROCEDURE",
+    pattern: /(?:procedure|procédure|process|steps|demarches|démarches|مسطرة|إجراءات|اجراءات|الخطوات القانونية).{0,120}(?:licenci|dismiss|فصل|طرد).{0,120}(?:faute grave|serious misconduct|(?:بسبب )?(?:ال)?خطأ (?:ال)?جسيم|(?:بسبب )?(?:ال)?خطا (?:ال)?جسيم)|(?:licenci|dismiss|فصل|طرد).{0,120}(?:faute grave|serious misconduct|(?:بسبب )?(?:ال)?خطأ (?:ال)?جسيم|(?:بسبب )?(?:ال)?خطا (?:ال)?جسيم).{0,120}(?:procedure|procédure|process|steps|demarches|démarches|مسطرة|إجراءات|اجراءات|الخطوات القانونية)/,
+    domains: ["labor"],
+    submatter: "serious-misconduct-dismissal-procedure",
+  },
+  {
     intent: "EMPLOYMENT_DISMISSAL_CASE",
-    pattern: /(?:my employer|mon employeur|مشغلي|المشغل).{0,160}(?:dismiss|licenci|فصل|طرد)|(?:serious misconduct|faute grave|خطا جسيما|خطأ جسيما)/,
+    pattern: /(?:my employer|mon employeur|mon entreprise|مشغلي).{0,160}(?:dismiss|licenci|renvoye|فصل|طرد)|(?:i was|i have been|j ai ete|je suis|on m a).{0,90}(?:dismissed|fired|licencie|renvoye)|(?:he claims|il invoque|on m accuse|يدعي).{0,100}(?:serious misconduct|faute grave|خطأ جسيم|خطا جسيم)|(?:قام|لقد).{0,50}(?:مشغلي|المشغل).{0,80}(?:بفصلي|بطردي)/,
     domains: ["labor"],
     submatter: "personal-dismissal",
+  },
+  {
+    intent: "DIVORCE_PROCEDURE",
+    pattern: /(?:procedure|process|steps|demarches|etapes|comment|how).{0,70}(?:divorce|divorcer)|(?:divorce).{0,70}(?:procedure|process|steps|demarches|etapes)|(?:مسطرة|اجراءات|كيف|شنو).{0,70}(?:الطلاق|طلاق|التطليق|تطليق)/,
+    domains: ["family"],
+    submatter: "divorce-procedure",
   },
   {
     intent: "COMMERCIAL_LEASE_RECOVERY",
@@ -227,7 +311,7 @@ function extractFacts(text: string): Record<string, CanonicalFactValue> {
   if (/(?:serious misconduct|faute grave|خطا جسيما|خطأ جسيما)/.test(text)) {
     facts.dismissal_reason = "serious_misconduct";
   }
-  if (/(?:without (?:a )?(?:prior )?hearing|was never heard|never heard|sans entretien|jamais ete entendu|دون الاستماع|لم يتم الاستماع)/.test(text)) {
+  if (/(?:without (?:a )?(?:prior )?hearing|without being summoned|without (?:having been|being) heard|was never heard|never heard|not heard|sans entretien|sans (?:me )?convoquer|sans avoir ete entendu|sans etre entendu|jamais ete entendu|دون الاستماع|لم يتم الاستماع)/.test(text)) {
     facts.hearing_completed = false;
   }
   if (/(?:without (?:giving me )?(?:a )?written decision|sans decision ecrite|دون تسليمي قرارا مكتوبا|دون قرار مكتوب)/.test(text)) {
@@ -286,11 +370,18 @@ function missingFactsForIntent(
   if (intent === "EMPLOYMENT_DISMISSAL_CASE") {
     return [
       ...(facts.contract_type ? [] : ["type_de_contrat"]),
+      ...(facts.seniority_years !== undefined ? [] : ["anciennete"]),
       ...(facts.dismissal_reason ? [] : ["motif_invoque"]),
-      ...(facts.hearing_completed !== undefined ||
-      facts.written_decision_received !== undefined
+      ...(facts.hearing_completed !== undefined ? [] : ["audition_effectuee"]),
+      ...(facts.written_decision_received !== undefined
         ? []
-        : ["procedure_du_licenciement"]),
+        : ["decision_ecrite_remise"]),
+      ...(facts.notice_given !== undefined ? [] : ["preavis_respecte"]),
+      ...(facts.date_des_faits === "relative_yesterday"
+        ? ["date_exacte_du_licenciement"]
+        : facts.date_des_faits
+          ? []
+          : ["date_des_faits"]),
     ];
   }
   return [];
@@ -302,10 +393,24 @@ export function understandLegalQuery(
 ): CanonicalLegalUnderstanding {
   const original = normalizeLegalQuery(question);
   const contextual = normalizeLegalQuery(contextualQuestion);
-  const text = contextual.searchText;
+  const currentText = original.searchText;
+  const contextualText = contextual.searchText;
   const exactReferences = parseLegalReferences(question);
-  const facts = extractFacts(text);
-  let rule = INTENT_RULES.find(({ pattern }) => matches(text, pattern));
+  const currentRule = INTENT_RULES.find(({ pattern }) =>
+    matches(currentText, pattern)
+  );
+  const contextualRule =
+    contextualText === currentText
+      ? undefined
+      : INTENT_RULES.find(({ pattern }) => matches(contextualText, pattern));
+  let rule = currentRule ?? contextualRule;
+  let intentSource: CanonicalLegalUnderstanding["intentSource"] = currentRule
+    ? "current-message"
+    : contextualRule
+      ? "context"
+      : "fallback";
+  let intentConfidence = currentRule ? 0.96 : contextualRule ? 0.78 : 0.2;
+  const facts = extractFacts(currentRule ? currentText : contextualText);
 
   if (exactReferences.lawReferences.length > 0 || exactReferences.articleReferences.length > 0) {
     rule = {
@@ -314,6 +419,8 @@ export function understandLegalQuery(
       domains: exactReferences.domains,
       submatter: "exact-reference",
     };
+    intentSource = "exact-reference";
+    intentConfidence = 1;
   }
 
   const canonicalIntent = rule?.intent ?? "GENERIC_MOROCCAN_LEGAL_QUESTION";
@@ -323,10 +430,26 @@ export function understandLegalQuery(
     canonicalIntent,
     domainHints: Array.from(new Set([...(rule?.domains ?? []), ...exactReferences.domains])),
     submatter: rule?.submatter ?? null,
-    referencedDate: extractReferencedDate(text),
+    referencedDate: extractReferencedDate(currentText),
     exactReferences,
     facts,
     missingCriticalFacts: missingFactsForIntent(canonicalIntent, facts),
-    canonicalSearchText: CANONICAL_SEARCH_TEXT[canonicalIntent] ?? contextual.searchText,
+    canonicalSearchText:
+      CANONICAL_SEARCH_TEXT[canonicalIntent] ?? currentText,
+    intentConfidence,
+    intentSource,
   };
+}
+
+const CANONICAL_INTENTS = new Set<CanonicalLegalIntent>([
+  ...INTENT_RULES.map(({ intent }) => intent),
+  "EXACT_LEGAL_REFERENCE",
+  "GENERIC_MOROCCAN_LEGAL_QUESTION",
+  "GENERAL_NON_LEGAL",
+]);
+
+export function isCanonicalLegalIntent(
+  value: string | null
+): value is CanonicalLegalIntent {
+  return Boolean(value && CANONICAL_INTENTS.has(value as CanonicalLegalIntent));
 }

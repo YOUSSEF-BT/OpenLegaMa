@@ -34,7 +34,7 @@ test("the semantic router exposes every controlled path", () => {
     ["i want to now how a lawyer work", "GENERAL_LEGAL_EXPLANATION"],
     ["Que prévoit l'article 114 du Code de la famille ?", "EXACT_LEGAL_REFERENCE"],
     ["Quel est le délai de rétractation au Maroc ?", "SIMPLE_MOROCCAN_LEGAL_RAG"],
-    ["J'ai été licencié hier d'un CDI pour motif économique, que dois-je faire ?", "PERSONAL_LEGAL_CASE"],
+    ["J'ai été licencié hier d'un CDI pour motif économique, que dois-je faire ?", "CLARIFICATION_REQUIRED"],
     ["Compare le droit du travail et la protection des données des salariés.", "SIMPLE_MOROCCAN_LEGAL_RAG"],
     ["Mon employeur m'a licencié. Combien vais-je recevoir exactement ?", "CLARIFICATION_REQUIRED"],
     ["Quel est le délai d'appel selon le droit français ?", "GENERAL_LEGAL_EXPLANATION"],

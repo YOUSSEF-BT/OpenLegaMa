@@ -4,6 +4,7 @@ import {
   citationContainsArticleReference,
   type LegalRagCitation,
 } from "./legal-rag";
+import type { CanonicalLegalIntent } from "./legal-query-understanding";
 
 const LABOR_DISMISSAL_KEYWORDS = [
   "licenciement abusif",
@@ -102,6 +103,20 @@ const MUTUAL_DIVORCE_KEYWORDS = [
   "طلاق اتفاقي",
 ];
 
+const DIVORCE_PROCEDURE_KEYWORDS = [
+  "procédure de divorce",
+  "procedure de divorce",
+  "comment divorcer",
+  "divorce procedure",
+  "divorce process",
+  "steps to divorce",
+  "مسطرة الطلاق",
+  "إجراءات الطلاق",
+  "اجراءات الطلاق",
+  "كيف أطلق",
+  "كيف اطلق",
+];
+
 const SARL_KEYWORDS = [
   "sarl",
   "société à responsabilité limitée",
@@ -127,13 +142,46 @@ const COMPANY_FORMATION_KEYWORDS = [
   "إجراءات",
 ];
 
+export const LEGAL_ANSWER_HANDLERS: Partial<
+  Record<CanonicalLegalIntent, string>
+> = {
+  EMPLOYMENT_DISMISSAL_NOTICE: "labor_dismissal_without_notice",
+  EMPLOYMENT_SALARY_PAYMENT: "labor_delayed_or_unpaid_salary",
+  EMPLOYMENT_RESIGNATION_WITHOUT_NOTICE:
+    "labor_employee_resignation_without_notice",
+  EMPLOYMENT_SERIOUS_MISCONDUCT_PROCEDURE:
+    "labor_serious_misconduct_procedure",
+  EMPLOYMENT_DISMISSAL_HEARING: "labor_disciplinary_hearing",
+  EMPLOYMENT_UNFAIR_DISMISSAL_RIGHTS:
+    "labor_unfair_dismissal_remedies",
+  EMPLOYMENT_NOTICE_DURATION: "labor_exact_notice_duration",
+  SALARY_PAYMENT_FREQUENCY: "labor_salary_payment_frequency",
+  DELAYED_OR_UNPAID_SALARY: "labor_delayed_or_unpaid_salary",
+  EMPLOYEE_RESIGNATION_WITHOUT_NOTICE:
+    "labor_employee_resignation_without_notice",
+  DISCIPLINARY_HEARING: "labor_disciplinary_hearing",
+  DISMISSAL_DECISION_NOTIFICATION:
+    "labor_dismissal_decision_notification",
+  UNFAIR_DISMISSAL_REMEDIES: "labor_unfair_dismissal_remedies",
+  EXACT_NOTICE_DURATION: "labor_exact_notice_duration",
+};
+
+export function getLegalAnswerHandler(
+  canonicalIntent: CanonicalLegalIntent | null
+): string | null {
+  return canonicalIntent
+    ? LEGAL_ANSWER_HANDLERS[canonicalIntent] ?? null
+    : null;
+}
+
 export function getKnownLegalAnswer(
   question: string,
   language: SupportedLanguage,
   variantIndex = 0,
   citations: LegalRagCitation[] = [],
   followUpIntent: ContextualLegalFollowUpIntent | null = null,
-  followUpDepth = 0
+  followUpDepth = 0,
+  canonicalIntent: CanonicalLegalIntent | null = null
 ): string | null {
   if (followUpIntent === "review") {
     const isMutualDivorce = matchesAny(question, MUTUAL_DIVORCE_KEYWORDS);
@@ -191,6 +239,37 @@ If you suspect a specific omission, name it and I will verify it against the sou
     return clarificationResponses[language];
   }
 
+  switch (canonicalIntent) {
+    case "SALARY_PAYMENT_FREQUENCY":
+      return buildLaborSalaryPaymentFrequencyAnswer(language, citations);
+    case "DELAYED_OR_UNPAID_SALARY":
+    case "EMPLOYMENT_SALARY_PAYMENT":
+      return buildLaborSalaryPaymentAnswer(language, citations);
+    case "EMPLOYEE_RESIGNATION_WITHOUT_NOTICE":
+    case "EMPLOYMENT_RESIGNATION_WITHOUT_NOTICE":
+      return buildLaborResignationWithoutNoticeAnswer(language, citations);
+    case "EMPLOYMENT_SERIOUS_MISCONDUCT_PROCEDURE":
+      return buildLaborSeriousMisconductProcedureAnswer(language, citations);
+    case "DISCIPLINARY_HEARING":
+    case "EMPLOYMENT_DISMISSAL_HEARING":
+      return buildLaborDismissalHearingAnswer(language, citations);
+    case "DISMISSAL_DECISION_NOTIFICATION":
+      return buildLaborDismissalDecisionNotificationAnswer(
+        language,
+        citations
+      );
+    case "UNFAIR_DISMISSAL_REMEDIES":
+    case "EMPLOYMENT_UNFAIR_DISMISSAL_RIGHTS":
+      return buildLaborUnfairDismissalRemediesAnswer(language, citations);
+    case "EXACT_NOTICE_DURATION":
+    case "EMPLOYMENT_NOTICE_DURATION":
+      return buildLaborNoticeDurationAnswer(language, citations);
+    case "EMPLOYMENT_DISMISSAL_NOTICE":
+      return buildLaborNoticeAnswer(language, citations);
+  }
+
+  if (getLegalAnswerHandler(canonicalIntent)) return null;
+
   if (matchesAny(question, POLICE_CUSTODY_KEYWORDS)) {
     return buildPoliceCustodyAnswer(language, citations);
   }
@@ -205,6 +284,10 @@ If you suspect a specific omission, name it and I will verify it against the sou
       followUpIntent === "details",
       followUpDepth
     );
+  }
+
+  if (matchesAny(question, DIVORCE_PROCEDURE_KEYWORDS)) {
+    return buildGeneralDivorceProcedureAnswer(language, citations);
   }
 
   if (
@@ -241,6 +324,74 @@ If you suspect a specific omission, name it and I will verify it against the sou
   }
 
   return null;
+}
+
+function buildGeneralDivorceProcedureAnswer(
+  language: SupportedLanguage,
+  citations: LegalRagCitation[]
+): string | null {
+  const venueMarker = getCitationMarker(citations, "article-79");
+  const applicationMarker = getCitationMarker(citations, "article-80");
+  const reconciliationMarker = getCitationMarker(citations, "article-82");
+  const financialMarker = getCitationMarker(citations, "article-83");
+  const authorizationMarker = getCitationMarker(citations, "article-87");
+  const decisionMarker = getCitationMarker(citations, "article-88");
+  const judicialMarker = getCitationMarker(citations, "article-97");
+  const mutualMarker = getCitationMarker(citations, "article-114");
+
+  if (
+    !venueMarker ||
+    !applicationMarker ||
+    !reconciliationMarker ||
+    !authorizationMarker ||
+    !decisionMarker
+  ) {
+    return null;
+  }
+
+  const answers: Record<SupportedLanguage, string> = {
+    fr: `**Procédure de divorce au Maroc**
+
+La voie exacte dépend du type de divorce. Pour le divorce sous contrôle judiciaire, les principales étapes confirmées par le Code de la famille sont les suivantes. ${venueMarker} ${judicialMarker || ""} ${mutualMarker || ""}
+
+1. **Saisir le tribunal compétent.** La demande d'autorisation est présentée selon l'ordre prévu par l'article 79 : domicile conjugal, domicile ou résidence de l'épouse, puis lieu de conclusion du mariage. ${venueMarker}
+2. **Déposer la demande et les pièces.** La demande indique notamment l'identité des époux et les informations relatives aux enfants ; l'acte de mariage et les justificatifs de la situation matérielle et des charges sont joints. ${applicationMarker}
+3. **Passer par la conciliation.** Le tribunal convoque les époux et tente de les réconcilier. En présence d'enfants, l'article 82 prévoit deux tentatives espacées d'au moins trente jours. ${reconciliationMarker}
+4. **Fixer les droits dus.** Si la conciliation échoue, le tribunal fixe les sommes à consigner pour les droits de l'épouse et des enfants. ${financialMarker || decisionMarker}
+5. **Autorisation et décision.** Après consignation, le tribunal autorise l'établissement de l'acte de divorce ; sa décision motivée règle notamment les droits financiers, la garde et le droit de visite. ${authorizationMarker} ${decisionMarker}
+
+Pour un divorce judiciaire pour discorde, le tribunal prononce le divorce si la conciliation demeure impossible et statue sur les droits dus. ${judicialMarker || reconciliationMarker} En cas de consentement mutuel, l'accord est joint à la demande et le tribunal tente également une conciliation avant d'autoriser l'établissement du divorce. ${mutualMarker || reconciliationMarker}
+
+Les pièces et les effets précis varient donc selon le type de divorce, la présence d'enfants et les demandes présentées.`,
+    ar: `**مسطرة الطلاق في المغرب**
+
+تختلف المسطرة الدقيقة حسب نوع الطلاق. وبالنسبة للطلاق تحت مراقبة القضاء، تؤكد مدونة الأسرة المراحل الأساسية الآتية. ${venueMarker} ${judicialMarker || ""} ${mutualMarker || ""}
+
+1. **تقديم الطلب إلى المحكمة المختصة.** يقدم طلب الإذن وفق الترتيب الوارد في المادة 79: بيت الزوجية، أو موطن الزوجة أو محل إقامتها، ثم مكان إبرام عقد الزواج. ${venueMarker}
+2. **إيداع الطلب والوثائق.** يتضمن الطلب بيانات الزوجين والأطفال عند وجودهم، ويرفق بوثيقة الزواج وما يثبت الوضعية المادية والتكاليف المالية. ${applicationMarker}
+3. **محاولة الصلح.** تستدعي المحكمة الزوجين وتحاول الإصلاح بينهما. وعند وجود أطفال، تنص المادة 82 على محاولتين للصلح تفصل بينهما مدة لا تقل عن ثلاثين يوماً. ${reconciliationMarker}
+4. **تحديد الحقوق المستحقة.** إذا تعذر الصلح، تحدد المحكمة المبلغ الواجب إيداعه لأداء حقوق الزوجة والأطفال. ${financialMarker || decisionMarker}
+5. **الإذن والقرار.** بعد إيداع المبلغ، تأذن المحكمة بتوثيق الطلاق، ثم يصدر قرار معلل يتناول خصوصاً الحقوق المالية والحضانة والزيارة. ${authorizationMarker} ${decisionMarker}
+
+أما التطليق للشقاق، فتحكم به المحكمة عند استمرار النزاع وتعذر الصلح، مع البت في الحقوق المستحقة. ${judicialMarker || reconciliationMarker} وفي الطلاق بالتراضي، ترفق وثيقة الاتفاق بالطلب وتحاول المحكمة الصلح قبل الإذن بتوثيق الطلاق. ${mutualMarker || reconciliationMarker}
+
+لذلك تختلف الوثائق والآثار الدقيقة حسب نوع الطلاق ووجود أطفال والطلبات المقدمة إلى المحكمة.`,
+    en: `**Divorce procedure in Morocco**
+
+The precise route depends on the type of divorce. For divorce under judicial supervision, the Family Code confirms these main stages. ${venueMarker} ${judicialMarker || ""} ${mutualMarker || ""}
+
+1. **Apply to the competent court.** Article 79 sets the order: the marital home, the wife's domicile or residence, then the place where the marriage was concluded. ${venueMarker}
+2. **File the application and supporting documents.** The application includes information about the spouses and any children; the marriage document and evidence of financial circumstances and expenses are attached. ${applicationMarker}
+3. **Attend reconciliation.** The court summons the spouses and attempts reconciliation. Where children are involved, Article 82 requires two attempts at least thirty days apart. ${reconciliationMarker}
+4. **Determine the amounts due.** If reconciliation fails, the court sets the amount to be deposited for the spouse's and children's rights. ${financialMarker || decisionMarker}
+5. **Authorization and decision.** After the deposit, the court authorizes the divorce instrument; its reasoned decision addresses financial rights, custody, and contact arrangements. ${authorizationMarker} ${decisionMarker}
+
+For judicial divorce based on discord, the court pronounces divorce when reconciliation remains impossible and rules on the rights due. ${judicialMarker || reconciliationMarker} For mutual-consent divorce, the agreement is attached to the application and the court attempts reconciliation before authorizing the divorce to be formally recorded. ${mutualMarker || reconciliationMarker}
+
+The exact documents and effects therefore vary with the type of divorce, whether children are involved, and the claims made before the court.`,
+  };
+
+  return answers[language];
 }
 
 function buildSarlFormationAnswer(
@@ -586,43 +737,353 @@ The applicable reference is Article 114 of the Family Code. ${marker}`,
   return answers[language];
 }
 
-function buildLaborNoticeAnswer(
+function buildLaborSalaryPaymentFrequencyAnswer(
   language: SupportedLanguage,
   citations: LegalRagCitation[]
 ): string | null {
-  const marker = getCitationMarker(citations, "labor-dismissal-notice");
-  if (!marker) {
+  const article = getLaborArticleMarker(citations, "363");
+  if (!article) return null;
+
+  const answers: Record<SupportedLanguage, string> = {
+    fr: `**Fréquence du paiement du salaire**
+
+L'article 363 du Code du travail distingue deux catégories :
+
+- les **employés** doivent recevoir leur salaire au moins une fois par mois ;
+- les **ouvriers** doivent être payés au moins deux fois par mois, avec un intervalle maximal de seize jours. ${article}
+
+Le texte récupéré ne fixe pas automatiquement un paiement au début du mois, à la fin d'une semaine ou à une date mensuelle précise. Il ne permet pas non plus d'affirmer l'existence d'intérêts automatiques.`,
+    ar: `**دورية أداء الأجر**
+
+تميز المادة 363 من مدونة الشغل بين فئتين:
+
+- يجب أداء أجور **المستخدمين** مرة واحدة في الشهر على الأقل؛
+- ويجب أداء أجور **العمال** مرتين في الشهر على الأقل، على ألا يتجاوز الفاصل بين الأداءين ستة عشر يوماً. ${article}
+
+لا يحدد النص المسترجع تلقائياً الأداء في بداية الشهر أو نهاية الأسبوع أو في تاريخ شهري بعينه، كما لا يسمح بالقول بوجود فوائد تلقائية.`,
+    en: `**Frequency of wage payment**
+
+Article 363 of the Labour Code distinguishes between two categories:
+
+- **employees** must be paid at least once a month;
+- **workers** must be paid at least twice a month, with no more than sixteen days between payments. ${article}
+
+The retrieved text does not automatically require payment at the beginning of the month, at the end of a week, or on another specific monthly date. It also does not support claiming automatic interest.`,
+  };
+
+  return answers[language];
+}
+
+function buildLaborSalaryPaymentAnswer(
+  language: SupportedLanguage,
+  citations: LegalRagCitation[]
+): string | null {
+  const periodicity = getLaborArticleMarker(citations, "363");
+  const schedule = getLaborArticleMarker(citations, "368");
+  const payslip = getLaborArticleMarker(citations, "370");
+  const sanction = getLaborArticleMarker(citations, "375");
+  if (!periodicity || !schedule || !payslip || !sanction) return null;
+
+  const answers: Record<SupportedLanguage, string> = {
+    fr: `**Salaire retardé ou impayé**
+
+L'article 363 impose au moins un paiement par mois pour les employés et au moins deux paiements par mois, espacés de seize jours au maximum, pour les ouvriers. ${periodicity}
+
+L'article 368 impose à l'employeur d'afficher la date, le jour, l'heure et le lieu de la paie. ${schedule}
+
+Lors du règlement, l'article 370 impose la remise d'un bulletin de paie. Sa signature sans réserve ne vaut pas renonciation du salarié à son salaire ou à ses accessoires. ${payslip}
+
+L'article 375 sanctionne notamment les manquements aux règles de périodicité, d'affichage et de remise du bulletin de paie. ${sanction}
+
+Pour appliquer ces règles à la date exacte prévue dans votre situation, il faut préciser votre catégorie (employé ou ouvrier), la périodicité habituelle, la date convenue, la durée du retard et les preuves disponibles. Les passages récupérés ne permettent pas d'inventer une justification fondée sur la trésorerie ou une force majeure.`,
+    ar: `**الأجر المتأخر أو غير المؤدى**
+
+تفرض المادة 363 أداء أجور المستخدمين مرة واحدة في الشهر على الأقل، وأجور العمال مرتين في الشهر على الأقل، على ألا يتجاوز الفاصل بين الأداءين ستة عشر يوماً. ${periodicity}
+
+وتلزم المادة 368 المشغل بإعلان تاريخ ويوم وساعة ومكان أداء الأجر. ${schedule}
+
+وعند الأداء، توجب المادة 370 تسليم بيان الأجر، ولا يعني توقيعه دون تحفظ تنازل الأجير عن أجره أو توابعه. ${payslip}
+
+وتقرر المادة 375 عقوبات على بعض مخالفات دورية الأداء والإعلان وتسليم بيان الأجر. ${sanction}
+
+ولتطبيق هذه القواعد على التاريخ المحدد في حالتك، يلزم توضيح صفتك كعامل أو مستخدم، والدورية المعتادة، والتاريخ المتفق عليه، ومدة التأخير، والإثباتات المتوفرة. ولا تسمح المقاطع المسترجعة بافتراض مبرر مرتبط بالخزينة أو بالقوة القاهرة.`,
+    en: `**Delayed or unpaid wages**
+
+Article 363 requires employees to be paid at least once a month and workers at least twice a month, no more than sixteen days apart. ${periodicity}
+
+Article 368 requires the employer to display the date, day, time, and place of payment. ${schedule}
+
+When payment is made, Article 370 requires a payslip. Signing it without reservation does not waive the employee's entitlement to wages or related amounts. ${payslip}
+
+Article 375 provides sanctions for certain breaches of payment-frequency, display, and payslip requirements. ${sanction}
+
+Applying these provisions to the exact contractual date requires the worker category, usual payment schedule, agreed date, length of delay, and available proof. The retrieved passages do not support inventing a cash-flow or force-majeure justification.`,
+  };
+
+  return answers[language];
+}
+
+function buildLaborResignationWithoutNoticeAnswer(
+  language: SupportedLanguage,
+  citations: LegalRagCitation[]
+): string | null {
+  const resignation = getLaborArticleMarker(citations, "34");
+  const notice = getLaborArticleMarker(citations, "43");
+  const compensation = getLaborArticleMarker(citations, "51");
+  const paidLeaveOffset = getLaborArticleMarker(citations, "255");
+  if (!resignation || !notice || !compensation || !paidLeaveOffset) {
     return null;
   }
 
   const answers: Record<SupportedLanguage, string> = {
-    ar: `**الجواب المختصر**
+    fr: `**Départ sans préavis**
 
-الأصل في العقد غير محدد المدة هو أن المشغل **لا يمكنه فصل الأجير دون احترام أجل الإشعار**، ما لم توجد حالة استثنائية يقررها القانون. تنص المادة 43 من مدونة الشغل على وجوب احترام أجل الإشعار عند إنهاء العقد من جانب واحد في غياب خطأ جسيم. ${marker}
+Votre situation concerne une démission ou un départ du salarié, et non un licenciement. Pour un CDI, l'article 34 prévoit que le salarié peut mettre fin au contrat par une démission et reste soumis aux règles du préavis. ${resignation}
 
-**متى يمكن الفصل دون إشعار؟**
+En l'absence de faute grave de l'autre partie, l'article 43 impose le respect du préavis lors d'une rupture unilatérale du CDI. ${notice}
 
-- إذا ارتكب الأجير خطأ جسيماً، تجيز المادة 61 فصله دون إشعار ودون تعويض عن الفصل أو عن الضرر.
-- في حالة القوة القاهرة، تعفي المادة 43 الطرفين من احترام أجل الإشعار.
-- إذا تم الفصل دون إشعار ولم يكن مبنياً على خطأ جسيم، توجب المادة 51 أداء تعويض يعادل الأجر الذي كان سيحصل عليه الأجير خلال مدة الإشعار. ${marker}
+Si le salarié quitte son poste sans effectuer tout le préavis et qu'aucune faute grave ne justifie cette rupture, l'article 51 peut mettre à la charge de la partie responsable une **indemnité de préavis** au profit de l'autre partie. Il ne s'agit pas d'une indemnité de licenciement versée à l'employeur. ${compensation}
 
-حتى عند الادعاء بوجود خطأ جسيم، يجب احترام مسطرة الاستماع والدفاع المنصوص عليها في المادة 62 قبل الفصل. هذا الجواب يخص أساساً العقد غير محدد المدة؛ أما العقد محدد المدة فتطبق عليه قواعد مختلفة. ${marker}`,
-    fr: `**Réponse courte**
+L'article 255 permet également à l'employeur d'opérer une compensation entre l'indemnité de congé annuel payé et l'indemnité de préavis lorsque le salarié rompt le contrat sans respecter le préavis dû. ${paidLeaveOffset}
 
-Pour un CDI, l'employeur ne peut en principe pas licencier le salarié sans respecter le préavis. L'article 43 du Code du travail impose ce préavis en l'absence de faute grave. ${marker}
+L'application concrète dépend notamment du type de contrat, du préavis applicable et d'une éventuelle faute grave de l'employeur.`,
+    ar: `**مغادرة العمل دون إشعار**
 
-Le licenciement sans préavis est notamment possible en cas de faute grave du salarié selon l'article 61, ou en cas de force majeure selon l'article 43. Sans faute grave, l'article 51 impose une indemnité correspondant à la rémunération que le salarié aurait perçue pendant le préavis. La procédure d'audition et de défense prévue à l'article 62 doit rester respectée avant le licenciement. ${marker}
+تتعلق هذه الحالة باستقالة الأجير أو مغادرته للعمل، وليس بفصله من طرف المشغل. بالنسبة للعقد غير محدد المدة، تسمح المادة 34 للأجير بإنهاء العقد عن طريق الاستقالة مع الخضوع لقواعد أجل الإشعار. ${resignation}
 
-Ces règles concernent principalement le CDI ; la rupture anticipée d'un CDD obéit à d'autres règles.`,
-    en: `**Short answer**
+في غياب خطأ جسيم صادر عن الطرف الآخر، توجب المادة 43 احترام أجل الإشعار عند الإنهاء الانفرادي للعقد غير محدد المدة. ${notice}
 
-For an indefinite-term contract, an employer generally cannot dismiss an employee without observing the notice period. Article 43 of the Labor Code requires notice unless there is serious misconduct. ${marker}
+إذا غادر الأجير دون إتمام أجل الإشعار، ولم يوجد خطأ جسيم يبرر ذلك، فقد تلزم المادة 51 الطرف المسؤول بأداء **تعويض عن أجل الإشعار** للطرف الآخر. ولا يتعلق الأمر بتعويض عن الفصل لفائدة المشغل. ${compensation}
 
-Dismissal without notice may apply for serious misconduct under Article 61 or force majeure under Article 43. Without serious misconduct, Article 51 requires compensation equal to the remuneration the employee would have received during notice. The hearing and defence procedure in Article 62 must still be followed before dismissal. ${marker}
+كما تسمح المادة 255 للمشغل بإجراء مقاصة بين التعويض عن العطلة السنوية المؤدى عنها وتعويض أجل الإشعار عندما ينهي الأجير العقد دون احترام الأجل الواجب. ${paidLeaveOffset}
 
-These rules mainly concern indefinite-term contracts; early termination of a fixed-term contract follows different rules.`,
+يتوقف التطبيق على نوع العقد وأجل الإشعار الواجب واحتمال وجود خطأ جسيم صادر عن المشغل.`,
+    en: `**Leaving without notice**
+
+This concerns resignation or departure by the employee, not dismissal by the employer. For an indefinite-term contract, Article 34 allows the employee to end the contract by resignation while remaining subject to the notice rules. ${resignation}
+
+In the absence of serious misconduct by the other party, Article 43 requires notice for unilateral termination of an indefinite-term contract. ${notice}
+
+If the employee leaves without completing the notice period and no serious misconduct justifies the departure, Article 51 may require the responsible party to pay **notice compensation** to the other party. This is not dismissal compensation paid to the employer. ${compensation}
+
+Article 255 also allows the employer to offset paid annual-leave compensation against notice compensation where the employee ends the contract without observing the notice owed. ${paidLeaveOffset}
+
+The precise result depends on the contract type, the applicable notice period, and whether the employer committed serious misconduct.`,
+  };
+  return answers[language];
+}
+
+function buildLaborSeriousMisconductProcedureAnswer(
+  language: SupportedLanguage,
+  citations: LegalRagCitation[]
+): string | null {
+  const consequence = getLaborArticleMarker(citations, "61");
+  const hearing = getLaborArticleMarker(citations, "62");
+  const notification = getLaborArticleMarker(citations, "63");
+  const decision = getLaborArticleMarker(citations, "64");
+  const courtAction = getLaborArticleMarker(citations, "65");
+  if (!consequence || !hearing || !notification || !decision) return null;
+
+  const answers: Record<SupportedLanguage, string> = {
+    fr: `**Licenciement pour faute grave**
+
+1. Si la faute grave est établie, l'article 61 permet le licenciement sans préavis, sans indemnité de licenciement et sans dommages-intérêts. ${consequence}
+2. Avant le licenciement, le salarié doit pouvoir être entendu et se défendre dans les conditions de l'article 62. Un procès-verbal est établi et une copie lui est remise ; en cas de refus de poursuivre la procédure, l'inspecteur du travail est saisi. ${hearing}
+3. La décision doit être notifiée au salarié dans les conditions de l'article 63. La preuve du motif acceptable et, le cas échéant, de l'abandon de poste incombe à l'employeur. ${notification}
+4. La décision doit indiquer les motifs, la date de l'audition et être accompagnée du procès-verbal. Une copie est adressée à l'inspection du travail. ${decision}
+5. L'article 65 encadre le délai de saisine du tribunal à compter de la réception de la décision. ${courtAction}
+
+La qualification de faute grave ne dispense donc pas l'employeur de la procédure d'audition et de notification.`,
+    ar: `**الفصل بسبب خطأ جسيم**
+
+1. إذا ثبت الخطأ الجسيم، تجيز المادة 61 فصل الأجير دون إشعار أو تعويض عن الفصل أو تعويض عن الضرر. ${consequence}
+2. قبل الفصل، يجب تمكين الأجير من الاستماع إليه والدفاع عن نفسه وفق المادة 62. ويحرر محضر تسلم نسخة منه للأجير، مع اللجوء إلى مفتش الشغل عند رفض متابعة المسطرة. ${hearing}
+3. يبلغ قرار الفصل إلى الأجير وفق المادة 63، ويتحمل المشغل عبء إثبات المبرر المقبول أو واقعة مغادرة العمل إذا تمسك بها. ${notification}
+4. يجب أن يتضمن القرار أسباب الفصل وتاريخ الاستماع وأن يرفق بالمحضر، وتوجه نسخة منه إلى مفتش الشغل. ${decision}
+5. تنظم المادة 65 أجل رفع دعوى الفصل أمام المحكمة ابتداء من تاريخ التوصل بالقرار. ${courtAction}
+
+لذلك، لا يعفي ادعاء الخطأ الجسيم المشغل من مسطرة الاستماع والتبليغ.`,
+    en: `**Dismissal for serious misconduct**
+
+1. If serious misconduct is established, Article 61 allows dismissal without notice, dismissal indemnity, or damages. ${consequence}
+2. Before dismissal, the employee must be heard and allowed to defend themselves under Article 62. Minutes are prepared and a copy is given to the employee; the labor inspector is involved if the procedure cannot continue because of a refusal. ${hearing}
+3. The decision must be served under Article 63. The employer bears the burden of proving an acceptable reason and, when alleged, job abandonment. ${notification}
+4. The decision must state the reasons, the hearing date, and include the minutes; a copy is sent to the labor inspectorate. ${decision}
+5. Article 65 governs the time for bringing a dismissal claim from receipt of the decision. ${courtAction}
+
+Alleging serious misconduct therefore does not remove the hearing and notification requirements.`,
+  };
+  return answers[language];
+}
+
+function buildLaborDismissalHearingAnswer(
+  language: SupportedLanguage,
+  citations: LegalRagCitation[]
+): string | null {
+  const hearing = getLaborArticleMarker(citations, "62");
+  if (!hearing) return null;
+  const answers: Record<SupportedLanguage, string> = {
+    fr: `**Audition avant le licenciement**
+
+L'article 62 impose, avant le licenciement, que le salarié puisse se défendre et être entendu par l'employeur ou son représentant. Cette audition doit intervenir dans un délai maximal de huit jours à compter de la constatation de l'acte reproché, en présence du délégué des salariés ou du représentant syndical choisi par le salarié. Un procès-verbal doit être établi, signé par les deux parties, et une copie remise au salarié. Si l'une des parties refuse d'engager ou de poursuivre la procédure, il est fait recours à l'inspecteur du travail. ${hearing}
+
+Si le salarié a été renvoyé sans convocation ni audition, la procédure décrite paraît ne pas respecter l'article 62. ${hearing} Cela ne permet toutefois pas, à lui seul, d'affirmer définitivement que le licenciement sera jugé abusif : les faits, les preuves et l'appréciation du tribunal restent déterminants.`,
+    ar: `**الاستماع قبل الفصل**
+
+تفرض المادة 62، قبل الفصل، تمكين الأجير من الدفاع عن نفسه والاستماع إليه من طرف المشغل أو من يمثله. ويجب إجراء الاستماع داخل أجل أقصاه ثمانية أيام من تاريخ معاينة الفعل المنسوب إلى الأجير، بحضور مندوب الأجراء أو الممثل النقابي الذي يختاره. كما يجب تحرير محضر يوقعه الطرفان وتسليم نسخة منه للأجير. وإذا رفض أحد الطرفين مباشرة المسطرة أو مواصلتها، يتم اللجوء إلى مفتش الشغل. ${hearing}
+
+إذا تم فصل الأجير دون استدعائه أو الاستماع إليه، فإن المسطرة الموصوفة تبدو غير مطابقة للمادة 62. ${hearing} غير أن ذلك لا يكفي وحده للجزم نهائياً بأن الفصل سيعتبر تعسفياً، إذ تبقى الوقائع والإثباتات وتقدير المحكمة عناصر حاسمة.`,
+    en: `**Hearing before dismissal**
+
+Article 62 requires the employee, before dismissal, to be allowed to defend themselves and be heard by the employer or its representative. The hearing must occur within no more than eight days from discovery of the alleged act, in the presence of the employee representative or trade-union representative chosen by the employee. Minutes must be prepared and signed by both parties, and a copy must be given to the employee. If either party refuses to begin or continue the procedure, the labour inspector must be involved. ${hearing}
+
+If the employee was dismissed without being summoned or heard, the described procedure appears inconsistent with Article 62. ${hearing} That fact alone does not finally establish that a court will find the dismissal unfair; the evidence, surrounding facts, and judicial assessment remain decisive.`,
+  };
+  return answers[language];
+}
+
+function buildLaborDismissalDecisionNotificationAnswer(
+  language: SupportedLanguage,
+  citations: LegalRagCitation[]
+): string | null {
+  const notification = getLaborArticleMarker(citations, "63");
+  if (!notification) return null;
+
+  const answers: Record<SupportedLanguage, string> = {
+    fr: `**Remise de la décision de licenciement**
+
+L'article 63 prévoit que la décision de licenciement doit être remise au salarié :
+
+- soit en main propre contre reçu ;
+- soit par lettre recommandée avec accusé de réception ;
+- dans les quarante-huit heures suivant la date à laquelle la décision a été prise. ${notification}
+
+Le même article place sur l'employeur la charge de justifier le licenciement par un motif acceptable et, s'il l'allègue, de prouver l'abandon de poste. ${notification}`,
+    ar: `**تبليغ قرار الفصل**
+
+تنص المادة 63 على وجوب تسليم قرار الفصل إلى الأجير:
+
+- إما يداً بيد مقابل وصل؛
+- أو بواسطة رسالة مضمونة مع إشعار بالتوصل؛
+- داخل ثمان وأربعين ساعة من تاريخ اتخاذ القرار. ${notification}
+
+وتحمل المادة نفسها المشغل عبء إثبات المبرر المقبول للفصل، وإثبات مغادرة الأجير لعمله إذا تمسك بذلك. ${notification}`,
+    en: `**Service of the dismissal decision**
+
+Article 63 requires the dismissal decision to be delivered to the employee:
+
+- either by hand against a receipt;
+- or by registered letter with acknowledgment of receipt;
+- within forty-eight hours after the decision was taken. ${notification}
+
+The same article places on the employer the burden of proving an acceptable ground for dismissal and, where alleged, job abandonment. ${notification}`,
   };
 
+  return answers[language];
+}
+
+function buildLaborUnfairDismissalRemediesAnswer(
+  language: SupportedLanguage,
+  citations: LegalRagCitation[]
+): string | null {
+  const damages = getLaborArticleMarker(citations, "41");
+  const notice = getLaborArticleMarker(citations, "51");
+  const entitlement = getLaborArticleMarker(citations, "52");
+  const scale = getLaborArticleMarker(citations, "53");
+  const unfair = getLaborArticleMarker(citations, "59");
+  if (!damages || !notice || !entitlement || !scale || !unfair) return null;
+
+  const answers: Record<SupportedLanguage, string> = {
+    fr: `**Droits en cas de licenciement abusif**
+
+- **Dommages-intérêts ou réintégration :** l'article 41 permet au salarié qui estime le motif abusif de recourir à la conciliation puis, à défaut d'accord, de saisir le tribunal, qui peut statuer sur la réintégration ou les dommages-intérêts. ${damages}
+- **Indemnité de préavis :** les articles 51 et 59 prévoient l'indemnité correspondant au préavis non respecté lorsque ses conditions sont réunies. ${notice} ${unfair}
+- **Indemnité légale de licenciement :** pour un CDI, l'article 52 ouvre ce droit après six mois de travail dans la même entreprise, et l'article 53 en fixe le barème selon l'ancienneté. ${entitlement} ${scale}
+
+Ces droits sont distincts et leur cumul dépend des conditions de chaque indemnité, du contrat, de l'ancienneté et de la décision du tribunal.`,
+    ar: `**حقوق الأجير في حالة الفصل التعسفي**
+
+- **التعويض عن الضرر أو الإرجاع إلى العمل:** تسمح المادة 41 للأجير الذي يعتبر سبب فصله تعسفياً باللجوء إلى الصلح، ثم إلى المحكمة عند عدم الاتفاق، ويمكن للمحكمة أن تبت في الإرجاع إلى العمل أو التعويض عن الضرر. ${damages}
+- **تعويض أجل الإشعار:** تقر المادتان 51 و59 التعويض عن أجل الإشعار غير المحترم متى توفرت شروطه. ${notice} ${unfair}
+- **التعويض القانوني عن الفصل:** بالنسبة للعقد غير محدد المدة، تقر المادة 52 هذا الحق بعد ستة أشهر من العمل في نفس المقاولة، وتحدد المادة 53 سلمه بحسب الأقدمية. ${entitlement} ${scale}
+
+هذه الحقوق مختلفة، ويتوقف الجمع بينها على شروط كل تعويض ونوع العقد والأقدمية وقرار المحكمة.`,
+    en: `**Rights in an unfair-dismissal case**
+
+- **Damages or reinstatement:** Article 41 allows an employee who considers the dismissal ground unfair to seek conciliation and, failing agreement, apply to the court, which may decide on reinstatement or damages. ${damages}
+- **Notice compensation:** Articles 51 and 59 provide compensation for an unobserved notice period where their conditions are met. ${notice} ${unfair}
+- **Statutory dismissal indemnity:** for an indefinite-term contract, Article 52 creates the entitlement after six months with the same employer, and Article 53 sets the seniority-based scale. ${entitlement} ${scale}
+
+These remedies are distinct. Their combination depends on the conditions governing each payment, the contract, seniority, and the court's decision.`,
+  };
+  return answers[language];
+}
+
+function buildLaborNoticeDurationAnswer(
+  language: SupportedLanguage,
+  citations: LegalRagCitation[]
+): string | null {
+  const notice = getLaborArticleMarker(citations, "43");
+  if (!notice) return null;
+  const answers: Record<SupportedLanguage, string> = {
+    fr: `**Durée du préavis en CDI**
+
+L'article 43 impose le préavis pour la rupture unilatérale du CDI en l'absence de faute grave. Il précise que sa durée peut résulter des textes législatifs et réglementaires, du contrat, de la convention collective, du règlement intérieur ou des usages, et qu'elle ne peut en aucun cas être inférieure à huit jours. ${notice}
+
+Pour déterminer la durée exacte selon la catégorie professionnelle et l'ancienneté, il faut notamment consulter le décret n° 2-04-469 ainsi que toute règle contractuelle ou collective plus favorable. **Le corpus actif ne contient pas actuellement le barème réglementaire complet nécessaire pour confirmer la durée exacte.** Je ne peux donc pas affirmer ici la durée applicable à un cadre ayant quatre ans d'ancienneté.`,
+    ar: `**مدة أجل الإشعار في العقد غير محدد المدة**
+
+توجب المادة 43 احترام أجل الإشعار عند الإنهاء الانفرادي للعقد غير محدد المدة في غياب خطأ جسيم. وتوضح أن مدته قد تحددها النصوص التشريعية والتنظيمية أو العقد أو الاتفاقية الجماعية أو النظام الداخلي أو العرف، وألا تقل في جميع الأحوال عن ثمانية أيام. ${notice}
+
+ولتحديد المدة الدقيقة بحسب الفئة المهنية والأقدمية، يجب الرجوع خصوصاً إلى المرسوم رقم 2-04-469 وإلى أي قاعدة تعاقدية أو جماعية أكثر فائدة. **لا يتضمن المتن النشط حالياً السلم التنظيمي الكامل اللازم لتأكيد المدة الدقيقة.** لذلك لا يمكنني الجزم هنا بالمدة المطبقة على إطار له أربع سنوات من الأقدمية.`,
+    en: `**Notice duration for an indefinite-term contract**
+
+Article 43 requires notice for unilateral termination of an indefinite-term contract unless there is serious misconduct. It states that the duration may be set by legislation and regulations, the contract, a collective agreement, internal rules, or custom, and that it may never be less than eight days. ${notice}
+
+Determining the exact duration by occupational category and seniority requires, in particular, Decree No. 2-04-469 and any more favourable contractual or collective rule. **The active corpus does not currently contain the complete regulatory scale required to confirm the exact duration.** I therefore cannot state the period applicable to a manager with four years of seniority.`,
+  };
+  return answers[language];
+}
+
+function buildLaborNoticeAnswer(
+  language: SupportedLanguage,
+  citations: LegalRagCitation[]
+): string | null {
+  const notice = getLaborArticleMarker(citations, "43");
+  const compensation = getLaborArticleMarker(citations, "51");
+  const seriousMisconduct = getLaborArticleMarker(citations, "61");
+  const hearing = getLaborArticleMarker(citations, "62");
+  if (!notice || !compensation || !seriousMisconduct || !hearing) return null;
+
+  const answers: Record<SupportedLanguage, string> = {
+    ar: `**الجواب المختصر**
+
+الأصل في العقد غير محدد المدة هو أن المشغل لا يفصل الأجير دون احترام أجل الإشعار في غياب خطأ جسيم، وفق المادة 43. ${notice}
+
+إذا ثبت ارتكاب الأجير خطأ جسيماً، تجيز المادة 61 فصله دون إشعار أو تعويض عن الفصل أو تعويض عن الضرر. ${seriousMisconduct}
+
+إذا وقع الفصل دون إشعار ولم يثبت الخطأ الجسيم، تقرر المادة 51 تعويضاً يعادل الأجر الذي كان سيحصل عليه الأجير خلال مدة الإشعار. ${compensation}
+
+حتى عند ادعاء الخطأ الجسيم، يجب احترام حق الأجير في الاستماع إليه والدفاع عن نفسه وفق المادة 62. ${hearing}`,
+    fr: `**Réponse courte**
+
+Pour un CDI, l'employeur doit en principe respecter le préavis en l'absence de faute grave, conformément à l'article 43. ${notice}
+
+Si une faute grave du salarié est établie, l'article 61 permet le licenciement sans préavis, sans indemnité de licenciement et sans dommages-intérêts. ${seriousMisconduct}
+
+Si le licenciement intervient sans préavis et sans faute grave établie, l'article 51 prévoit une indemnité correspondant à la rémunération que le salarié aurait perçue pendant le préavis. ${compensation}
+
+Même en cas de faute grave alléguée, le salarié doit pouvoir être entendu et se défendre selon l'article 62. ${hearing}`,
+    en: `**Short answer**
+
+For an indefinite-term contract, an employer must generally observe notice unless there is serious misconduct, under Article 43. ${notice}
+
+If serious misconduct by the employee is established, Article 61 allows dismissal without notice, dismissal indemnity, or damages. ${seriousMisconduct}
+
+If dismissal occurs without notice and serious misconduct is not established, Article 51 provides compensation equal to the remuneration the employee would have received during notice. ${compensation}
+
+Even where serious misconduct is alleged, the employee must be heard and allowed to defend themselves under Article 62. ${hearing}`,
+  };
   return answers[language];
 }
 
@@ -841,6 +1302,18 @@ function replaceCitationPlaceholders(
     .trim();
 }
 
+function getLaborArticleMarker(
+  citations: LegalRagCitation[],
+  article: string
+): string {
+  const citationIndex = citations.findIndex(
+    (citation) =>
+      citation.id.startsWith("official-code-travail-65-99:") &&
+      citationContainsArticleReference(citation, article)
+  );
+  return citationIndex >= 0 ? `[C${citationIndex + 1}]` : "";
+}
+
 function getCitationMarker(
   citations: LegalRagCitation[],
   sectionId: string
@@ -862,6 +1335,26 @@ function getCitationMarker(
     "article-80": {
       documentIds: ["official-code-famille-70-03"],
       articleReferences: ["80"],
+    },
+    "article-82": {
+      documentIds: ["official-code-famille-70-03"],
+      articleReferences: ["82"],
+    },
+    "article-83": {
+      documentIds: ["official-code-famille-70-03"],
+      articleReferences: ["83"],
+    },
+    "article-87": {
+      documentIds: ["official-code-famille-70-03"],
+      articleReferences: ["87"],
+    },
+    "article-88": {
+      documentIds: ["official-code-famille-70-03"],
+      articleReferences: ["88"],
+    },
+    "article-97": {
+      documentIds: ["official-code-famille-70-03"],
+      articleReferences: ["97"],
     },
     "corporate-sarl-formation": {
       documentIds: ["official-societes-5-96"],

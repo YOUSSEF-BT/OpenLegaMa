@@ -39,7 +39,11 @@ export interface LegalOrchestrationResult {
   corpusGapReasons: string[];
   citationGate: LegalCitationGateAudit | null;
   retrievalAttempted: boolean;
-  retrievalQueries: Array<{ language: "fr" | "ar" | "en"; query: string }>;
+  retrievalQueries: Array<{
+    language: "fr" | "ar" | "en";
+    query: string;
+    exactReferenceOnly?: boolean;
+  }>;
   retrievedCitationIds: string[];
 }
 
@@ -51,7 +55,21 @@ export interface LegalCitationGateAudit {
 
 const INTENT_ARTICLE_ALLOWLIST: Partial<Record<string, string[]>> = {
   EMPLOYMENT_DISMISSAL_NOTICE: ["43", "51", "61", "62"],
+  EMPLOYMENT_SALARY_PAYMENT: ["363", "368", "369", "370", "371", "375"],
+  EMPLOYMENT_RESIGNATION_WITHOUT_NOTICE: ["34", "43", "51"],
+  EMPLOYMENT_SERIOUS_MISCONDUCT_PROCEDURE: ["61", "62", "63", "64", "65"],
+  EMPLOYMENT_DISMISSAL_HEARING: ["62"],
+  EMPLOYMENT_UNFAIR_DISMISSAL_RIGHTS: ["41", "51", "52", "53", "59", "62", "63", "65"],
+  EMPLOYMENT_NOTICE_DURATION: ["43"],
+  SALARY_PAYMENT_FREQUENCY: ["363"],
+  DELAYED_OR_UNPAID_SALARY: ["363", "368", "370", "375"],
+  EMPLOYEE_RESIGNATION_WITHOUT_NOTICE: ["34", "43", "51", "255"],
+  DISCIPLINARY_HEARING: ["62"],
+  DISMISSAL_DECISION_NOTIFICATION: ["63"],
+  UNFAIR_DISMISSAL_REMEDIES: ["41", "51", "52", "53", "59"],
+  EXACT_NOTICE_DURATION: ["43"],
   EMPLOYMENT_DISMISSAL_CASE: ["35", "43", "51", "61", "62", "63", "64", "65"],
+  DIVORCE_PROCEDURE: ["79", "80", "82", "83", "87", "88", "97", "114"],
   PERSONAL_DATA_SHARING: ["3", "4", "5"],
 };
 
@@ -94,15 +112,146 @@ const DOMAIN_RETRIEVAL_TERMS: Record<
     ar: "الكراء التجاري قانون 49-16 الإنذار الإفراغ استرجاع المحل التعويض",
     en: "commercial lease law 49-16 notice eviction recovery premises compensation",
   },
+  family: {
+    fr: "Code de la famille divorce tribunal demande conciliation autorisation décision droits épouse enfants",
+    ar: "مدونة الأسرة الطلاق المحكمة الطلب الصلح الإذن الحكم حقوق الزوجة الأطفال",
+    en: "Family Code divorce court application reconciliation authorization decision spouse children rights",
+  },
+};
+
+const LABOR_INTENT_ARTICLE_QUERIES: Partial<
+  Record<string, ReadonlyArray<readonly [string, string]>>
+> = {
+  EMPLOYMENT_DISMISSAL_NOTICE: [
+    ["43", "rupture CDI délai préavis faute grave force majeure"],
+    ["51", "rupture sans préavis indemnité due partie responsable"],
+    ["61", "faute grave licenciement sans préavis indemnité dommages intérêts"],
+    ["62", "audition défense salarié avant licenciement"],
+  ],
+  EMPLOYMENT_SALARY_PAYMENT: [
+    ["363", "périodicité paiement salaire ouvriers employés"],
+    ["368", "affichage date jour heure lieu paye"],
+    ["369", "heure paiement salaire force majeure"],
+    ["370", "bulletin de paie preuve règlement salaire"],
+    ["371", "livre de paie employeur"],
+    ["375", "sanctions paiement salaire périodicité bulletin de paie"],
+  ],
+  EMPLOYMENT_RESIGNATION_WITHOUT_NOTICE: [
+    ["34", "démission salarié CDI délai de préavis"],
+    ["43", "rupture unilatérale CDI respect délai préavis salarié"],
+    ["51", "salarié rupture sans préavis indemnité partie responsable employeur"],
+    ["255", "salarié rupture sans préavis compensation congé annuel payé indemnité préavis"],
+  ],
+  EMPLOYMENT_SERIOUS_MISCONDUCT_PROCEDURE: [
+    ["61", "faute grave licenciement sans préavis indemnité dommages intérêts"],
+    ["62", "audition défense salarié procès verbal inspecteur travail"],
+    ["63", "notification décision licenciement preuve motif employeur"],
+    ["64", "motifs date audition procès verbal décision licenciement"],
+    ["65", "action justice licenciement délai décision"],
+  ],
+  EMPLOYMENT_DISMISSAL_HEARING: [
+    ["62", "audition défense salarié avant licenciement faute grave"],
+  ],
+  EMPLOYMENT_UNFAIR_DISMISSAL_RIGHTS: [
+    ["41", "licenciement abusif dommages intérêts conciliation"],
+    ["51", "indemnité préavis rupture sans préavis CDI"],
+    ["52", "droit indemnité licenciement CDI six mois"],
+    ["53", "barème indemnité licenciement ancienneté"],
+    ["59", "licenciement abusif dommages intérêts indemnité préavis"],
+    ["62", "audition défense salarié avant licenciement"],
+    ["63", "notification décision motif preuve employeur"],
+    ["65", "action justice licenciement délai décision"],
+  ],
+  EMPLOYMENT_NOTICE_DURATION: [
+    ["43", "durée délai préavis CDI textes réglementaires minimum huit jours"],
+  ],
+  SALARY_PAYMENT_FREQUENCY: [
+    ["363", "périodicité paiement salaire ouvriers employés seize jours mois"],
+  ],
+  DELAYED_OR_UNPAID_SALARY: [
+    ["363", "périodicité paiement salaire ouvriers employés"],
+    ["368", "affichage date jour heure lieu paie"],
+    ["370", "bulletin de paie règlement salaire"],
+    ["375", "sanctions périodicité paiement salaire bulletin de paie"],
+  ],
+  EMPLOYEE_RESIGNATION_WITHOUT_NOTICE: [
+    ["34", "démission salarié CDI délai préavis"],
+    ["43", "rupture salarié CDI respect délai préavis"],
+    ["51", "rupture sans préavis indemnité due autre partie"],
+    ["255", "compensation indemnité congé annuel payé indemnité préavis"],
+  ],
+  DISCIPLINARY_HEARING: [
+    ["62", "faute grave audition défense huit jours représentant procès verbal inspecteur travail"],
+  ],
+  DISMISSAL_DECISION_NOTIFICATION: [
+    ["63", "remise décision licenciement main propre reçu lettre recommandée accusé réception quarante huit heures"],
+  ],
+  UNFAIR_DISMISSAL_REMEDIES: [
+    ["41", "licenciement abusif dommages intérêts réintégration tribunal"],
+    ["51", "indemnité préavis rupture sans préavis CDI"],
+    ["52", "droit indemnité licenciement CDI six mois"],
+    ["53", "barème indemnité licenciement ancienneté"],
+    ["59", "licenciement abusif dommages intérêts indemnité préavis"],
+  ],
+  EXACT_NOTICE_DURATION: [
+    ["43", "durée exacte préavis CDI textes réglementaires convention contrat minimum huit jours"],
+  ],
+  EMPLOYMENT_DISMISSAL_CASE: [
+    ["35", "motifs interdits licenciement"],
+    ["43", "rupture CDI délai préavis faute grave"],
+    ["51", "rupture sans préavis indemnité"],
+    ["61", "faute grave licenciement sans préavis indemnité dommages intérêts"],
+    ["62", "audition défense salarié"],
+    ["63", "notification décision motif preuve employeur"],
+    ["64", "motifs date audition procès verbal décision"],
+    ["65", "action justice licenciement délai décision"],
+  ],
 };
 
 function buildClassicRetrievalQueries(
   decision: LegalRouteDecision,
   question: string
-): Array<{ language: "fr" | "ar" | "en"; query: string }> {
+): Array<{
+  language: "fr" | "ar" | "en";
+  query: string;
+  exactReferenceOnly?: boolean;
+}> {
   const responseLanguage = decision.responseLanguage;
   if (decision.exactReferenceRequested) {
     return [{ language: responseLanguage, query: question.trim() }];
+  }
+  if (decision.canonicalIntent === "DIVORCE_PROCEDURE") {
+    const articleQueries = [
+      ["79", "demande autorisation tribunal compétent domicile divorce"],
+      ["80", "contenu demande acte mariage situation matérielle enfants divorce"],
+      ["82", "tentative conciliation époux enfants divorce"],
+      ["83", "conciliation impossible droits épouse enfants consignation divorce"],
+      ["87", "autorisation instrumenter acte divorce adoul"],
+      ["88", "décision motivée garde visite droits épouse enfants divorce"],
+      ["97", "divorce judiciaire discorde conciliation droits"],
+      ["114", "divorce consentement mutuel accord conciliation autorisation"],
+    ] as const;
+    return articleQueries.map(([article, terms]) => ({
+      language: "fr",
+      query: `Code de la famille article ${article} ${terms}`,
+      exactReferenceOnly: true,
+    }));
+  }
+  const laborArticleQueries =
+    LABOR_INTENT_ARTICLE_QUERIES[decision.canonicalIntent];
+  if (laborArticleQueries) {
+    const exactArticleQueries = laborArticleQueries.map(([article, terms]) => ({
+      language: "fr" as const,
+      query: `Code du travail article ${article} ${terms}`,
+      exactReferenceOnly: true,
+    }));
+    const multilingualQueries = (["ar", "en"] as const).map((language) => ({
+      language,
+      query: `${decision.canonicalSearchText} ${
+        DOMAIN_RETRIEVAL_TERMS.labor[language]
+      }`.trim(),
+    }));
+    return [...exactArticleQueries, ...multilingualQueries];
   }
 
   const termsFor = (language: "fr" | "ar" | "en") =>
@@ -166,7 +315,11 @@ function buildClassicRetrievalQueries(
   );
 }
 
-function mergeRetrievalResults(results: LegalRagResult[], limit = 8): LegalRagResult {
+function mergeRetrievalResults(
+  results: LegalRagResult[],
+  limit = 8,
+  preferredResultIndexes: number[] = []
+): LegalRagResult {
   const base = results[0];
   if (!base) {
     throw new Error("legal retrieval returned no result set");
@@ -180,9 +333,18 @@ function mergeRetrievalResults(results: LegalRagResult[], limit = 8): LegalRagRe
       }
     }
   }
-  const citations = Array.from(byId.values())
-    .sort((left, right) => right.score - left.score)
-    .slice(0, limit);
+  const preferredIds = new Set<string>();
+  const preferred = preferredResultIndexes.flatMap((index) =>
+    (results[index]?.citations ?? []).filter((citation) => {
+      if (preferredIds.has(citation.id)) return false;
+      preferredIds.add(citation.id);
+      return true;
+    })
+  );
+  const remaining = Array.from(byId.values())
+    .filter((citation) => !preferredIds.has(citation.id))
+    .sort((left, right) => right.score - left.score);
+  const citations = [...preferred, ...remaining].slice(0, limit);
   return rebuildLegalRagResult(base, citations);
 }
 
@@ -226,10 +388,12 @@ function applyFailClosedCitationGate(
     }
     const citationMinimumScore = decision.exactReferenceRequested
       ? minimumScore
-      : Math.max(
-          0.24,
-          (domainTopScores.get(citation.domain) ?? topScore) * 0.55
-        );
+      : allowedArticles.length > 0
+        ? 0.24
+        : Math.max(
+            0.24,
+            (domainTopScores.get(citation.domain) ?? topScore) * 0.55
+          );
     if (citation.score < citationMinimumScore) {
       reasons.push("relevance-below-threshold");
     }
@@ -324,15 +488,27 @@ export async function executeLegalResearch(
     options.question
   );
   const rawResults = await Promise.all(
-    retrievalQueries.map(async ({ query }) =>
+    retrievalQueries.map(async ({ query, exactReferenceOnly }) =>
       retrieveLegalContext(query, 5, {
         legalAsOf: options.legalAsOf,
         domains: decision.domains,
-        exactReferenceOnly: decision.exactReferenceRequested,
+        exactReferenceOnly:
+          decision.exactReferenceRequested || exactReferenceOnly === true,
       })
     )
   );
-  const ragResult = mergeRetrievalResults(rawResults);
+  const preferredResultIndexes = retrievalQueries
+    .map((query, index) =>
+      decision.exactReferenceRequested || query.exactReferenceOnly === true
+        ? index
+        : -1
+    )
+    .filter((index) => index >= 0);
+  const ragResult = mergeRetrievalResults(
+    rawResults,
+    8,
+    preferredResultIndexes
+  );
   const retrievedCitationIds = ragResult.citations.map(({ id }) => id);
   const gated = applyFailClosedCitationGate(
     decision,
@@ -416,6 +592,11 @@ const SAFETY_RESPONSES = {
 
 const FACT_LABELS: Record<string, Record<"fr" | "ar" | "en", string>> = {
   date_des_faits: { fr: "la date des faits", ar: "تاريخ الوقائع", en: "the date of the events" },
+  date_exacte_du_licenciement: {
+    fr: "la date exacte du licenciement",
+    ar: "التاريخ الدقيق للفصل",
+    en: "the exact dismissal date",
+  },
   type_de_contrat: { fr: "le type de contrat", ar: "نوع العقد", en: "the contract type" },
   motif_invoque: { fr: "le motif invoqué", ar: "السبب المذكور", en: "the stated reason" },
   presence_enfants: { fr: "la présence d'enfants", ar: "وجود أطفال", en: "whether children are involved" },
@@ -447,6 +628,9 @@ const FACT_LABELS: Record<string, Record<"fr" | "ar" | "en", string>> = {
   anciennete: { fr: "votre ancienneté exacte", ar: "الأقدمية الدقيقة", en: "your exact seniority" },
   date_et_procedure_du_licenciement: { fr: "la date et la procédure du licenciement", ar: "تاريخ الفصل والمسطرة المتبعة", en: "the dismissal date and procedure" },
   procedure_du_licenciement: { fr: "si vous avez été entendu et si une décision écrite vous a été remise", ar: "هل تم الاستماع إليك وهل تسلمت قراراً مكتوباً", en: "whether you were heard and received a written decision" },
+  audition_effectuee: { fr: "si vous avez été entendu avant le licenciement", ar: "هل تم الاستماع إليك قبل الفصل", en: "whether you were heard before dismissal" },
+  decision_ecrite_remise: { fr: "si une décision écrite vous a été remise", ar: "هل تسلمت قراراً مكتوباً", en: "whether you received a written decision" },
+  preavis_respecte: { fr: "si un préavis a été respecté", ar: "هل تم احترام أجل الإشعار", en: "whether notice was observed" },
 };
 
 export function buildControlledRouteResponse(

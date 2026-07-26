@@ -2890,7 +2890,7 @@ function isSubstantiveLegalClaim(claim: string): boolean {
     return false;
   }
   if (
-    /(?:je n'ajoute pas|i am not adding|لا أضيف|précisez|clarify|يرجى توضيح|si vous (?:parlez|voulez dire)|if you mean|إذا كنت تقصد|فاذكر باختصار|حتى أحدد|pour éviter de répéter|to avoid repeating|specify the point|حتى لا أكرر|حدد الجانب|ne suffit pas à confirmer|je ne peux donc pas garantir|does not confirm|cannot guarantee|لا تحسمها|لا يمكنني القول|permettront d'ordonner|allow the next step to be ordered|يمكن ترتيب الخطوة التالية|retrieved provisions|dispositions récupérées|المقتطفات المسترجعة)/i.test(
+    /(?:je n'ajoute pas|i am not adding|لا أضيف|précisez|clarify|يرجى توضيح|si vous (?:parlez|voulez dire)|if you mean|إذا كنت تقصد|فاذكر باختصار|حتى أحدد|pour éviter de répéter|to avoid repeating|specify the point|حتى لا أكرر|حدد الجانب|ne suffit pas à confirmer|je ne peux donc pas garantir|does not confirm|cannot guarantee|لا تحسمها|لا يمكنني القول|permettront d'ordonner|allow the next step to be ordered|يمكن ترتيب الخطوة التالية|retrieved provisions|dispositions récupérées|المقتطفات المسترجعة|corpus actif ne contient pas|active corpus does not currently contain|لا يتضمن المتن النشط)/i.test(
       plain
     )
   ) {

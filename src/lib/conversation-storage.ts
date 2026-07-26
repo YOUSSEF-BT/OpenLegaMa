@@ -5,6 +5,8 @@ import { encryptData, decryptData, clearCorruptedData } from './encryption';
 
 export interface Message {
   id: string;
+  requestId?: string;
+  pending?: boolean;
   role: "user" | "assistant";
   content: string;
   timestamp: Date;

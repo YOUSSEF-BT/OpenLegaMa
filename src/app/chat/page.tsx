@@ -27,6 +27,18 @@ import { normalizeLegalSearchQuery, PENDING_LEGAL_SEARCH_KEY } from "@/lib/legal
 import { useSiteLanguage } from "@/hooks/use-site-language";
 import { rememberProfileReturnPath } from "@/lib/profile-navigation";
 import { cn } from "@/lib/utils";
+import {
+  compactChatHistory,
+  compactLegalConversationContext,
+  type CompactLegalConversationContext,
+} from "@/lib/chat-history";
+import {
+  chatRequestHeaders,
+  createChatRequestIdentity,
+  replaceAssistantForRequest,
+  responseMatchesChatRequest,
+  type ChatRequestIdentity,
+} from "@/lib/chat-request-association";
 
 const SPEECH_ACTION_TEXT: Record<
   SupportedLanguage,
@@ -46,6 +58,48 @@ const SPEECH_ACTION_TEXT: Record<
     play: "Read answer aloud",
     stop: "Stop reading",
     unsupported: "Text-to-speech is not supported by this browser.",
+  },
+};
+
+const EDIT_ACTION_TEXT: Record<
+  SupportedLanguage,
+  { edit: string; field: string; cancel: string; save: string }
+> = {
+  fr: {
+    edit: "Modifier le message",
+    field: "Modifier votre question",
+    cancel: "Annuler",
+    save: "Enregistrer",
+  },
+  ar: {
+    edit: "تعديل الرسالة",
+    field: "تعديل سؤالك",
+    cancel: "إلغاء",
+    save: "حفظ",
+  },
+  en: {
+    edit: "Edit message",
+    field: "Edit your question",
+    cancel: "Cancel",
+    save: "Save",
+  },
+};
+
+const COVERAGE_NOTICE: Record<
+  SupportedLanguage,
+  { text: string; link: string }
+> = {
+  fr: {
+    text: "Corpus juridique sélectionné : OpenLegaMa ne couvre pas encore l’ensemble du droit marocain.",
+    link: "Voir la couverture",
+  },
+  ar: {
+    text: "متن قانوني منتقى: لا يغطي OpenLegaMa بعد جميع فروع القانون المغربي.",
+    link: "عرض التغطية",
+  },
+  en: {
+    text: "Curated legal corpus: OpenLegaMa does not yet cover all Moroccan law.",
+    link: "View coverage",
   },
 };
 
@@ -280,6 +334,43 @@ function generateId(): string {
 
 const CHAT_RESPONSE_MODE = "expert" as const;
 
+async function requestChatResponse(input: {
+  messages: Message[];
+  identity: ChatRequestIdentity;
+  conversationContext: CompactLegalConversationContext | null;
+  regenerationVariant?: number;
+  signal: AbortSignal;
+}) {
+  const compactHistory = compactChatHistory(input.messages);
+  const response = await fetch("/api/chat", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      ...chatRequestHeaders(input.identity),
+    },
+    cache: "no-store",
+    signal: input.signal,
+    body: JSON.stringify({
+      messages: compactHistory.messages,
+      responseMode: CHAT_RESPONSE_MODE,
+      conversationContext: input.conversationContext,
+      regenerationVariant: input.regenerationVariant ?? 0,
+    }),
+  });
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    const structuredMessage =
+      data?.problem?.message ?? data?.error?.message ?? data?.message;
+    throw new Error(structuredMessage || "Failed to get response");
+  }
+  if (!responseMatchesChatRequest(data, input.identity)) {
+    throw new Error("The chat response does not match the originating request.");
+  }
+
+  return data as Record<string, unknown>;
+}
+
 export default function ChatPage() {
   const [language, setLanguage] = useSiteLanguage();
   const [currentConversationId, setCurrentConversationId] = useState<string | null>(null);
@@ -295,6 +386,13 @@ export default function ChatPage() {
   const composerTextareaRef = useRef<HTMLTextAreaElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const messagesRef = useRef<Message[]>([]);
+  const currentConversationIdRef = useRef<string | null>(null);
+  const activeRequestsRef = useRef(new Map<string, AbortController>());
+  const requestSequenceRef = useRef(0);
+  const contextSequenceByConversationRef = useRef<Record<string, number>>({});
+  const conversationContextByIdRef = useRef<
+    Record<string, CompactLegalConversationContext | null>
+  >({});
   const initialLanguageRef = useRef(language);
   const speechUtteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
   const initialSearchHandledRef = useRef(false);
@@ -364,12 +462,16 @@ export default function ChatPage() {
         storage.conversations[0];
 
       if (currentConv) {
+        currentConversationIdRef.current = currentConv.id;
+        messagesRef.current = currentConv.messages;
         setCurrentConversationId(currentConv.id);
         setMessages(currentConv.messages);
       }
     } else {
       // Créer une nouvelle conversation
       const newConv = createConversation(initialLanguageRef.current);
+      currentConversationIdRef.current = newConv.id;
+      messagesRef.current = newConv.messages;
       setCurrentConversationId(newConv.id);
       setMessages(newConv.messages);
       const storage = loadConversations();
@@ -383,6 +485,76 @@ export default function ChatPage() {
   useEffect(() => {
     messagesRef.current = messages;
   }, [messages]);
+
+  useEffect(() => {
+    currentConversationIdRef.current = currentConversationId;
+  }, [currentConversationId]);
+
+  useEffect(
+    () => () => {
+      for (const controller of activeRequestsRef.current.values()) {
+        controller.abort();
+      }
+      activeRequestsRef.current.clear();
+    },
+    []
+  );
+
+  const commitMessages = (nextMessages: Message[]) => {
+    messagesRef.current = nextMessages;
+    setMessages(nextMessages);
+  };
+
+  const startChatRequest = (
+    identity: ChatRequestIdentity
+  ): { controller: AbortController; sequence: number } => {
+    const controller = new AbortController();
+    const sequence = ++requestSequenceRef.current;
+    activeRequestsRef.current.set(identity.requestId, controller);
+    setIsLoading(true);
+    return { controller, sequence };
+  };
+
+  const finishChatRequest = (requestId: string) => {
+    activeRequestsRef.current.delete(requestId);
+    setIsLoading(activeRequestsRef.current.size > 0);
+  };
+
+  const abortActiveRequests = () => {
+    for (const controller of activeRequestsRef.current.values()) {
+      controller.abort();
+    }
+    activeRequestsRef.current.clear();
+    setIsLoading(false);
+  };
+
+  const acceptConversationContext = (
+    data: Record<string, unknown>,
+    conversationId: string | null,
+    sequence: number
+  ) => {
+    if (!conversationId || currentConversationIdRef.current !== conversationId) {
+      return;
+    }
+    const previousSequence =
+      contextSequenceByConversationRef.current[conversationId] ?? 0;
+    if (sequence < previousSequence) return;
+
+    const detectedLanguage =
+      data.detectedLanguage === "fr" ||
+      data.detectedLanguage === "ar" ||
+      data.detectedLanguage === "en"
+        ? data.detectedLanguage
+        : null;
+    const context = compactLegalConversationContext(
+      data.legalState,
+      detectedLanguage
+    );
+    if (!context) return;
+
+    contextSequenceByConversationRef.current[conversationId] = sequence;
+    conversationContextByIdRef.current[conversationId] = context;
+  };
 
   // Auto-resize textarea
   useEffect(() => {
@@ -433,64 +605,121 @@ export default function ChatPage() {
     const messageContent = (contentOverride ?? input).trim();
     if (!messageContent) return;
 
+    const userMessageId = generateId();
+    const assistantMessageId = generateId();
+    const identity = createChatRequestIdentity({
+      requestId: generateId(),
+      userMessageId,
+      assistantMessageId,
+    });
+    const requestConversationId = currentConversationIdRef.current;
     const userMessage: Message = {
-      id: generateId(),
+      id: userMessageId,
+      requestId: identity.requestId,
       role: "user",
       content: messageContent,
       timestamp: new Date(),
       language: getLanguageCode(messageContent),
     };
+    const pendingAssistantMessage: Message = {
+      id: assistantMessageId,
+      requestId: identity.requestId,
+      pending: true,
+      role: "assistant",
+      content: "…",
+      timestamp: new Date(),
+      language: userMessage.language,
+    };
 
-    setMessages((prev) => [...prev, userMessage]);
+    const requestMessages = [
+      ...messagesRef.current,
+      userMessage,
+      pendingAssistantMessage,
+    ];
+    commitMessages(requestMessages);
     setInput("");
-    setIsLoading(true);
+    const { controller, sequence } = startChatRequest(identity);
 
     try {
-      const allMessages = [...messagesRef.current, userMessage];
-
-      const response = await fetch("/api/chat", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ messages: allMessages, responseMode: CHAT_RESPONSE_MODE }), // La langue sera détectée automatiquement
+      const data = await requestChatResponse({
+        messages: requestMessages,
+        identity,
+        conversationContext: requestConversationId
+          ? conversationContextByIdRef.current[requestConversationId] ?? null
+          : null,
+        signal: controller.signal,
       });
 
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        throw new Error(data.message || "Failed to get response");
-      }
-
       const assistantMessage: Message = {
-        id: generateId(),
+        id: assistantMessageId,
+        requestId: identity.requestId,
         role: "assistant",
-        content: data.message || "Je n'ai pas pu traiter votre demande. Veuillez réessayer.",
+        content:
+          typeof data.message === "string"
+            ? data.message
+            : "Je n'ai pas pu traiter votre demande. Veuillez réessayer.",
         timestamp: new Date(),
-        language: data.detectedLanguage || language, // Utiliser la langue détectée
-        isJuridical: data.isJuridical,
-        isOutOfScope: data.isOutOfScope,
-        isAmbiguous: data.isAmbiguous,
+        language:
+          data.detectedLanguage === "fr" ||
+          data.detectedLanguage === "ar" ||
+          data.detectedLanguage === "en"
+            ? data.detectedLanguage
+            : language,
+        isJuridical: data.isJuridical === true,
+        isOutOfScope: data.isOutOfScope === true,
+        isAmbiguous: data.isAmbiguous === true,
         sources: Array.isArray(data.sources) ? data.sources : undefined,
         citations: Array.isArray(data.citations) ? data.citations : undefined,
-        confidence: data.confidence,
+        confidence:
+          data.confidence === "high" ||
+          data.confidence === "medium" ||
+          data.confidence === "low"
+            ? data.confidence
+            : undefined,
         confidenceScore: typeof data.confidenceScore === "number" ? data.confidenceScore : undefined,
       };
-      setMessages((prev) => [...prev, assistantMessage]);
+      commitMessages(
+        replaceAssistantForRequest(
+          messagesRef.current,
+          identity,
+          assistantMessage
+        )
+      );
+      acceptConversationContext(data, requestConversationId, sequence);
     } catch (error) {
       console.error("Error sending message:", error);
+      if (error instanceof DOMException && error.name === "AbortError") {
+        commitMessages(
+          messagesRef.current.filter(
+            (message) =>
+              !(
+                message.id === identity.assistantMessageId &&
+                message.requestId === identity.requestId
+              )
+          )
+        );
+        return;
+      }
       const errorMessage: Message = {
-        id: generateId(),
+        id: assistantMessageId,
+        requestId: identity.requestId,
         role: "assistant",
         content:
           error instanceof Error
             ? error.message
             : "Désolé, une erreur s'est produite lors de l'envoi du message. Veuillez réessayer.",
         timestamp: new Date(),
-        language: language,
+        language: userMessage.language ?? language,
       };
-      setMessages((prev) => [...prev, errorMessage]);
+      commitMessages(
+        replaceAssistantForRequest(
+          messagesRef.current,
+          identity,
+          errorMessage
+        )
+      );
     } finally {
-      setIsLoading(false);
+      finishChatRequest(identity.requestId);
     }
   };
 
@@ -653,9 +882,12 @@ export default function ChatPage() {
 
   const handleNewConversation = () => {
     stopMessageSpeech();
+    abortActiveRequests();
     const newConv = createConversation(language);
+    currentConversationIdRef.current = newConv.id;
     setCurrentConversationId(newConv.id);
-    setMessages(newConv.messages);
+    commitMessages(newConv.messages);
+    conversationContextByIdRef.current[newConv.id] = null;
 
     const storage = loadConversations();
     storage.conversations.push(newConv);
@@ -684,58 +916,131 @@ export default function ChatPage() {
     }
   };
 
+  const handleEditCancel = () => {
+    setEditingMessageId(null);
+    setEditContent("");
+  };
+
   const handleEditSave = async (messageId: string) => {
     if (!editContent.trim()) return;
+    const currentMessages = messagesRef.current;
+    const editedContent = editContent.trim();
+    const messageIndex = currentMessages.findIndex(
+      (message) => message.id === messageId
+    );
+    if (messageIndex === -1) return;
 
-    // Update the message in the conversation
-    setMessages(prev => prev.map(msg =>
-      msg.id === messageId ? { ...msg, content: editContent } : msg
-    ));
+    const isUserMessage = currentMessages[messageIndex].role === "user";
+    if (!isUserMessage) return;
+
+    const userMessageId = messageId;
+    const assistantMessageId = generateId();
+    const identity = createChatRequestIdentity({
+      requestId: generateId(),
+      userMessageId,
+      assistantMessageId,
+    });
+    const requestConversationId = currentConversationIdRef.current;
+    const updatedMessages = currentMessages
+      .map((message) =>
+        message.id === messageId
+          ? {
+              ...message,
+              requestId: identity.requestId,
+              content: editedContent,
+              language: getLanguageCode(editedContent),
+            }
+          : message
+      )
+      .slice(0, messageIndex + 1);
+    const pendingAssistantMessage: Message = {
+      id: assistantMessageId,
+      requestId: identity.requestId,
+      pending: true,
+      role: "assistant",
+      content: "…",
+      timestamp: new Date(),
+      language: getLanguageCode(editedContent),
+    };
+    const requestMessages = [...updatedMessages, pendingAssistantMessage];
 
     setEditingMessageId(null);
     setEditContent("");
+    commitMessages(requestMessages);
+    const { controller, sequence } = startChatRequest(identity);
 
-    // Find the index of the message
-    const messageIndex = messages.findIndex(m => m.id === messageId);
-    if (messageIndex === -1) return;
-
-    const isUserMessage = messages[messageIndex].role === 'user';
-
-    if (isUserMessage) {
-      // Get all messages up to this one (including edited)
-      const updatedMessages = messages.map(msg =>
-        msg.id === messageId ? { ...msg, content: editContent } : msg
-      ).slice(0, messageIndex + 1);
-
-      setIsLoading(true);
-      try {
-        const response = await fetch("/api/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ messages: updatedMessages, responseMode: CHAT_RESPONSE_MODE }),
-        });
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(data.message || "Failed");
-        const assistantMessage: Message = {
-          id: generateId(),
+    try {
+      const data = await requestChatResponse({
+        messages: requestMessages,
+        identity,
+        conversationContext: requestConversationId
+          ? conversationContextByIdRef.current[requestConversationId] ?? null
+          : null,
+        signal: controller.signal,
+      });
+      const assistantMessage: Message = {
+        id: assistantMessageId,
+        requestId: identity.requestId,
+        role: "assistant",
+        content:
+          typeof data.message === "string"
+            ? data.message
+            : "Je n'ai pas pu traiter votre demande. Veuillez réessayer.",
+        timestamp: new Date(),
+        language:
+          data.detectedLanguage === "fr" ||
+          data.detectedLanguage === "ar" ||
+          data.detectedLanguage === "en"
+            ? data.detectedLanguage
+            : getLanguageCode(editedContent),
+        isJuridical: data.isJuridical === true,
+        isOutOfScope: data.isOutOfScope === true,
+        isAmbiguous: data.isAmbiguous === true,
+        sources: Array.isArray(data.sources) ? data.sources : undefined,
+        citations: Array.isArray(data.citations) ? data.citations : undefined,
+        confidence:
+          data.confidence === "high" ||
+          data.confidence === "medium" ||
+          data.confidence === "low"
+            ? data.confidence
+            : undefined,
+        confidenceScore:
+          typeof data.confidenceScore === "number"
+            ? data.confidenceScore
+            : undefined,
+      };
+      commitMessages(
+        replaceAssistantForRequest(
+          messagesRef.current,
+          identity,
+          assistantMessage
+        )
+      );
+      acceptConversationContext(data, requestConversationId, sequence);
+    } catch (error) {
+      console.error("Error editing message:", error);
+      if (!(error instanceof DOMException && error.name === "AbortError")) {
+        const errorMessage: Message = {
+          id: assistantMessageId,
+          requestId: identity.requestId,
           role: "assistant",
-          content: data.message,
+          content:
+            error instanceof Error
+              ? error.message
+              : "La modification n'a pas pu être traitée. Veuillez réessayer.",
           timestamp: new Date(),
-          language: data.detectedLanguage || getLanguageCode(editContent),
-          isJuridical: data.isJuridical,
-          isOutOfScope: data.isOutOfScope,
-          isAmbiguous: data.isAmbiguous,
-          sources: Array.isArray(data.sources) ? data.sources : undefined,
-          citations: Array.isArray(data.citations) ? data.citations : undefined,
-          confidence: data.confidence,
-          confidenceScore: typeof data.confidenceScore === "number" ? data.confidenceScore : undefined,
+          language: getLanguageCode(editedContent),
         };
-        setMessages([...updatedMessages, assistantMessage]);
-      } catch (error) {
-        console.error("Error editing message:", error);
-      } finally {
-        setIsLoading(false);
+        commitMessages(
+          replaceAssistantForRequest(
+            messagesRef.current,
+            identity,
+            errorMessage
+          )
+        );
       }
+    } finally {
+      finishChatRequest(identity.requestId);
     }
   };
 
@@ -765,40 +1070,74 @@ export default function ChatPage() {
 
     const messagesUpToUser = currentMessages.slice(0, userMessageIndex + 1);
     const nextRegenerationCount = (regenerationCounts[assistantMessageId] ?? 0) + 1;
+    const identity = createChatRequestIdentity({
+      requestId: generateId(),
+      userMessageId: currentMessages[userMessageIndex].id,
+      assistantMessageId,
+    });
+    const requestConversationId = currentConversationIdRef.current;
+    const previousAssistantMessage = currentMessages[messageIndex];
+    commitMessages(
+      currentMessages.map((message) =>
+        message.id === assistantMessageId
+          ? {
+              ...message,
+              requestId: identity.requestId,
+              pending: true,
+            }
+          : message
+      )
+    );
+    const { controller, sequence } = startChatRequest(identity);
 
     try {
-      const response = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          messages: messagesUpToUser,
-          regenerationVariant: nextRegenerationCount,
-          responseMode: CHAT_RESPONSE_MODE,
-        }),
+      const data = await requestChatResponse({
+        messages: messagesUpToUser,
+        identity,
+        conversationContext: requestConversationId
+          ? conversationContextByIdRef.current[requestConversationId] ?? null
+          : null,
+        regenerationVariant: nextRegenerationCount,
+        signal: controller.signal,
       });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.message || "Failed");
 
       const newAssistantMessage: Message = {
         id: assistantMessageId,
+        requestId: identity.requestId,
         role: "assistant",
-        content: data.message,
+        content:
+          typeof data.message === "string"
+            ? data.message
+            : "Je n'ai pas pu traiter votre demande. Veuillez réessayer.",
         timestamp: new Date(),
-        language: data.detectedLanguage || currentMessages[userMessageIndex].language,
-        isJuridical: data.isJuridical,
-        isOutOfScope: data.isOutOfScope,
-        isAmbiguous: data.isAmbiguous,
+        language:
+          data.detectedLanguage === "fr" ||
+          data.detectedLanguage === "ar" ||
+          data.detectedLanguage === "en"
+            ? data.detectedLanguage
+            : currentMessages[userMessageIndex].language,
+        isJuridical: data.isJuridical === true,
+        isOutOfScope: data.isOutOfScope === true,
+        isAmbiguous: data.isAmbiguous === true,
         sources: Array.isArray(data.sources) ? data.sources : undefined,
         citations: Array.isArray(data.citations) ? data.citations : undefined,
-        confidence: data.confidence,
+        confidence:
+          data.confidence === "high" ||
+          data.confidence === "medium" ||
+          data.confidence === "low"
+            ? data.confidence
+            : undefined,
         confidenceScore: typeof data.confidenceScore === "number" ? data.confidenceScore : undefined,
       };
 
-      setMessages(prev => {
-        return prev.map((message) =>
-          message.id === assistantMessageId ? newAssistantMessage : message
-        );
-      });
+      commitMessages(
+        replaceAssistantForRequest(
+          messagesRef.current,
+          identity,
+          newAssistantMessage
+        )
+      );
+      acceptConversationContext(data, requestConversationId, sequence);
 
       setRegeneratedMessageId(assistantMessageId);
       setRegenerationCounts((prev) => ({
@@ -808,7 +1147,15 @@ export default function ChatPage() {
       setTimeout(() => setRegeneratedMessageId(null), 2000);
     } catch (error) {
       console.error("Error regenerating message:", error);
+      commitMessages(
+        replaceAssistantForRequest(
+          messagesRef.current,
+          identity,
+          previousAssistantMessage
+        )
+      );
     } finally {
+      finishChatRequest(identity.requestId);
       setRegeneratingMessageId(null);
     }
   };
@@ -817,12 +1164,14 @@ export default function ChatPage() {
 
   const handleConversationSelect = (conversationId: string) => {
     stopMessageSpeech();
+    abortActiveRequests();
     const storage = loadConversations();
     const conversation = loadConversation(storage, conversationId);
 
     if (conversation) {
+      currentConversationIdRef.current = conversationId;
       setCurrentConversationId(conversationId);
-      setMessages(conversation.messages);
+      commitMessages(conversation.messages.filter((message) => !message.pending));
       setInput("");
       if (window.innerWidth < 1024) {
         setIsSidebarOpen(false);
@@ -834,9 +1183,12 @@ export default function ChatPage() {
     // Si on supprime la conversation actuelle, créer une nouvelle
     if (conversationId === currentConversationId) {
       stopMessageSpeech();
+      abortActiveRequests();
       const newConv = createConversation(language);
+      currentConversationIdRef.current = newConv.id;
       setCurrentConversationId(newConv.id);
-      setMessages(newConv.messages);
+      commitMessages(newConv.messages);
+      conversationContextByIdRef.current[newConv.id] = null;
       const storage = loadConversations();
       storage.conversations.push(newConv);
       storage.currentId = newConv.id;
@@ -860,9 +1212,12 @@ export default function ChatPage() {
 
     if (conversationId === currentConversationId) {
       stopMessageSpeech();
+      abortActiveRequests();
       const newConv = createConversation(language);
+      currentConversationIdRef.current = newConv.id;
       setCurrentConversationId(newConv.id);
-      setMessages(newConv.messages);
+      commitMessages(newConv.messages);
+      conversationContextByIdRef.current[newConv.id] = null;
       storageWithArchive.conversations.push(newConv);
       storageWithArchive.currentId = newConv.id;
       saveConversations(storageWithArchive);
@@ -1046,8 +1401,8 @@ export default function ChatPage() {
                 <div
                   key={message.id}
                   className={cn(
-                    "flex",
-                    message.role === "user" ? "justify-end pb-3" : "justify-start"
+                    "flex pb-3",
+                    message.role === "user" ? "justify-end" : "justify-start"
                   )}
                 >
                   <div
@@ -1056,34 +1411,45 @@ export default function ChatPage() {
                     className={cn(
                       "relative group",
                       message.role === "user"
-                        ? "max-w-[88%] rounded-[1.75rem] bg-muted px-5 py-3 text-foreground sm:max-w-[76%]"
-                        : message.isOutOfScope
-                          ? "message-state message-state-out-of-scope w-full rounded-xl px-4 py-4"
-                          : message.isAmbiguous
-                            ? "message-state message-state-ambiguous w-full rounded-xl px-4 py-4"
-                            : "w-full rounded-[1.35rem] border border-border/75 bg-card/88 px-4 py-4 text-foreground shadow-sm backdrop-blur-sm"
+                        ? editingMessageId === message.id
+                          ? "w-[95%] sm:w-[88%]"
+                          : "max-w-[88%] sm:max-w-[76%]"
+                        : "w-full"
                     )}
                   >
-                    <div className="flex items-start gap-3.5">
-                      {message.role === "assistant" && (
-                        <div
-                          className={`flex size-8 flex-shrink-0 items-center justify-center rounded-full border ${
-                            message.isOutOfScope
-                              ? "message-state-icon message-state-icon-out-of-scope"
-                              : message.isAmbiguous
-                              ? "message-state-icon message-state-icon-ambiguous"
-                              : "border-accent/30 bg-accent/10 text-accent"
-                          }`}
-                        >
-                          {message.isOutOfScope ? (
-                            <AlertTriangle className="w-4 h-4" />
-                          ) : message.isAmbiguous ? (
-                            <Sparkles className="w-4 h-4" />
-                          ) : (
-                            <BalanceLogo className="size-5" />
-                          )}
-                        </div>
+                    <div
+                      className={cn(
+                        message.role === "user"
+                          ? editingMessageId === message.id
+                            ? "w-full rounded-[1.75rem] border border-border/80 bg-muted px-4 py-3 text-foreground shadow-sm"
+                            : "rounded-[1.75rem] bg-muted px-5 py-3 text-foreground"
+                          : message.isOutOfScope
+                            ? "message-state message-state-out-of-scope w-full rounded-xl px-4 py-4"
+                            : message.isAmbiguous
+                              ? "message-state message-state-ambiguous w-full rounded-xl px-4 py-4"
+                              : "w-full rounded-[1.35rem] border border-border/75 bg-card/88 px-4 py-4 text-foreground shadow-sm backdrop-blur-sm"
                       )}
+                    >
+                      <div className="flex items-start gap-3.5">
+                        {message.role === "assistant" && (
+                          <div
+                            className={`flex size-8 flex-shrink-0 items-center justify-center rounded-full border ${
+                              message.isOutOfScope
+                                ? "message-state-icon message-state-icon-out-of-scope"
+                                : message.isAmbiguous
+                                  ? "message-state-icon message-state-icon-ambiguous"
+                                  : "border-accent/30 bg-accent/10 text-accent"
+                            }`}
+                          >
+                            {message.isOutOfScope ? (
+                              <AlertTriangle className="w-4 h-4" />
+                            ) : message.isAmbiguous ? (
+                              <Sparkles className="w-4 h-4" />
+                            ) : (
+                              <BalanceLogo className="size-5" />
+                            )}
+                          </div>
+                        )}
                       <div className="min-w-0 flex-1">
                         {message.isOutOfScope && (
                           <div className="message-state-badge message-state-badge-out-of-scope">
@@ -1103,18 +1469,64 @@ export default function ChatPage() {
                         )}
 
                         {editingMessageId === message.id ? (
-                          <div className="space-y-2">
+                          <div className="w-full">
                             <textarea
+                              autoFocus
                               value={editContent}
                               onChange={(e) => setEditContent(e.target.value)}
-                              className="w-full min-h-[100px] p-2 rounded-lg border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                              onKeyDown={(event) => {
+                                if (event.nativeEvent.isComposing) {
+                                  return;
+                                }
+
+                                if (event.key === "Escape") {
+                                  event.preventDefault();
+                                  handleEditCancel();
+                                  return;
+                                }
+
+                                if (
+                                  event.key === "Enter" &&
+                                  (event.metaKey || event.ctrlKey)
+                                ) {
+                                  event.preventDefault();
+                                  void handleEditSave(message.id);
+                                }
+                              }}
+                              dir={message.language === "ar" ? "rtl" : "ltr"}
+                              aria-label={
+                                EDIT_ACTION_TEXT[message.language ?? language].field
+                              }
+                              rows={3}
+                              className="block min-h-24 max-h-56 w-full resize-y border-0 bg-transparent px-1 py-1 text-base leading-6 text-foreground outline-none placeholder:text-muted-foreground focus:ring-0"
                             />
-                            <div className="flex gap-2">
-                              <Button size="sm" onClick={() => handleEditSave(message.id)}>
-                                Save
+                            <div
+                              dir="ltr"
+                              className="mt-3 flex items-center justify-end gap-2"
+                            >
+                              <Button
+                                type="button"
+                                size="sm"
+                                variant="outline"
+                                className="h-8 rounded-full px-4"
+                                onClick={handleEditCancel}
+                              >
+                                {
+                                  EDIT_ACTION_TEXT[message.language ?? language]
+                                    .cancel
+                                }
                               </Button>
-                              <Button size="sm" variant="outline" onClick={() => { setEditingMessageId(null); setEditContent(""); }}>
-                                Cancel
+                              <Button
+                                type="button"
+                                size="sm"
+                                className="h-8 rounded-full px-4"
+                                disabled={!editContent.trim() || isLoading}
+                                onClick={() => void handleEditSave(message.id)}
+                              >
+                                {
+                                  EDIT_ACTION_TEXT[message.language ?? language]
+                                    .save
+                                }
                               </Button>
                             </div>
                           </div>
@@ -1249,19 +1661,26 @@ export default function ChatPage() {
                                 )}
                               </div>
                             )}
-                            <div
-                              className={cn(
-                                "flex items-center gap-0.5 text-muted-foreground transition-opacity",
-                                message.role === "user"
-                                  ? "absolute end-0 top-full z-10 mt-1 opacity-0 duration-150 group-hover:opacity-100 focus-within:opacity-100"
-                                  : regeneratingMessageId === message.id ||
-                                    regeneratedMessageId === message.id ||
-                                    copiedMessageId === message.id ||
-                                    speakingMessageId === message.id
-                                    ? "mt-3 opacity-100"
-                                    : "mt-3 opacity-70 group-hover:opacity-100 focus-within:opacity-100"
-                              )}
-                            >
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  {editingMessageId !== message.id && !message.pending && (
+                    <div
+                      className={cn(
+                        "chat-message-actions absolute right-0 top-full z-10 mt-1 flex items-center gap-0.5 text-muted-foreground transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100 focus-within:opacity-100",
+                        message.role === "user"
+                          ? "opacity-0"
+                          : regeneratingMessageId === message.id ||
+                            regeneratedMessageId === message.id ||
+                            copiedMessageId === message.id ||
+                            speakingMessageId === message.id
+                            ? "opacity-100"
+                            : "opacity-0"
+                      )}
+                    >
                               <p className="sr-only">
                                 {message.timestamp.toLocaleTimeString("fr-MA", {
                                   hour: "2-digit",
@@ -1306,8 +1725,14 @@ export default function ChatPage() {
                                       setEditContent(message.content);
                                     }}
                                     className="rounded-md p-1 transition-colors hover:bg-muted hover:text-foreground"
-                                    title="Modifier"
-                                    aria-label="Modifier le message"
+                                    title={
+                                      EDIT_ACTION_TEXT[message.language ?? language]
+                                        .edit
+                                    }
+                                    aria-label={
+                                      EDIT_ACTION_TEXT[message.language ?? language]
+                                        .edit
+                                    }
                                   >
                                     <Edit2 className="size-4" />
                                   </button>
@@ -1359,13 +1784,10 @@ export default function ChatPage() {
                                   </button>
                                 )}
                               </div>
-                            </div>
-                          </>
-                        )}
-                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
+              </div>
               ))}
                 </div>
               )}
@@ -1471,6 +1893,14 @@ export default function ChatPage() {
                 <>
                   <p className="mb-2 text-center text-xs leading-4 text-muted-foreground">
                     {LOCALE_CONFIGS[language].disclaimer}
+                    <span className="mx-1.5 text-border" aria-hidden="true">·</span>
+                    <span>{COVERAGE_NOTICE[language].text}</span>
+                    <Link
+                      href="/coverage"
+                      className="ms-1.5 font-semibold text-foreground underline decoration-border underline-offset-2 transition-colors hover:text-accent"
+                    >
+                      {COVERAGE_NOTICE[language].link}
+                    </Link>
                   </p>
                   <div className="chat-composer-shell rounded-[1.75rem] px-1 py-1 transition-colors focus-within:border-foreground/25">
                     <div className="flex min-h-10 items-end gap-1">

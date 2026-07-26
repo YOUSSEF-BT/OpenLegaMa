@@ -1,4 +1,12 @@
 import type { SupportedLanguage } from "./chat-config";
+import {
+  CLIENT_CHAT_HISTORY_BUDGET,
+  MODEL_CHAT_HISTORY_BUDGET,
+  compactChatHistory,
+  compactLegalConversationContext,
+  type ChatHistoryStats,
+  type CompactLegalConversationContext,
+} from "./chat-history";
 import { validateEmail } from "./security";
 
 export type ChatRole = "user" | "assistant";
@@ -19,11 +27,14 @@ export type ApiResult<T> =
   | { ok: true; data: T }
   | { ok: false; problem: ApiProblem };
 
-export const JSON_BODY_LIMIT_BYTES = 96 * 1024;
+export const JSON_BODY_LIMIT_BYTES = 256 * 1024;
 
 export const CHAT_LIMITS = {
   maxAcceptedMessages: 200,
-  maxModelMessages: 12,
+  maxHistoryMessages: CLIENT_CHAT_HISTORY_BUDGET.maxMessages,
+  maxHistoryCharacters: CLIENT_CHAT_HISTORY_BUDGET.maxCharacters,
+  maxModelMessages: MODEL_CHAT_HISTORY_BUDGET.maxMessages,
+  maxModelCharacters: MODEL_CHAT_HISTORY_BUDGET.maxCharacters,
   maxMessageChars: 4000,
   maxQuestionChars: 3000,
 } as const;
@@ -49,6 +60,11 @@ export function problemResponse(problem: ApiProblem): Response {
     {
       error: problem.code,
       message: problem.message,
+      problem: {
+        code: problem.code,
+        message: problem.message,
+        retryable: false,
+      },
     },
     { status: problem.status }
   );
@@ -71,9 +87,17 @@ export async function readJsonObject(
 ): Promise<ApiResult<Record<string, unknown>>> {
   const contentLength = Number(request.headers.get("content-length") || "0");
   if (Number.isFinite(contentLength) && contentLength > maxBytes) {
+    console.warn("[API] Request body rejected by declared size", {
+      contentLength,
+      maxBytes,
+    });
     return {
       ok: false,
-      problem: apiProblem(413, "body_too_large", "Request body is too large."),
+      problem: apiProblem(
+        413,
+        "chat_history_too_large",
+        "The conversation is too large to process safely. Start a new conversation or retry with a shorter recent history."
+      ),
     };
   }
 
@@ -87,10 +111,19 @@ export async function readJsonObject(
     };
   }
 
-  if (byteLength(rawBody) > maxBytes) {
+  const actualBytes = byteLength(rawBody);
+  if (actualBytes > maxBytes) {
+    console.warn("[API] Request body rejected after reading", {
+      actualBytes,
+      maxBytes,
+    });
     return {
       ok: false,
-      problem: apiProblem(413, "body_too_large", "Request body is too large."),
+      problem: apiProblem(
+        413,
+        "chat_history_too_large",
+        "The conversation is too large to process safely. Start a new conversation or retry with a shorter recent history."
+      ),
     };
   }
 
@@ -147,6 +180,11 @@ export function validateChatPayload(
   modelMessages: SanitizedChatMessage[];
   responseMode: ResponseMode;
   legalAsOf: string | null;
+  conversationContext: CompactLegalConversationContext | null;
+  historyStats: ChatHistoryStats & {
+    modelMessages: number;
+    modelCharacters: number;
+  };
 }> {
   const rawMessages = body.messages;
 
@@ -224,17 +262,34 @@ export function validateChatPayload(
     };
   }
 
+  const compactHistory = compactChatHistory(
+    messages,
+    CLIENT_CHAT_HISTORY_BUDGET
+  );
+  const compactModelHistory = compactChatHistory(
+    compactHistory.messages,
+    MODEL_CHAT_HISTORY_BUDGET
+  );
+
   return {
     ok: true,
     data: {
-      messages,
-      modelMessages: messages.slice(-CHAT_LIMITS.maxModelMessages),
+      messages: compactHistory.messages,
+      modelMessages: compactModelHistory.messages,
       responseMode: coerceResponseMode(body.responseMode),
       legalAsOf:
         typeof body.legalAsOf === "string" &&
         /^\d{4}-\d{2}-\d{2}$/.test(body.legalAsOf)
           ? body.legalAsOf
           : null,
+      conversationContext: compactLegalConversationContext(
+        body.conversationContext
+      ),
+      historyStats: {
+        ...compactHistory.stats,
+        modelMessages: compactModelHistory.messages.length,
+        modelCharacters: compactModelHistory.stats.retainedCharacters,
+      },
     },
   };
 }

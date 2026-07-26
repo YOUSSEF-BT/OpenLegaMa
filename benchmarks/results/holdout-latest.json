@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-07-23T16:57:53.711Z",
+  "generatedAt": "2026-07-26T15:33:52.370Z",
   "sealedAt": "2026-07-17",
   "developmentUsePolicy": "Ce holdout provient de scénarios humains distincts du corpus. Il ne doit pas servir à ajouter des règles spécifiques à une question; toute évolution après scellement doit être documentée et revue indépendamment.",
   "metrics": {

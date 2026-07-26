@@ -1,5 +1,11 @@
 export type SupportedLanguage = "fr" | "ar" | "en";
 
+export const PROJECT_BRANDING = {
+  projectName: "OpenLegaMa",
+  developer: "Youssef Bouzit",
+  developerArabic: "يوسف بوزيت",
+} as const;
+
 export interface LocaleConfig {
   code: SupportedLanguage;
   label: string;

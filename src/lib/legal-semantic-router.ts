@@ -77,6 +77,7 @@ const DOMAIN_RULES: DomainRule[] = [
   { domain: "labor", terms: /\b(?:labor|labour|employment|employee|employer|dismissal|salary|work|travail|salarie|employeur|licenciement|licencie|licenciee|preavis|salaire)\b|(?:شغل|اجير|الاجير|عامل|مشغل|فصل|طرد)/ },
   { domain: "criminal-procedure", terms: /\b(?:police custody|garde a vue|criminal procedure|procedure penale|investigation|arrest)\b|(?:حراسة نظرية|الحراسة النظرية|المسطرة الجنائية|المسطرة الجنايية|حكم جنايي|توقيف|اعتقال|تحقيق)/ },
   { domain: "criminal", terms: /\b(?:criminal|crime|offence|offense|theft|fraud|penal|vol|escroquerie|infraction|peine)\b|(?:جريمة|جنحة|سرقة|نصب|عقوبة|القانون الجنائي)/ },
+  { domain: "road-traffic", terms: /\b(?:fourriere|impound(?:ed)?|vehicle immobilization|vehicle immobilisation|vehicule immobilise|immobilisation (?:administrative )?(?:du )?vehicule)\b|(?:المحجز|حجز السيارة|حجز المركبة|وضع المركبة بالمحجز|استرجاع السيارة من المحجز|اخراج السيارة من المحجز)/ },
   { domain: "corporate", terms: /\b(?:sarl|company law|company formation|corporate|droit des societes|societe|associe|capital social)\b|(?:شركة|شركة ذات المسؤولية|شريك|راسمال)/ },
   { domain: "business", terms: /\b(?:business|commercial law|droit commercial|commercial register|registre du commerce|fonds de commerce)\b|(?:مقاولة|قانون تجاري|القانون التجاري|السجل التجاري|اصل تجاري)/ },
   { domain: "contracts", terms: /\b(?:contract|agreement|obligation|liability|nullity|rescission|resolution|limitation period|contrat|obligation|responsabilite|nullite|resolution|resiliation|prescription|doc)\b|(?:عقد|التزام|مسؤولية|بطلان|فسخ|تقادم|الالتزامات والعقود)/ },
@@ -175,6 +176,9 @@ const MISSING_FACT_ALIASES: Record<string, string[]> = {
   anciennete: ["seniority_years"],
   motif_invoque: ["dismissal_reason"],
   procedure_du_licenciement: ["hearing_completed", "written_decision_received"],
+  audition_effectuee: ["hearing_completed"],
+  decision_ecrite_remise: ["written_decision_received"],
+  preavis_respecte: ["notice_given"],
   type_de_bail: ["type_de_bail"],
   existence_contrat_ecrit: ["contrat_ecrit"],
   motif_de_l_eviction: ["motif_de_l_eviction"],
@@ -300,7 +304,7 @@ function collectMissingFacts(
     if (!facts.acte_recu && !/\b(?:notice|conge|mise en demeure|notification)\b|(?:انذار|اشعار|تبليغ)/.test(text)) missing.add("acte_recu");
     if (facts.decision_judiciaire === undefined && !/\b(?:court order|judgment|judicial decision|decision judiciaire|jugement)\b|(?:حكم|قرار قضائي)/.test(text)) missing.add("existence_decision_judiciaire");
   }
-  return Array.from(missing).slice(0, 6);
+  return Array.from(missing).slice(0, 8);
 }
 
 export function routeLegalQuery(input: LegalRoutingInput): LegalRouteDecision {
@@ -333,7 +337,19 @@ export function routeLegalQuery(input: LegalRoutingInput): LegalRouteDecision {
   );
   const semanticallyLegal =
     strongLegal || domains.length > 0 || (legal && !outOfScopeDomain);
+  const selfContainedLaborRule = [
+    "SALARY_PAYMENT_FREQUENCY",
+    "DELAYED_OR_UNPAID_SALARY",
+    "EMPLOYEE_RESIGNATION_WITHOUT_NOTICE",
+    "DISCIPLINARY_HEARING",
+    "DISMISSAL_DECISION_NOTIFICATION",
+    "UNFAIR_DISMISSAL_REMEDIES",
+    "EXACT_NOTICE_DURATION",
+    "EMPLOYMENT_DISMISSAL_NOTICE",
+    "EMPLOYMENT_SERIOUS_MISCONDUCT_PROCEDURE",
+  ].includes(understanding.canonicalIntent);
   const personal =
+    !selfContainedLaborRule &&
     (hasPattern(currentText, PERSONAL_PATTERN) ||
       [
         "EMPLOYMENT_DISMISSAL_CASE",
@@ -366,6 +382,7 @@ export function routeLegalQuery(input: LegalRoutingInput): LegalRouteDecision {
     !temporalQuestion;
   const generalExplanatoryQuestion =
     semanticallyLegal &&
+    understanding.canonicalIntent === "GENERIC_MOROCCAN_LEGAL_QUESTION" &&
     !hasPattern(currentText, MOROCCAN_RULE_PATTERN) &&
     !exactReferenceRequested &&
     !temporalQuestion &&
@@ -396,7 +413,7 @@ export function routeLegalQuery(input: LegalRoutingInput): LegalRouteDecision {
         mergedFacts
       ),
     ])
-  ).slice(0, 6);
+  ).slice(0, 8);
   if (
     temporalQuestion &&
     !exactReferenceRequested &&

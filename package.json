@@ -1,6 +1,6 @@
 {
   "name": "openlegama",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",
@@ -19,6 +19,8 @@
     "benchmark:holdout:check": "node --import tsx scripts/evaluate-legal-holdout.ts --check",
     "benchmark:manual-regressions": "node --import tsx scripts/evaluate-manual-regressions.ts",
     "benchmark:quality-regressions": "node --import tsx scripts/evaluate-quality-regressions.ts",
+    "coverage:docs": "node --import tsx scripts/generate-legal-coverage.ts",
+    "coverage:docs:check": "node --import tsx scripts/generate-legal-coverage.ts --check",
     "registry:sync": "python3 scripts/sync_legal_registry.py",
     "registry:check": "python3 scripts/sync_legal_registry.py --check",
     "registry:update": "npm run registry:sync && npm run corpus:queue",
@@ -27,7 +29,7 @@
     "corpus:stage": ".venv-corpus/bin/python scripts/stage_legal_ingestion_batch.py",
     "corpus:stage:check": "python3 scripts/stage_legal_ingestion_batch.py --check",
     "corpus:temporal:check": "python3 scripts/validate_legal_temporal_reviews.py",
-    "check": "npm run typecheck && npm run lint && npm run test && npm run corpus:check && npm run registry:check && npm run corpus:queue:check && npm run corpus:stage:check && npm run corpus:temporal:check && npm run benchmark:check && npm run benchmark:holdout:source:check && npm run benchmark:holdout:check && npm run build",
+    "check": "npm run typecheck && npm run lint && npm run test && npm run corpus:check && npm run registry:check && npm run corpus:queue:check && npm run corpus:stage:check && npm run corpus:temporal:check && npm run benchmark:check && npm run benchmark:holdout:source:check && npm run benchmark:holdout:check && npm run coverage:docs:check && npm run build",
     "audit:prod": "npm audit --omit=dev --audit-level=high",
     "corpus:setup": "python3 -m venv .venv-corpus && .venv-corpus/bin/python -m pip install -r requirements-corpus.txt",
     "corpus:ingest": ".venv-corpus/bin/python scripts/ingest_legal_corpus.py",

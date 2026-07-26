@@ -13,7 +13,6 @@ import {
   isAmbiguousQuestion,
   isJuridicalQuestion,
   isLegalOrientationRequest,
-  isNeutralContextualTurn,
 } from "@/lib/domain-detection";
 import { getLanguageCode, type DetectedLanguage } from "@/lib/language-detection";
 import { renderCanonicalGeneralLegalExplanation } from "@/lib/general-legal-explanations";
@@ -24,7 +23,10 @@ import {
   type SanitizedChatMessage,
   validateChatPayload,
 } from "@/lib/api-guardrails";
-import { getKnownLegalAnswer } from "@/lib/legal-answer-templates";
+import {
+  getKnownLegalAnswer,
+  getLegalAnswerHandler,
+} from "@/lib/legal-answer-templates";
 import { classifyChatApiError } from "@/lib/chat-api-errors";
 import { buildLegalConversationState } from "@/lib/legal-conversation-state";
 import {
@@ -58,6 +60,18 @@ import {
 import { apiRateLimiter, sanitizeForLogging } from "@/lib/security";
 import { getRuntimeBuildInfo } from "@/lib/runtime-build";
 import { createGroqCompletion } from "@/lib/provider-retry";
+import {
+  detectProjectInfoIntent,
+  getProjectInfoResponse,
+  getPublicProjectRoute,
+} from "@/lib/project-info";
+import {
+  CHAT_REQUEST_HEADERS,
+  readChatRequestIdentity,
+} from "@/lib/chat-request-association";
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 type SupportedLanguage = "fr" | "ar" | "en";
 type ConversationalIntent =
@@ -710,6 +724,23 @@ function buildExactLegalReferenceAnswer(
   return `${headings[language]}\n\n${passages.join("\n\n")}\n\n_${sourceLabels[language]}._`;
 }
 
+function omitExplicitCorpusLimitationsFromGrounding(answer: string): string {
+  return answer
+    .split(/\n{2,}/)
+    .filter(
+      (paragraph) =>
+        !(
+          /(?:corpus|متن).{0,80}(?:ne contient pas|does not currently contain|لا يتضمن)|لا يتضمن.{0,80}(?:المتن|متن)/i.test(
+            paragraph
+          ) &&
+          /(?:ne peux|cannot|لا يمكن|لا أستطيع).{0,80}(?:confirmer|affirmer|state|confirm|تأكيد|الجزم)/i.test(
+            paragraph
+          )
+        )
+    )
+    .join("\n\n");
+}
+
 function validateControlledTemplateGrounding(
   answer: string,
   citations: LegalRagCitation[],
@@ -727,6 +758,8 @@ function validateControlledTemplateGrounding(
     .map((marker) => citations[marker - 1])
     .filter((citation): citation is LegalRagCitation => Boolean(citation));
   const reasons: string[] = [];
+  const groundableAnswer =
+    omitExplicitCorpusLimitationsFromGrounding(answer);
 
   if (!allowNoLegalClaims && (markers.length === 0 || usedCitations.length === 0)) {
     reasons.push("citation-marker-missing");
@@ -734,10 +767,15 @@ function validateControlledTemplateGrounding(
   if (markers.some((marker) => marker < 1 || marker > citations.length)) {
     reasons.push("citation-marker-invalid");
   }
-  if (findUnsupportedArticleReferences(answer, usedCitations).length > 0) {
+  if (
+    findUnsupportedArticleReferences(groundableAnswer, usedCitations).length >
+    0
+  ) {
     reasons.push("unsupported-article-reference");
   }
-  if (findUnsupportedNumericClaims(answer, usedCitations).length > 0) {
+  if (
+    findUnsupportedNumericClaims(groundableAnswer, usedCitations).length > 0
+  ) {
     reasons.push("unsupported-numeric-claim");
   }
   if (
@@ -785,7 +823,7 @@ function mergeSources(
   return Array.from(byId.values());
 }
 
-export async function POST(request: Request) {
+async function handleChatPost(request: Request) {
   let language: SupportedLanguage = "fr";
 
   try {
@@ -813,14 +851,44 @@ export async function POST(request: Request) {
       return problemResponse(chatPayload.problem);
     }
 
-    const { messages, modelMessages, responseMode, legalAsOf } = chatPayload.data;
+    const {
+      messages,
+      modelMessages,
+      responseMode,
+      legalAsOf,
+      conversationContext,
+      historyStats,
+    } = chatPayload.data;
 
     // DÉTECTION AUTOMATIQUE DE LA LANGUE
     language = detectUserLanguage(messages) as SupportedLanguage;
 
     const lastMessage = messages[messages.length - 1];
     const userQuestion = lastMessage.content;
-    const conversationState = buildLegalConversationState(messages);
+    const projectInfoIntent = detectProjectInfoIntent(userQuestion);
+    if (projectInfoIntent) {
+      return Response.json({
+        message: getProjectInfoResponse(projectInfoIntent, language),
+        isProjectInfo: true,
+        projectInfoIntent,
+        isJuridical: false,
+        isClarification: false,
+        detectedLanguage: language,
+        citations: [],
+        routing: getPublicProjectRoute(
+          projectInfoIntent,
+          language,
+          userQuestion
+        ),
+        researchMode: "none",
+        ...responseObservability("general_llm"),
+      });
+    }
+
+    const conversationState = buildLegalConversationState(
+      messages,
+      conversationContext
+    );
     const detectedCurrentFollowUpIntent =
       detectContextualLegalFollowUpIntent(userQuestion);
     const previousLegalUserQuestion =
@@ -835,18 +903,16 @@ export async function POST(request: Request) {
       ).length;
     const currentOutOfScopeDomain = detectOutOfScopeDomain(userQuestion);
     const inferredNeutralFollowUp = Boolean(
-      conversationState.active &&
+      conversationState.turnAnalysis.factOnlyFollowUpDetected &&
       !detectedCurrentFollowUpIntent &&
-      !isJuridicalQuestion(userQuestion) &&
-      !currentOutOfScopeDomain &&
-      !detectConversationalIntent(userQuestion) &&
-      isNeutralContextualTurn(userQuestion)
+      !currentOutOfScopeDomain
     );
     const currentFollowUpIntent =
       detectedCurrentFollowUpIntent ||
       (inferredNeutralFollowUp ? "clarification" : null);
     const contextualLegalFollowUp = Boolean(
       conversationState.isContextualFollowUp &&
+      conversationState.topicContinuity.memoryUsed &&
       !currentOutOfScopeDomain &&
       (currentFollowUpIntent ||
         conversationState.relevantUserQuestions.length > 1)
@@ -861,10 +927,24 @@ export async function POST(request: Request) {
       contextualQuestion: retrievalQuestion,
       legalAsOf,
       hasLegalContext: contextualLegalFollowUp,
-      knownFacts: conversationState.facts,
+      knownFacts: conversationState.topicContinuity.memoryUsed
+        ? conversationState.facts
+        : undefined,
     });
     conversationState.missingFacts = routeDecision.missingFacts;
-    const publicRoute = toPublicRouteDecision(routeDecision);
+    const publicRoute = {
+      ...toPublicRouteDecision(routeDecision),
+      fallbackReason: conversationState.turnAnalysis.fallbackReason,
+      currentIntentConfidence:
+        conversationState.turnAnalysis.currentIntentConfidence,
+      isStandaloneQuestion:
+        conversationState.turnAnalysis.isStandaloneQuestion,
+      pendingClarificationDetected:
+        conversationState.turnAnalysis.pendingClarificationDetected,
+      factOnlyFollowUpDetected:
+        conversationState.turnAnalysis.factOnlyFollowUpDetected,
+      history: historyStats,
+    };
     const recommendedSources = getRecommendedSources(retrievalQuestion);
     const regenerationVariant =
       typeof parsedBody.data.regenerationVariant === "number"
@@ -1028,7 +1108,11 @@ export async function POST(request: Request) {
     }
 
     // Check for ambiguous questions first
-    if (!contextualLegalFollowUp && isAmbiguousQuestion(userQuestion)) {
+    if (
+      !contextualLegalFollowUp &&
+      !routeDecision.requiresRetrieval &&
+      isAmbiguousQuestion(userQuestion)
+    ) {
       return Response.json({
         message: AMBIGUOUS_RESPONSES[language],
         isAmbiguous: true,
@@ -1168,6 +1252,9 @@ export async function POST(request: Request) {
       });
     }
 
+    const answerHandler = getLegalAnswerHandler(
+      routeDecision.canonicalIntent
+    );
     const knownLegalAnswer = getKnownLegalAnswer(
       retrievalQuestion,
       language,
@@ -1177,7 +1264,8 @@ export async function POST(request: Request) {
         routeDecision.canonicalIntent !== "EMPLOYMENT_DISMISSAL_NOTICE"
         ? currentFollowUpIntent
         : null,
-      contextualLegalFollowUp ? priorSameFollowUpIntentCount : 0
+      contextualLegalFollowUp ? priorSameFollowUpIntentCount : 0,
+      routeDecision.canonicalIntent
     );
     if (knownLegalAnswer) {
       const knownClaimAudit = auditLegalAnswerClaims(
@@ -1194,6 +1282,32 @@ export async function POST(request: Request) {
         knownClaimAudit.status === "blocked" ||
         !controlledTemplateGrounding.accepted;
       if (knownFallbackApplied) {
+        if (answerHandler) {
+          return Response.json({
+            message:
+              buildControlledRouteResponse(routeDecision, "CORPUS_GAP") ??
+              ERROR_MESSAGES[language],
+            isJuridical: true,
+            isCorpusGap: true,
+            detectedLanguage: language,
+            citations: [],
+            confidence: "low",
+            confidenceScore: 0,
+            claimSupport: knownClaimAudit,
+            groundingFallbackApplied: true,
+            routing: { ...publicRoute, path: "CORPUS_GAP" },
+            researchMode: orchestration.mode,
+            orchestration: publicOrchestrationSummary(orchestration),
+            controlledTemplateGrounding,
+            legalState: conversationState,
+            answer_handler: answerHandler,
+            ...responseObservability(
+              "corpus_gap",
+              EMPTY_PROVIDER_TRACE,
+              orchestration
+            ),
+          });
+        }
         const fallbackGroq = getGroqClient();
         if (!fallbackGroq) {
           return Response.json(
@@ -1265,7 +1379,32 @@ export async function POST(request: Request) {
         orchestration: publicOrchestrationSummary(orchestration),
         controlledTemplateGrounding,
         legalState: conversationState,
+        answer_handler: answerHandler,
         ...responseObservability("legal_rag", EMPTY_PROVIDER_TRACE, orchestration),
+      });
+    }
+
+    if (answerHandler) {
+      return Response.json({
+        message:
+          buildControlledRouteResponse(routeDecision, "CORPUS_GAP") ??
+          ERROR_MESSAGES[language],
+        isJuridical: true,
+        isCorpusGap: true,
+        detectedLanguage: language,
+        citations: [],
+        confidence: "low",
+        confidenceScore: 0,
+        routing: { ...publicRoute, path: "CORPUS_GAP" },
+        researchMode: orchestration.mode,
+        orchestration: publicOrchestrationSummary(orchestration),
+        legalState: conversationState,
+        answer_handler: answerHandler,
+        ...responseObservability(
+          "corpus_gap",
+          EMPTY_PROVIDER_TRACE,
+          orchestration
+        ),
       });
     }
 
@@ -1495,4 +1634,43 @@ export async function POST(request: Request) {
       { status: structuredError.status }
     );
   }
+}
+
+export async function POST(request: Request) {
+  const identity = readChatRequestIdentity(request.headers);
+  const response = await handleChatPost(request);
+  const headers = new Headers(response.headers);
+  headers.set("Cache-Control", "no-store, no-cache, max-age=0, must-revalidate");
+  headers.set("Pragma", "no-cache");
+  headers.set(CHAT_REQUEST_HEADERS.requestId, identity.requestId);
+  headers.set(CHAT_REQUEST_HEADERS.userMessageId, identity.userMessageId);
+  headers.set(
+    CHAT_REQUEST_HEADERS.assistantMessageId,
+    identity.assistantMessageId
+  );
+
+  const payload = await response.json().catch(() => ({
+    error: {
+      code: "INVALID_CHAT_RESPONSE",
+      message: "The chat service returned an invalid response.",
+      retryable: true,
+    },
+  }));
+  const body =
+    payload && typeof payload === "object" && !Array.isArray(payload)
+      ? payload
+      : { message: String(payload ?? "") };
+
+  return Response.json(
+    {
+      ...body,
+      requestId: identity.requestId,
+      userMessageId: identity.userMessageId,
+      assistantMessageId: identity.assistantMessageId,
+    },
+    {
+      status: response.status,
+      headers,
+    }
+  );
 }

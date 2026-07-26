@@ -136,6 +136,9 @@ function detectByCommonWords(text: string): LanguageDetectionResult {
     'droit', 'loi', 'juridique', 'avocat', 'tribunal', 'jugement', 'contrat', 'accord', 'signature',
     'quel', 'quelle', 'quels', 'quelles', 'peut', 'puis', 'explique', 'expliquer', 'employeur',
     'salarie', 'licenciement', 'preavis', 'indemnite', 'maroc', 'marocain', 'famille', 'travail',
+    'mon', 'ma', 'mes', 'entreprise', 'renvoye', 'licencie', 'hier', 'doit', 'etre', 'paye',
+    'mois', 'combien', 'fois', 'sous', 'forme', 'apres', 'entretien', 'faute', 'grave',
+    'entendu', 'procedure', 'conforme', 'accorde', 'accordees', 'lorsqu', 'reconnu',
   ];
 
   const englishWords = [

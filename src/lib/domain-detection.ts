@@ -398,6 +398,9 @@ export function isContextualLegalFollowUp(question: string): boolean {
     /^(?:continue|go on|elaborate|expand on that|anything else)$/,
     /^(?:what should i do|what do i need to do)(?: exactly| next| now)?$/,
     /^(?:what|which) (?:are the )?(?:steps|documents|deadlines|fees)/,
+    /^(?:et )?(?:le reste|pour le reste|quoi d autre reste t il)$/,
+    /^(?:what|how) about the rest$/,
+    /^(?:و?ماذا عن الباقي|و?ما الباقي|شنو بقا)$/,
   ];
 
   return followUpPatterns.some((pattern) => pattern.test(normalizedQuestion));

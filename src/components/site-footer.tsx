@@ -8,6 +8,7 @@ import {
   Home,
   Info,
   Landmark,
+  Layers3,
   MessageSquareText,
   Search,
   ShieldCheck,
@@ -31,6 +32,7 @@ const COPY: Record<SupportedLanguage, {
   project: string;
   home: string;
   assistant: string;
+  coverage: string;
 }> = {
   fr: {
     description: "Assistant d’information juridique consacré au droit marocain et aux sources officielles.",
@@ -48,6 +50,7 @@ const COPY: Record<SupportedLanguage, {
     project: "Projet",
     home: "Accueil",
     assistant: "Assistant juridique",
+    coverage: "Couverture juridique",
   },
   ar: {
     description: "مساعد للمعلومات القانونية المغربية يعتمد على مصادر رسمية قابلة للتحقق.",
@@ -65,6 +68,7 @@ const COPY: Record<SupportedLanguage, {
     project: "المشروع",
     home: "الرئيسية",
     assistant: "المساعد القانوني",
+    coverage: "التغطية القانونية",
   },
   en: {
     description: "A Moroccan legal information assistant built around verifiable official sources.",
@@ -82,6 +86,7 @@ const COPY: Record<SupportedLanguage, {
     project: "Project",
     home: "Home",
     assistant: "Legal assistant",
+    coverage: "Legal coverage",
   },
 };
 
@@ -115,6 +120,7 @@ export function SiteFooter({ language }: { language: SupportedLanguage }) {
 
           <FooterColumn title={copy.resources}>
             <FooterLink href="/codes" icon={<BookOpenText className="size-4" />}>{copy.codes}</FooterLink>
+            <FooterLink href="/coverage" icon={<Layers3 className="size-4" />}>{copy.coverage}</FooterLink>
             <FooterLink href="/faq" icon={<CircleHelp className="size-4" />}>{copy.faq}</FooterLink>
             <FooterLink href="https://www.sgg.gov.ma/BulletinOfficiel.aspx" external icon={<Landmark className="size-4" />}>{copy.official}</FooterLink>
           </FooterColumn>
