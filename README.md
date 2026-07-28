@@ -12,6 +12,8 @@
 
 **OpenLegaMa v1.0 — Initial Stable Release**
 
+**Live Demo:** [OpenLegaMa](https://openlegama.vercel.app)
+
 OpenLegaMa is a multilingual Moroccan legal AI assistant designed to provide
 structured and sourced legal information through controlled
 Retrieval-Augmented Generation over a curated corpus of official Moroccan
@@ -50,7 +52,7 @@ evaluation framework.
 Quick links:
 
 - [Legal coverage report](docs/legal-coverage.md)
-- [In-app legal coverage page](http://localhost:3000/coverage)
+- [In-app legal coverage page](https://openlegama.vercel.app/coverage)
 - [Tests and benchmarks](#evaluation-and-quality-assurance)
 - [Current limitations](#current-limitations)
 - [Security policy](SECURITY.md)
@@ -327,7 +329,7 @@ See:
 
 - [`docs/legal-coverage.md`](docs/legal-coverage.md) for the complete generated
   inventory, domain matrix and known gaps;
-- [`/coverage`](http://localhost:3000/coverage) for the in-app coverage
+- [`/coverage`](https://openlegama.vercel.app/coverage) for the in-app coverage
   dashboard.
 
 ### Coverage limitations
