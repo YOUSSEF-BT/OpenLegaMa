@@ -1,4 +1,12 @@
-# OpenLegaMa
+<h1>
+  <img
+    src="docs/brand/openlegama-mark.svg"
+    alt="OpenLegaMa logo"
+    width="46"
+    align="absmiddle"
+  />
+  OpenLegaMa
+</h1>
 
 ### Moroccan Legal AI Assistant powered by Controlled Retrieval-Augmented Generation
 
@@ -59,31 +67,82 @@ Quick links:
 - [Release changelog](CHANGELOG.md)
 - [Proprietary license](LICENSE)
 
-## Screenshots
+## Product Tour
+
+<p align="center">
+  <img
+    src="docs/screenshots/home-page.png"
+    alt="OpenLegaMa home page"
+    width="100%"
+  />
+  <br />
+  <sub>OpenLegaMa home experience and primary legal workflows</sub>
+</p>
 
 <table>
   <tr>
     <td width="50%">
-      <img src="docs/screenshots/home-page.png" alt="OpenLegaMa home page" />
+      <img
+        src="docs/screenshots/assistant.png"
+        alt="OpenLegaMa legal assistant workspace"
+      />
       <br />
-      <sub>Home page and product positioning</sub>
+      <sub>Focused multilingual legal-assistant workspace</sub>
     </td>
     <td width="50%">
-      <img src="docs/screenshots/legal-chat.png" alt="OpenLegaMa sourced legal answer" />
+      <img
+        src="docs/screenshots/profile.png"
+        alt="OpenLegaMa profile dashboard"
+      />
       <br />
-      <sub>Sourced Moroccan legal answer with controlled citations</sub>
+      <sub>Account overview, conversation activity and security access</sub>
     </td>
   </tr>
   <tr>
     <td width="50%">
-      <img src="docs/screenshots/clarification-flow.png" alt="OpenLegaMa clarification flow" />
+      <img
+        src="docs/screenshots/legal-search.png"
+        alt="OpenLegaMa AI legal research page"
+      />
       <br />
-      <sub>Domain-specific clarification before legal retrieval</sub>
+      <sub>AI legal research across the active official corpus</sub>
     </td>
     <td width="50%">
-      <img src="docs/screenshots/legal-coverage.png" alt="OpenLegaMa legal coverage page" />
+      <img
+        src="docs/screenshots/legal-search-result.png"
+        alt="OpenLegaMa sourced search result for Article 114 of the Family Code"
+      />
       <br />
-      <sub>Transparent active-corpus coverage and known gaps</sub>
+      <sub>Exact legal-reference result with official provenance controls</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img
+        src="docs/screenshots/legal-codes.png"
+        alt="OpenLegaMa legal codes library"
+      />
+      <br />
+      <sub>Searchable Moroccan legal codes and legislation library</sub>
+    </td>
+    <td width="50%">
+      <img
+        src="docs/screenshots/legal-reader.png"
+        alt="OpenLegaMa legal text reader"
+      />
+      <br />
+      <sub>Article-level reading and search within an indexed legal text</sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2">
+      <img
+        src="docs/screenshots/legal-coverage.png"
+        alt="OpenLegaMa legal coverage page"
+        width="100%"
+      />
+      <br />
+      <sub>Transparent active-corpus coverage, metrics and known limitations</sub>
     </td>
   </tr>
 </table>
