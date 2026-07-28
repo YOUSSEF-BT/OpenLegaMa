@@ -1,35 +1,53 @@
-<h1>
+<p align="center">
   <img
     src="docs/brand/openlegama-mark.svg"
     alt="OpenLegaMa logo"
-    width="46"
-    align="absmiddle"
+    width="112"
   />
-  OpenLegaMa
-</h1>
+</p>
 
-### Moroccan Legal AI Assistant powered by Controlled Retrieval-Augmented Generation
+<h1 align="center">OpenLegaMa</h1>
 
-![Release](https://img.shields.io/badge/release-v1.0.1-111827)
-![Next.js](https://img.shields.io/badge/Next.js-16-black)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6)
-![RAG](https://img.shields.io/badge/RAG-controlled-C69A35)
-![Tests](https://img.shields.io/badge/tests-143%20passing-16803A)
-![Build](https://img.shields.io/badge/production%20build-passing-16803A)
-![License](https://img.shields.io/badge/license-proprietary-7C2D12)
+<p align="center">
+  <strong>Moroccan Legal AI Assistant powered by Controlled Retrieval-Augmented Generation</strong>
+</p>
 
-**OpenLegaMa v1.0.1 — Stable Maintenance Release**
+<p align="center">
+  <img alt="Release v1.0.1" src="https://img.shields.io/badge/release-v1.0.1-111827" />
+  <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-black" />
+  <img alt="TypeScript 5" src="https://img.shields.io/badge/TypeScript-5-3178C6" />
+  <img alt="Controlled RAG" src="https://img.shields.io/badge/RAG-controlled-C69A35" />
+  <img alt="143 tests passing" src="https://img.shields.io/badge/tests-143%20passing-16803A" />
+  <img alt="Production build passing" src="https://img.shields.io/badge/build-passing-16803A" />
+  <img alt="Proprietary license" src="https://img.shields.io/badge/license-proprietary-7C2D12" />
+</p>
 
-**Live Demo:** [OpenLegaMa](https://openlegama.vercel.app)
+<p align="center">
+  <a href="https://openlegama.vercel.app"><strong>Live Demo</strong></a>
+  ·
+  <a href="#system-architecture">Architecture</a>
+  ·
+  <a href="#legal-coverage">Legal Coverage</a>
+  ·
+  <a href="#evaluation-and-quality-assurance">Evaluation</a>
+  ·
+  <a href="#local-development">Local Development</a>
+  ·
+  <a href="LICENSE">License</a>
+</p>
 
-OpenLegaMa is a multilingual Moroccan legal AI assistant designed to provide
-structured and sourced legal information through controlled
-Retrieval-Augmented Generation over a curated corpus of official Moroccan
-legal texts.
+<p align="center">
+  <sub>OpenLegaMa v1.0.1 · Stable Maintenance Release</sub>
+</p>
 
-OpenLegaMa does not currently cover the entirety of Moroccan law. When
-verified sources are insufficient, the system prefers controlled abstention
-over unsupported legal generation.
+<p align="center">
+  OpenLegaMa is a multilingual Moroccan legal AI assistant that provides
+  structured and sourced legal information through controlled retrieval over
+  a curated corpus of official Moroccan legal texts.
+  <br />
+  When verified evidence is insufficient, it prefers controlled abstention
+  over unsupported legal generation.
+</p>
 
 > **Présentation en français**
 >
@@ -37,6 +55,8 @@ over unsupported legal generation.
 > explications générales, les demandes nécessitant une clarification, les
 > références exactes et les questions qui doivent être reliées à des sources
 > officielles. Il ne remplace pas un professionnel du droit.
+
+---
 
 ## Project Overview
 
@@ -57,92 +77,122 @@ This is a **Stable MVP Release**, not a final or legally exhaustive system.
 Future v1.1, v1.2 and potential v2.0 releases may extend the corpus and the
 evaluation framework.
 
-Quick links:
-
-- [Legal coverage report](docs/legal-coverage.md)
-- [In-app legal coverage page](https://openlegama.vercel.app/coverage)
-- [Tests and benchmarks](#evaluation-and-quality-assurance)
-- [Current limitations](#current-limitations)
-- [Security policy](SECURITY.md)
-- [Release changelog](CHANGELOG.md)
-- [Proprietary license](LICENSE)
-
 ## Product Tour
 
-<p align="center">
-  <img
-    src="docs/screenshots/home-page.png"
-    alt="OpenLegaMa home page"
-    width="100%"
-  />
-  <br />
-  <sub>OpenLegaMa home experience and primary legal workflows</sub>
-</p>
+Eight production views present the main user workflows. Select any screenshot
+to open the full-resolution image.
 
 <table>
   <tr>
-    <td width="50%">
-      <img
-        src="docs/screenshots/assistant.png"
-        alt="OpenLegaMa legal assistant workspace"
-      />
+    <td width="50%" align="center" valign="top">
+      <a href="docs/screenshots/home-page.png">
+        <img
+          src="docs/screenshots/home-page.png"
+          alt="OpenLegaMa home page"
+          width="100%"
+        />
+      </a>
       <br />
-      <sub>Focused multilingual legal-assistant workspace</sub>
+      <strong>Home</strong>
+      <br />
+      <sub>Primary entry point to the legal assistant and AI research tools.</sub>
     </td>
-    <td width="50%">
-      <img
-        src="docs/screenshots/profile.png"
-        alt="OpenLegaMa profile dashboard"
-      />
+    <td width="50%" align="center" valign="top">
+      <a href="docs/screenshots/assistant.png">
+        <img
+          src="docs/screenshots/assistant.png"
+          alt="OpenLegaMa legal assistant workspace"
+          width="100%"
+        />
+      </a>
       <br />
-      <sub>Account overview, conversation activity and security access</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <img
-        src="docs/screenshots/legal-search.png"
-        alt="OpenLegaMa AI legal research page"
-      />
+      <strong>Legal Assistant</strong>
       <br />
-      <sub>AI legal research across the active official corpus</sub>
-    </td>
-    <td width="50%">
-      <img
-        src="docs/screenshots/legal-search-result.png"
-        alt="OpenLegaMa sourced search result for Article 114 of the Family Code"
-      />
-      <br />
-      <sub>Exact legal-reference result with official provenance controls</sub>
+      <sub>Focused multilingual workspace for Moroccan legal questions.</sub>
     </td>
   </tr>
   <tr>
-    <td width="50%">
-      <img
-        src="docs/screenshots/legal-codes.png"
-        alt="OpenLegaMa legal codes library"
-      />
+    <td width="50%" align="center" valign="top">
+      <a href="docs/screenshots/legal-search.png">
+        <img
+          src="docs/screenshots/legal-search.png"
+          alt="OpenLegaMa AI legal research page"
+          width="100%"
+        />
+      </a>
       <br />
-      <sub>Searchable Moroccan legal codes and legislation library</sub>
+      <strong>AI Legal Research</strong>
+      <br />
+      <sub>Search the active corpus by question, law or exact article.</sub>
     </td>
-    <td width="50%">
-      <img
-        src="docs/screenshots/legal-reader.png"
-        alt="OpenLegaMa legal text reader"
-      />
+    <td width="50%" align="center" valign="top">
+      <a href="docs/screenshots/legal-search-result.png">
+        <img
+          src="docs/screenshots/legal-search-result.png"
+          alt="OpenLegaMa sourced search result for Article 114 of the Family Code"
+          width="100%"
+        />
+      </a>
       <br />
-      <sub>Article-level reading and search within an indexed legal text</sub>
+      <strong>Sourced Search Result</strong>
+      <br />
+      <sub>Exact Article 114 result with provenance and relevance controls.</sub>
     </td>
   </tr>
   <tr>
-    <td colspan="2">
-      <img
-        src="docs/screenshots/legal-coverage.png"
-        alt="OpenLegaMa legal coverage page"
-        width="100%"
-      />
+    <td width="50%" align="center" valign="top">
+      <a href="docs/screenshots/legal-codes.png">
+        <img
+          src="docs/screenshots/legal-codes.png"
+          alt="OpenLegaMa legal codes library"
+          width="100%"
+        />
+      </a>
       <br />
-      <sub>Transparent active-corpus coverage, metrics and known limitations</sub>
+      <strong>Legal Codes</strong>
+      <br />
+      <sub>Browse the indexed Moroccan codes and legislation library.</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="docs/screenshots/legal-reader.png">
+        <img
+          src="docs/screenshots/legal-reader.png"
+          alt="OpenLegaMa legal text reader"
+          width="100%"
+        />
+      </a>
+      <br />
+      <strong>Legal Reader</strong>
+      <br />
+      <sub>Read and search individual articles inside an indexed legal text.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="docs/screenshots/legal-coverage.png">
+        <img
+          src="docs/screenshots/legal-coverage.png"
+          alt="OpenLegaMa legal coverage page"
+          width="100%"
+        />
+      </a>
+      <br />
+      <strong>Legal Coverage</strong>
+      <br />
+      <sub>Inspect active-corpus metrics, represented domains and known gaps.</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="docs/screenshots/profile.png">
+        <img
+          src="docs/screenshots/profile.png"
+          alt="OpenLegaMa profile dashboard"
+          width="100%"
+        />
+      </a>
+      <br />
+      <strong>Profile Dashboard</strong>
+      <br />
+      <sub>Review account, security and conversation-usage information.</sub>
     </td>
   </tr>
 </table>

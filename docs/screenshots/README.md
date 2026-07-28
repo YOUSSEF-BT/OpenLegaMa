@@ -13,4 +13,5 @@ Public README captures generated from the deployed OpenLegaMa application:
 
 The published images contain no terminal output, environment values or API
 credentials. They should be regenerated when the public interface changes
-materially.
+materially. All eight README captures use the same `2880 × 1400` canvas so
+the product gallery remains visually consistent.
