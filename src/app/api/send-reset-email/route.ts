@@ -5,10 +5,24 @@ import {
   readJsonObject,
   validatePasswordResetPayload,
 } from '@/lib/api-guardrails';
+import {
+  isPasswordResetEmailEnabled,
+  PASSWORD_RESET_EMAIL_UNAVAILABLE,
+} from '@/lib/password-reset-availability';
 import { authRateLimiter, redactEmail, sanitizeForLogging } from '@/lib/security';
 
 export async function POST(request: NextRequest) {
   try {
+    if (!isPasswordResetEmailEnabled()) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: PASSWORD_RESET_EMAIL_UNAVAILABLE,
+        },
+        { status: 503 }
+      );
+    }
+
     const clientIp = normalizeClientIp(request);
     if (!authRateLimiter.isAllowed(clientIp)) {
       const resetTime = authRateLimiter.getResetTime(clientIp);
@@ -36,7 +50,7 @@ export async function POST(request: NextRequest) {
     }
 
     if (!process.env.SENDGRID_API_KEY || !process.env.SENDGRID_FROM_EMAIL) {
-      console.error('[API] SendGrid is not configured');
+      console.error('[API] Password reset email provider is not configured');
       return NextResponse.json(
         { success: false, error: 'Email provider is not configured' },
         { status: 503 }

@@ -3,7 +3,10 @@
  * Fonctionne côté client (navigateur)
  */
 
-import { redactEmail } from './security';
+import {
+  isPasswordResetEmailEnabled,
+  PASSWORD_RESET_EMAIL_UNAVAILABLE,
+} from './password-reset-availability';
 
 export interface EmailData {
   to: string;
@@ -31,15 +34,10 @@ export async function sendEmail(data: EmailData): Promise<{ success: boolean; er
 
     const result = await response.json();
 
-    if (result.success) {
-      console.log('[EmailService] Email envoyé avec succès à:', redactEmail(data.to));
-      return { success: true };
-    } else {
-      console.error('[EmailService] Erreur lors de l\'envoi de l\'email:', result.error);
-      return { success: false, error: result.error };
-    }
+    return result.success
+      ? { success: true }
+      : { success: false, error: result.error };
   } catch (error) {
-    console.error('[EmailService] Erreur lors de l\'envoi de l\'email:', error);
     return {
       success: false,
       error: error instanceof Error ? error.message : 'Failed to send email'
@@ -55,6 +53,13 @@ export async function sendPasswordResetEmail(
   code: string,
   language: 'fr' | 'ar' | 'en' = 'fr'
 ): Promise<{ success: boolean; error?: string }> {
+  if (!isPasswordResetEmailEnabled()) {
+    return {
+      success: false,
+      error: PASSWORD_RESET_EMAIL_UNAVAILABLE,
+    };
+  }
+
   try {
     const response = await fetch('/api/send-reset-email', {
       method: 'POST',
@@ -70,15 +75,10 @@ export async function sendPasswordResetEmail(
 
     const result = await response.json();
 
-    if (result.success) {
-      console.log('[EmailService] Email de réinitialisation envoyé à:', redactEmail(email));
-      return { success: true };
-    } else {
-      console.error('[EmailService] Erreur lors de l\'envoi de l\'email:', result.error);
-      return { success: false, error: result.error };
-    }
+    return result.success
+      ? { success: true }
+      : { success: false, error: result.error };
   } catch (error) {
-    console.error('[EmailService] Erreur lors de l\'envoi de l\'email:', error);
     return {
       success: false,
       error: error instanceof Error ? error.message : 'Failed to send email'

@@ -6,6 +6,10 @@
  */
 
 import { sendPasswordResetEmail } from './email-service';
+import {
+  isPasswordResetEmailEnabled,
+  PASSWORD_RESET_EMAIL_UNAVAILABLE,
+} from './password-reset-availability';
 
 export interface PasswordResetRequest {
   id: string;
@@ -42,6 +46,10 @@ export async function createPasswordResetRequest(
   email: string,
   language: 'fr' | 'ar' | 'en' = 'fr'
 ): Promise<PasswordResetRequest> {
+  if (!isPasswordResetEmailEnabled()) {
+    throw new Error(PASSWORD_RESET_EMAIL_UNAVAILABLE);
+  }
+
   const code = generateResetCode();
   const request: PasswordResetRequest = {
     id: crypto.randomUUID(),
@@ -52,28 +60,22 @@ export async function createPasswordResetRequest(
   };
 
   try {
+    // Envoyer l'email via l'API Next.js
+    const emailResult = await sendPasswordResetEmail(email, code, language);
+
+    if (!emailResult.success) {
+      throw new Error(emailResult.error || 'Failed to send reset email');
+    }
+
     const existingRequests = getPasswordResetRequests();
     existingRequests.push(request);
     localStorage.setItem(RESET_REQUESTS_KEY, JSON.stringify(existingRequests));
 
-    // Envoyer l'email via l'API Next.js
-    const emailResult = await sendPasswordResetEmail(email, code, language);
-
-    if (emailResult.success) {
-      console.log('[PasswordReset] Reset email accepted by provider');
-    } else {
-      console.error('Erreur lors de l\'envoi de l\'email:', emailResult.error);
-      localStorage.setItem(
-        RESET_REQUESTS_KEY,
-        JSON.stringify(existingRequests.filter((item) => item.id !== request.id))
-      );
-      throw new Error(emailResult.error || 'Failed to send reset email');
-    }
-
     return request;
   } catch (error) {
-    console.error('Error creating password reset request:', error);
-    throw new Error('Failed to create reset request');
+    throw error instanceof Error
+      ? error
+      : new Error('Failed to create reset request');
   }
 }
 

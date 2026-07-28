@@ -2,6 +2,14 @@
 
 All notable release-level changes to OpenLegaMa are documented here.
 
+## v1.0.1 - Password Reset Availability Notice
+
+- Temporarily disabled transactional password-reset emails.
+- Added a clear multilingual availability notice.
+- Prevented unnecessary SendGrid requests and repeated client console errors.
+- Documented the inactive email provider in the project limitations.
+- Extended the automated suite to 143 passing tests.
+
 ## v1.0.0 - Initial Stable Release
 
 ### Added

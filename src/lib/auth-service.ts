@@ -8,6 +8,10 @@ import {
   findPasswordResetRequest,
   markResetRequestAsUsed
 } from './password-reset';
+import {
+  isPasswordResetEmailEnabled,
+  PASSWORD_RESET_EMAIL_UNAVAILABLE,
+} from './password-reset-availability';
 
 export interface User {
   id: string;
@@ -277,6 +281,13 @@ export class AuthService {
     email: string,
     language: 'fr' | 'ar' | 'en' = 'fr'
   ): Promise<{ success: boolean; error?: string }> {
+    if (!isPasswordResetEmailEnabled()) {
+      return {
+        success: false,
+        error: PASSWORD_RESET_EMAIL_UNAVAILABLE,
+      };
+    }
+
     try {
       const normalizedEmail = email.trim().toLowerCase();
 
@@ -309,12 +320,11 @@ export class AuthService {
         return { success: true };
       }
 
-      // Create reset request and send email via SendGrid
+      // Create a reset request only after the email provider accepts the message.
       await createPasswordResetRequest(normalizedEmail, language);
 
       return { success: true };
-    } catch (error) {
-      console.error('Password reset error:', error);
+    } catch (_error) {
       return { success: false, error: 'Failed to request password reset' };
     }
   }

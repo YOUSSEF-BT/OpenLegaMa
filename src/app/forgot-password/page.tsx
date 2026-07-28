@@ -10,6 +10,10 @@ import { AuthService } from "@/lib/auth-service";
 import { normalizeResetCode } from "@/lib/password-reset";
 import { useSiteLanguage } from "@/hooks/use-site-language";
 import { localizeAuthError } from "@/lib/auth-error-localization";
+import {
+  getPasswordResetUnavailableMessage,
+  isPasswordResetEmailEnabled,
+} from "@/lib/password-reset-availability";
 
 export default function ForgotPasswordPage() {
   const [language, setLanguage] = useSiteLanguage();
@@ -26,6 +30,7 @@ export default function ForgotPasswordPage() {
   const [showCodeNotification, setShowCodeNotification] = useState(false);
 
   const isRtl = language === "ar";
+  const passwordResetEmailEnabled = isPasswordResetEmailEnabled();
 
   const content = {
     fr: {
@@ -175,6 +180,12 @@ export default function ForgotPasswordPage() {
 
   const handleRequestReset = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!passwordResetEmailEnabled) {
+      setError(getPasswordResetUnavailableMessage(language));
+      return;
+    }
+
     setError("");
     setIsLoading(true);
 
@@ -313,86 +324,104 @@ export default function ForgotPasswordPage() {
                 <p className="text-lg text-primary font-semibold">
                   {t.subtitle}
                 </p>
-                <p className="text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-                  {t.description}
-                </p>
+                {passwordResetEmailEnabled ? (
+                  <p className="text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+                    {t.description}
+                  </p>
+                ) : null}
               </div>
 
-              {/* Success Message */}
-              {success && (
-                <div className="bg-green-500/10 border border-green-500/30 rounded-lg p-4 flex items-center gap-2 text-green-600 text-sm">
-                  <CheckCircle className="w-4 h-4 flex-shrink-0" />
-                  <span>{t.requestSent}</span>
-                </div>
-              )}
-
-              {/* Error Message */}
-              {error && (
-                <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-3 flex items-center gap-2 text-destructive text-sm">
-                  <AlertCircle className="w-4 h-4 flex-shrink-0" />
-                  <span>{error}</span>
-                </div>
-              )}
-
-              <form onSubmit={handleRequestReset} className="space-y-4">
-                <div className="space-y-2">
-                  <label
-                    htmlFor="email"
-                    className="text-sm font-medium text-foreground"
-                  >
-                    {t.emailLabel}
-                  </label>
-                  <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-                    <input
-                      id="email"
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder={t.emailPlaceholder}
-                      className={cn(
-                        "w-full pl-10 pr-4 py-3 rounded-lg border border-input bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary transition-all",
-                        isRtl && "pr-10 pl-4"
-                      )}
-                      required
-                    />
-                  </div>
-                </div>
-
-                <Button
-                  type="submit"
-                  size="lg"
-                  className="w-full gap-2"
-                  disabled={isLoading || success}
-                >
-                  {isLoading ? (
-                    <>
-                      <div className="w-5 h-5 border-2 border-current border-t-transparent rounded-full animate-spin" />
-                      {t.sending}
-                    </>
-                  ) : (
-                    <>
-                      <Mail className="w-5 h-5" />
-                      {t.requestButton}
-                    </>
+              {passwordResetEmailEnabled ? (
+                <>
+                  {/* Success Message */}
+                  {success && (
+                    <div className="bg-green-500/10 border border-green-500/30 rounded-lg p-4 flex items-center gap-2 text-green-600 text-sm">
+                      <CheckCircle className="w-4 h-4 flex-shrink-0" />
+                      <span>{t.requestSent}</span>
+                    </div>
                   )}
-                </Button>
-              </form>
 
-              {/* Info Box */}
-              <div className="rounded-lg border border-border bg-muted/70 p-4 text-sm">
-                <div className="flex items-start gap-2">
-                  <Shield className="w-5 h-5 text-primary flex-shrink-0" />
-                  <div className="text-foreground">
-                    <p className="font-semibold mb-1">
-                      {t.note}
-                    </p>
-                    <p className="text-muted-foreground">
-                      {t.requestNote}
+                  {/* Error Message */}
+                  {error && (
+                    <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-3 flex items-center gap-2 text-destructive text-sm">
+                      <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                      <span>{error}</span>
+                    </div>
+                  )}
+
+                  <form onSubmit={handleRequestReset} className="space-y-4">
+                    <div className="space-y-2">
+                      <label
+                        htmlFor="email"
+                        className="text-sm font-medium text-foreground"
+                      >
+                        {t.emailLabel}
+                      </label>
+                      <div className="relative">
+                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+                        <input
+                          id="email"
+                          type="email"
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          placeholder={t.emailPlaceholder}
+                          className={cn(
+                            "w-full pl-10 pr-4 py-3 rounded-lg border border-input bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary transition-all",
+                            isRtl && "pr-10 pl-4"
+                          )}
+                          required
+                        />
+                      </div>
+                    </div>
+
+                    <Button
+                      type="submit"
+                      size="lg"
+                      className="w-full gap-2"
+                      disabled={isLoading || success}
+                    >
+                      {isLoading ? (
+                        <>
+                          <div className="w-5 h-5 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                          {t.sending}
+                        </>
+                      ) : (
+                        <>
+                          <Mail className="w-5 h-5" />
+                          {t.requestButton}
+                        </>
+                      )}
+                    </Button>
+                  </form>
+
+                  {/* Info Box */}
+                  <div className="rounded-lg border border-border bg-muted/70 p-4 text-sm">
+                    <div className="flex items-start gap-2">
+                      <Shield className="w-5 h-5 text-primary flex-shrink-0" />
+                      <div className="text-foreground">
+                        <p className="font-semibold mb-1">
+                          {t.note}
+                        </p>
+                        <p className="text-muted-foreground">
+                          {t.requestNote}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <div
+                  className="rounded-lg border border-primary/25 bg-primary/5 p-5"
+                  role="status"
+                >
+                  <div className="flex items-start gap-3">
+                    <Mail className="mt-0.5 size-5 shrink-0 text-primary" />
+                    <p className="text-sm leading-6 text-foreground">
+                      {getPasswordResetUnavailableMessage(language)}
                     </p>
                   </div>
                 </div>
-              </div>
+              )}
             </>
           )}
 

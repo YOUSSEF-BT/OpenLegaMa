@@ -2,15 +2,15 @@
 
 ### Moroccan Legal AI Assistant powered by Controlled Retrieval-Augmented Generation
 
-![Release](https://img.shields.io/badge/release-v1.0-111827)
+![Release](https://img.shields.io/badge/release-v1.0.1-111827)
 ![Next.js](https://img.shields.io/badge/Next.js-16-black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6)
 ![RAG](https://img.shields.io/badge/RAG-controlled-C69A35)
-![Tests](https://img.shields.io/badge/tests-137%20passing-16803A)
+![Tests](https://img.shields.io/badge/tests-143%20passing-16803A)
 ![Build](https://img.shields.io/badge/production%20build-passing-16803A)
 ![License](https://img.shields.io/badge/license-proprietary-7C2D12)
 
-**OpenLegaMa v1.0 — Initial Stable Release**
+**OpenLegaMa v1.0.1 — Stable Maintenance Release**
 
 **Live Demo:** [OpenLegaMa](https://openlegama.vercel.app)
 
@@ -655,7 +655,7 @@ Current validation status:
 
 | Check | Current result |
 | --- | --- |
-| Automated tests | 137 / 137 passing |
+| Automated tests | 143 / 143 passing |
 | TypeScript | Passing |
 | ESLint | Passing |
 | Production build | Passing |
@@ -850,7 +850,10 @@ Copy [`.env.example`](.env.example) to `.env.local`:
 # Required for generated chat responses
 GROQ_API_KEY=your_groq_api_key
 
-# Optional password-reset email integration
+# Public, non-secret availability flag for password-reset email delivery
+NEXT_PUBLIC_PASSWORD_RESET_EMAIL_ENABLED=false
+
+# SendGrid integration retained for future reactivation
 SENDGRID_API_KEY=your_sendgrid_api_key
 SENDGRID_FROM_EMAIL=your_verified_sender@example.com
 SENDGRID_FROM_NAME=OpenLegaMa
@@ -885,6 +888,11 @@ tokens, production exports or personal user data.
 - Agentic RAG is not part of the stable v1.0 architecture.
 - Browser-based prototype identity and storage are not production-grade
   multi-user infrastructure.
+- Password reset email delivery is implemented through SendGrid. The current
+  SendGrid trial has expired, so transactional email delivery is temporarily
+  disabled until the email provider is reactivated or replaced.
+- The underlying password-reset integration remains in the codebase for
+  technical review, but it is not currently enabled in the public deployment.
 
 ## Roadmap
 
